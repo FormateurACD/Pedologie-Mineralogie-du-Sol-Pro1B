@@ -290,6 +290,30 @@
           </div>
         </div>
 
+        <!-- REPÈRES DE POROSITÉ : BRETAGNE / FRANCE -->
+        <div class="mt-5 rounded-2xl border border-sky-200 bg-sky-50/80 p-5 space-y-3">
+          <div>
+            <h4 class="font-extrabold text-sol-terre">Repère : porosité des sols bretons et comparaison avec la France</h4>
+            <p class="text-xs sm:text-sm text-stone-700 mt-1">La porosité totale correspond au pourcentage du volume du sol occupé par des vides (air + eau). Elle dépend surtout de la texture, de la structure, de la matière organique et du tassement : il n'existe donc pas une valeur unique valable pour toute la Bretagne.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white border border-sky-100 p-3">
+              <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Repère général en France</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">50 à 60 %</div>
+              <p class="text-xs text-stone-600 mt-1">Ordre de grandeur recommandé pour une couche support de végétation bien structurée (référence BRGM), et non une moyenne statistique de tous les sols français.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-sky-100 p-3">
+              <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Exemple mesuré en Bretagne</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">44 à 58 %</div>
+              <p class="text-xs text-stone-600 mt-1">Valeurs calculées à partir de densités apparentes publiées pour un profil pédologique breton (environ 1,12 à 1,48 g/cm³). Cet exemple local n'est pas une moyenne régionale.</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-white/80 p-3 text-xs sm:text-sm text-stone-700">
+            <strong>Comment comparer correctement ?</strong> On calcule : porosité (%) = [(2,65 − densité apparente) ÷ 2,65] × 100. Les données nationales BDAT décrivent surtout texture et propriétés chimiques ; elles ne fournissent pas directement une moyenne de porosité Bretagne/France homogène. On ne peut donc pas conclure que les sols bretons sont globalement plus ou moins poreux que les autres sols français sans mesures comparables.
+          </div>
+          <p class="text-[11px] text-stone-500">Sources : <a class="underline" href="https://infoterre.brgm.fr/rapports/RP-69462-FR.pdf" target="_blank" rel="noopener noreferrer">BRGM – repères de porosité</a> · <a class="underline" href="https://www.gfpesticides.org/bdd_fichiers/548c06e46721f57efcda5bde85c46e40188374f8696.pdf" target="_blank" rel="noopener noreferrer">INRAE – exemple de profil pédologique breton</a> · <a class="underline" href="https://gissol.hub.inrae.fr/programmes/bdat" target="_blank" rel="noopener noreferrer">GIS Sol – BDAT</a>.</p>
+        </div>
+
         <!-- FICHE B : MINÉRAUX HÉRITÉS (RENDUS PHOTORÉALISTES CANVAS SANS BANDE DE COULEUR) -->
         <div id="fiche-content-B" class="fiche-panel hidden glass-card rounded-2xl p-6 shadow-md space-y-6">
           <div>
@@ -443,8 +467,19 @@
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sol-ocre/15 text-sol-goethite">Produits de la transformation du sol</span>
             <h3 class="text-xl font-bold text-sol-terre mt-1">Les minéraux secondaires : argiles et oxydes / hydroxydes de Fe et Al</h3>
             <p class="text-sm text-stone-600 mt-1">
-              Contrairement aux minéraux hérités déjà présents dans la roche-mère, les <strong>minéraux secondaires</strong> sont formés par l'altération dans le sol.
+              Contrairement aux minéraux hérités déjà présents dans la roche-mère, les <strong>minéraux secondaires</strong> sont fabriqués progressivement par l'altération dans le sol.
             </p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4 sm:p-5 space-y-2">
+            <h4 class="font-extrabold text-sol-terre">À quoi sert cette fiche ? À comprendre ce que devient la roche quand elle se transforme en sol.</h4>
+            <p class="text-sm text-stone-700">La roche se désagrège et ses minéraux réagissent avec l'eau et l'air. De nouveaux minéraux apparaissent : ce sont les minéraux secondaires. Ils influencent ensuite la réserve en eau, la disponibilité des éléments nutritifs, la couleur et le comportement du sol au travail.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="rounded-xl bg-white p-3"><strong>1. Roche-mère</strong><br>Granite ou basalte : minéraux hérités.</div>
+              <div class="rounded-xl bg-white p-3"><strong>2. Altération</strong><br>Eau, air et climat transforment les minéraux.</div>
+              <div class="rounded-xl bg-white p-3"><strong>3. Sol formé</strong><br>Argiles et oxydes modifient rétention d'eau, structure et fertilité.</div>
+            </div>
+            <p class="text-xs text-stone-700"><strong>Le lien avec le métier :</strong> reconnaître les argiles aide à anticiper le ressuyage, le risque de tassement et la réserve en eau. Pour voir les conséquences sur les pratiques, passe ensuite à la <button onclick="selectFiche('E')" class="font-bold underline text-sol-goethite">Fiche E – Roche-mère, argiles et métier agricole</button>.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -569,6 +604,28 @@
           <span class="px-3 py-1.5 rounded-xl bg-sol-ardoise text-amber-300 text-xs font-bold shrink-0 self-start">
             Missions validées : <span id="micro-mission-count">0</span> / 4
           </span>
+        </div>
+      </div>
+
+      <!-- PHOTOMICROGRAPHIES DE RÉFÉRENCE : IMAGES RÉELLES DE LAMES MINCES -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-sol-terre">Photographies réelles de lames minces</h3>
+          <p class="text-xs text-stone-600 mt-1">Compare ces exemples photographiques avec les lames pédagogiques interactives ci-dessous. Les couleurs changent selon l'éclairage et les filtres utilisés.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lame_mince_de_granite.jpg" alt="Photomicrographie d'une lame mince de granite" loading="lazy" class="w-full h-40 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite</strong><br>Grains imbriqués de quartz, feldspaths et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Lame_mince_de_granite.jpg" target="_blank" rel="noopener noreferrer">Image : Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basalt_thin_section.jpg" alt="Photomicrographie d'une lame mince de basalte" loading="lazy" class="w-full h-40 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Basalte</strong><br>Texture très fine, microlites de plagioclase et pyroxènes.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Basalt_thin_section.jpg" target="_blank" rel="noopener noreferrer">Image : Boris Lobastov, CC BY 4.0</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thin_section_scan_crossed_polarizers_Siilinj%C3%A4rvi_R636-116.75.jpg" alt="Photomicrographie d'une roche riche en carbonates avec calcite et dolomite" loading="lazy" class="w-full h-40 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Roche carbonatée</strong><br>Plages de calcite et de dolomite en lumière polarisée.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Thin_section_scan_crossed_polarizers_Siilinj%C3%A4rvi_R636-116.75.jpg" target="_blank" rel="noopener noreferrer">Image : Wikimedia Commons, CC BY-SA</a></figcaption>
+          </figure>
         </div>
       </div>
 
@@ -1264,7 +1321,7 @@
         explanation: 'L\'altération d\'une roche acide (comme le granite) donne plutôt de la kaolinite ; l\'altération d\'une roche basique (comme le basalte) donne plutôt des smectites (ainsi que des illites selon les conditions).'
       },
       {
-        title: 'Exercice 6 — Cas concret en agriculture (1re Bac Pro CGEA)',
+        title: 'Exercice 6 — Cas concret en agriculture',
         type: 'open',
         question: 'Sur une parcelle dont la roche-mère est un basalte, l\'agriculteur observe un sol brun-ocre riche en argiles gonflantes (smectites) et presque sans olivine vert clair. Explique brièvement ce qu\'il s\'est passé et l\'intérêt pour la gestion de la parcelle.',
         keywords: ['olivine', 'altérable', 'smectite', 'argile', 'eau'],
