@@ -75,7 +75,29 @@
       margin-top: -6px;
       cursor: pointer;
     }
-  </style>
+      @keyframes rockcycle-travel {
+      0% { left: 8%; opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { left: 90%; opacity: 0; }
+    }
+    .rockcycle-traveller {
+      position: absolute;
+      z-index: 2;
+      top: 24px;
+      left: 8%;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #B85D19;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(184,93,25,.18);
+      animation: rockcycle-travel 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rockcycle-traveller { animation: none; left: 50%; }
+    }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -936,6 +958,36 @@
       <div class="glass-card rounded-2xl border-l-4 border-sol-goethite p-5 space-y-4">
         <h3 class="text-lg font-extrabold text-sol-terre">Quand toute la roche-mère a été transformée, que reste-t-il ?</h3>
         <p class="text-sm text-stone-700">Dans la partie supérieure du profil, la roche compacte peut avoir complètement perdu sa structure : on ne reconnaît plus le granite ou le basalte de départ. Elle a été transformée en un matériau meuble appelé <strong>altérite</strong> ; dans le cas du granite désagrégé, on parle souvent d’<strong>arène granitique</strong>. C’est dans ce matériau que le sol se développe.</p>
+        <div class="rounded-2xl border border-sky-200 bg-sky-50 p-5 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-sky-950">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
+            <p class="text-sm text-stone-700 mt-1">Oui. La matière issue de l’ancienne roche peut être recyclée dans le <strong>cycle des roches</strong>. Elle ne revient pas forcément à la roche de départ : elle peut entrer dans la formation d’autres roches, après plusieurs transformations.</p>
+          </div>
+          <div class="relative overflow-hidden rounded-xl bg-white border border-sky-200 p-4">
+            <div class="absolute left-[8%] right-[8%] top-8 h-1 rounded-full bg-sky-100"></div>
+            <div class="rockcycle-traveller" aria-hidden="true"></div>
+            <div class="relative grid grid-cols-1 sm:grid-cols-4 gap-3 text-center">
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1">
+                <div class="text-2xl">🌧️</div><strong class="text-xs text-sol-terre">1. Altération & érosion</strong>
+                <p class="text-[11px] text-stone-600">La roche se désagrège ; des particules sont libérées et transportées.</p>
+              </div>
+              <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 space-y-1">
+                <div class="text-2xl">🏞️</div><strong class="text-xs text-sol-terre">2. Dépôt des sédiments</strong>
+                <p class="text-[11px] text-stone-600">Les particules se déposent dans un bassin, un lac ou une mer.</p>
+              </div>
+              <div class="rounded-xl bg-stone-100 border border-stone-300 p-3 space-y-1">
+                <div class="text-2xl">🪨</div><strong class="text-xs text-sol-terre">3. Enfouissement</strong>
+                <p class="text-[11px] text-stone-600">Accumulation, compaction et cimentation : une roche sédimentaire peut se former.</p>
+              </div>
+              <div class="rounded-xl bg-orange-50 border border-orange-200 p-3 space-y-1">
+                <div class="text-2xl">🔥</div><strong class="text-xs text-sol-terre">4. Transformations profondes</strong>
+                <p class="text-[11px] text-stone-600">La chaleur et la pression peuvent métamorphiser la roche ; une fusion suivie d’un refroidissement peut former une roche magmatique.</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-sky-900 mt-4 text-center font-semibold">Le parcours peut recommencer : toute roche exposée peut être altérée et érodée à son tour.</p>
+          </div>
+          <p class="text-xs text-stone-600"><strong>À retenir :</strong> les atomes et les éléments chimiques sont réutilisés dans de nouveaux minéraux et de nouvelles roches. Mais le trajet n’est pas une boucle automatique : certains matériaux restent dans les sols ou les sédiments, d’autres sont enfouis, métamorphisés ou recyclés en profondeur. Cela se déroule à l’échelle des temps géologiques.</p>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
           <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>1. La roche n’est plus reconnaissable</strong><p class="text-stone-600">Les fissures s’élargissent, les minéraux se séparent et certains se transforment en argiles et en oxydes.</p></div>
           <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>2. Il reste une altérite</strong><p class="text-stone-600">Un matériau meuble composé de grains résistants, de fragments et de minéraux nouvellement formés. Il peut être épais.</p></div>
@@ -943,7 +995,7 @@
         </div>
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
           <strong class="text-sol-terre">Et la roche saine, elle est où ?</strong>
-          <p class="text-sm text-stone-700">Elle peut se trouver plus bas, sous une épaisse couche d’altérite. Dans certains profils très développés, elle n’apparaît pas à la profondeur observée par les élèves : cela ne veut pas dire qu’elle a disparu de toute la planète, mais qu’elle a été transformée dans la zone étudiée.</p>
+          <p class="text-sm text-stone-700">Elle peut se trouver plus bas, sous une épaisse couche d’altérite. Dans certains profils très développés, elle n’apparaît pas à la profondeur observée : cela ne veut pas dire qu’elle a disparu de toute la planète, mais qu’elle a été transformée dans la zone étudiée.</p>
         </div>
         <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 space-y-2">
           <strong class="text-sol-terre">Et si les matériaux sont emportés ?</strong>
@@ -963,32 +1015,50 @@
         <div>
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-stone-200 text-stone-800">Sources fiables & Rigueur scientifique</span>
           <h2 class="text-2xl font-serif font-bold text-sol-terre mt-2">Sources, Références & Limites de la simulation</h2>
+          <p class="text-sm text-stone-600 mt-2">Les liens ci-dessous ouvrent des organismes scientifiques, des portails documentaires et des ressources pédagogiques. Ils permettent de retrouver les notions utilisées dans les fiches et les animations.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-5 rounded-2xl bg-white border border-stone-300 space-y-3">
-            <h3 class="text-base font-bold text-sol-terre">1. Support de cours & Ressources scientifiques fiables</h3>
-            <ul class="text-xs sm:text-sm space-y-2.5 text-stone-700 list-disc pl-5">
-              <li>
-                <strong>Cours de référence (1re Bac Pro CGEA) :</strong> <em>Partie 2 — Étude physico-chimique : Les constituants physiques du sol — 1. Les composants / a. La fraction minérale</em> (3 phases, 4 fractions, minéraux hérités silicates/carbonates, altérabilité différentielle, minéraux secondaires argiles et oxydes/hydroxydes de Fe et Al, lien roche-mère/argile).
-              </li>
-              <li>
-                <strong>INRAE & Groupement d'Intérêt Scientifique sur les Sols (GISSOL) :</strong> ressources publiques de référence en science du sol et agronomie en France (propriétés physiques et chimiques des sols, rôle des argiles, matière organique, eau et structure).
-              </li>
-              <li>
-                <strong>Ressources académiques en sciences de la Terre et pédologie :</strong> manuels universitaires et bases pédagogiques de pétrographie et minéralogie des argiles (identification des minéraux silicatés et carbonatés, altération météorique et formation des argiles et oxydes/hydroxydes).
-              </li>
+            <h3 class="text-base font-bold text-sol-terre">1. Cours de référence et ressources sur les sols</h3>
+            <ul class="text-xs sm:text-sm space-y-3 text-stone-700 list-disc pl-5">
+              <li><strong>Cours de référence (1re Bac Pro CGEA) :</strong> <em>Partie 2 — Étude physico-chimique : Les constituants physiques du sol — 1. Les composants / a. La fraction minérale</em> (3 phases, 4 fractions, minéraux hérités silicates/carbonates, altérabilité différentielle, minéraux secondaires argiles et oxydes/hydroxydes de Fe et Al, lien roche-mère/argile). <span class="text-stone-500">Support de cours fourni dans la formation : aucun lien public identifié.</span></li>
+              <li><strong>INRAE — Institut national de recherche pour l’agriculture, l’alimentation et l’environnement :</strong> recherches et dossiers scientifiques sur les sols, leur fonctionnement, la matière organique et les services rendus par les sols. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.inrae.fr/" target="_blank" rel="noopener noreferrer">Consulter le site INRAE ↗</a></li>
+              <li><strong>GIS Sol — Groupement d’intérêt scientifique sur les sols :</strong> données et connaissances sur l’état, la qualité et l’évolution des sols en France. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.gissol.fr/" target="_blank" rel="noopener noreferrer">Consulter le GIS Sol ↗</a></li>
+              <li><strong>FAO — Portail des sols :</strong> ressources internationales sur les fonctions des sols, leur diversité, leur gestion durable et les processus de dégradation. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.fao.org/soils-portal/en/" target="_blank" rel="noopener noreferrer">Consulter le portail des sols de la FAO ↗</a></li>
+              <li><strong>Ministère de l’Agriculture — Sols et environnement :</strong> informations institutionnelles sur la préservation des sols agricoles et leur rôle dans les agroécosystèmes. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://agriculture.gouv.fr/" target="_blank" rel="noopener noreferrer">Consulter le site du ministère ↗</a></li>
             </ul>
           </div>
 
-          <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3">
-            <h3 class="text-base font-bold text-sol-goethite">2. Limites de la simulation numérique</h3>
-            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-              Cette application est un outil pédagogique interactif destiné à l'apprentissage en <strong>1re Bac Pro CGEA</strong>. Elle comporte des simplifications par rapport au terrain et au laboratoire :
-            </p>
+          <div class="p-5 rounded-2xl bg-white border border-stone-300 space-y-3">
+            <h3 class="text-base font-bold text-sol-terre">2. Géologie, minéraux et altération des roches</h3>
+            <ul class="text-xs sm:text-sm space-y-3 text-stone-700 list-disc pl-5">
+              <li><strong>BRGM — Bureau de recherches géologiques et minières :</strong> établissement public de référence pour les sciences de la Terre, les ressources géologiques et les phénomènes géologiques. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.brgm.fr/" target="_blank" rel="noopener noreferrer">Consulter le BRGM ↗</a></li>
+              <li><strong>InfoTerre (BRGM) :</strong> portail cartographique et documentaire pour explorer les cartes géologiques et les données du sous-sol français. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://infoterre.brgm.fr/" target="_blank" rel="noopener noreferrer">Ouvrir InfoTerre ↗</a></li>
+              <li><strong>Planet-Terre — ENS de Lyon :</strong> articles de formation en sciences de la Terre, notamment sur les roches, les minéraux, l’altération, l’érosion et les cycles géologiques. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://planet-terre.ens-lyon.fr/" target="_blank" rel="noopener noreferrer">Consulter Planet-Terre ↗</a></li>
+              <li><strong>USGS — The Rock Cycle :</strong> ressource pédagogique expliquant comment les roches magmatiques, sédimentaires et métamorphiques se transforment au cours du temps géologique. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.usgs.gov/special-topics/water-science-school/science/rock-cycle" target="_blank" rel="noopener noreferrer">Découvrir le cycle des roches ↗</a></li>
+              <li><strong>Muséum national d’Histoire naturelle :</strong> collections et ressources scientifiques pour découvrir les minéraux, les roches et la géodiversité. <a class="text-sky-800 underline font-semibold hover:text-sky-950" href="https://www.mnhn.fr/" target="_blank" rel="noopener noreferrer">Consulter le Muséum ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-3 md:col-span-2">
+            <h3 class="text-base font-bold text-sky-950">3. À quoi servent ces références dans l’application ?</h3>
             <ul class="text-xs sm:text-sm space-y-2 text-stone-700 list-disc pl-5">
-              <li><strong>Microscope polarisant réel :</strong> en laboratoire, une lame mince est taillée à environ 30 micromètres et les teintes observées en lumière polarisée analysée dépendent de l'épaisseur, de la biréfringence exacte et de l'orientation de chaque cristal. La simulation reproduit les principes d'observation (LPNA/LPA, rotation de la platine, extinction) à but pédagogique.</li>
-              <li><strong>Échelle de temps pédologique :</strong> la transformation d'une roche-mère en sol s'étale naturellement sur de très longues durées ; le curseur d'altération est un raccourci visuel pour comprendre le mécanisme.</li>
+              <li><strong>Constitution du sol :</strong> distinguer les phases solide, liquide et gazeuse, puis les fractions minérale et organique ainsi que l’eau et l’air.</li>
+              <li><strong>Minéraux hérités et secondaires :</strong> comprendre que certains minéraux résistent à l’altération tandis que d’autres se transforment et contribuent à la formation d’argiles et d’oxydes.</li>
+              <li><strong>Roche-mère et sol :</strong> relier la composition de la roche initiale aux matériaux d’altération et à certaines propriétés du sol, sans oublier le rôle du climat, du relief, des organismes et du temps.</li>
+              <li><strong>Cycle des roches :</strong> suivre le devenir des matériaux érodés, transportés, déposés, enfouis, transformés et éventuellement fondus puis recristallisés.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3 md:col-span-2">
+            <h3 class="text-base font-bold text-sol-goethite">4. Limites de la simulation numérique</h3>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">Cette application est un outil pédagogique interactif destiné à l’apprentissage en <strong>1re Bac Pro CGEA</strong>. Elle simplifie des phénomènes naturels complexes :</p>
+            <ul class="text-xs sm:text-sm space-y-2 text-stone-700 list-disc pl-5">
+              <li><strong>Microscope :</strong> une vraie lame mince est préparée à une épaisseur contrôlée (environ 30 µm). Les couleurs en LPA dépendent notamment de la biréfringence, de l’épaisseur et de l’orientation des cristaux. Le microscope interactif illustre les principes d’observation ; il ne remplace pas une lame mince réelle.</li>
+              <li><strong>Altération :</strong> les proportions affichées sont schématiques et ne constituent pas des mesures minéralogiques d’un échantillon.</li>
+              <li><strong>Temps géologique :</strong> les animations accélèrent visuellement des processus qui se déroulent sur des durées très longues, souvent des milliers à des millions d’années, voire davantage pour certaines étapes du cycle des roches.</li>
+              <li><strong>Cycle de la matière :</strong> le cycle présenté est un modèle simplifié. Toutes les particules ne suivent pas le même parcours et toutes les roches ne repassent pas par chaque étape.</li>
             </ul>
           </div>
         </div>
