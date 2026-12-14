@@ -97,6 +97,20 @@
     @media (prefers-reduced-motion: reduce) {
       .rockcycle-traveller { animation: none; left: 50%; }
     }
+    .rockcycle-card { background:#f7fbfa; border:1px solid #b8d9dc; box-shadow:0 16px 38px rgba(27,65,68,.13); }
+    .rockcycle-heading { background:linear-gradient(120deg,#153f4a 0%,#236b70 55%,#397f75 100%); }
+    .rockcycle-kicker { color:#b9e8d8; font-size:10px; font-weight:900; letter-spacing:.2em; }
+    .rockcycle-scene-wrap { background:#d9eef0; overflow:hidden; }
+    .rockcycle-scene { display:block; width:100%; height:auto; min-height:230px; }
+    .rockcycle-step { position:relative; min-height:148px; padding:16px; border-radius:18px; background:white; border:1px solid #d8e6e2; box-shadow:0 4px 12px rgba(26,64,59,.06); }
+    .rockcycle-step span { display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:50%; background:#dff0e9; color:#245d4b; font-size:11px; font-weight:900; margin-bottom:10px; }
+    .rockcycle-step strong { display:block; color:#25483f; font-size:13px; margin-bottom:6px; }
+    .rockcycle-step p { color:#596b67; font-size:12px; line-height:1.55; }
+    .rockcycle-foot { color:#e7f4ed; background:#214e4c; }
+    .rockcycle-foot p { font-size:12px; line-height:1.65; }
+    .rockcycle-foot strong { color:#bde8cf; }
+    @media (max-width:640px) { .rockcycle-scene { min-height:170px; } .rockcycle-step { min-height:0; } }
+    @media (prefers-reduced-motion:reduce) { .rockcycle-scene animate, .rockcycle-scene animateMotion { display:none; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -958,37 +972,72 @@
       <div class="glass-card rounded-2xl border-l-4 border-sol-goethite p-5 space-y-4">
         <h3 class="text-lg font-extrabold text-sol-terre">Quand toute la roche-mère a été transformée, que reste-t-il ?</h3>
         <p class="text-sm text-stone-700">Dans la partie supérieure du profil, la roche compacte peut avoir complètement perdu sa structure : on ne reconnaît plus le granite ou le basalte de départ. Elle a été transformée en un matériau meuble appelé <strong>altérite</strong> ; dans le cas du granite désagrégé, on parle souvent d’<strong>arène granitique</strong>. C’est dans ce matériau que le sol se développe.</p>
-        <div class="rounded-2xl border border-sky-200 bg-sky-50 p-5 space-y-4">
-          <div>
-            <h4 class="text-base font-extrabold text-sky-950">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
-            <p class="text-sm text-stone-700 mt-1">Oui. La matière issue de l’ancienne roche peut être recyclée dans le <strong>cycle des roches</strong>. Elle ne revient pas forcément à la roche de départ : elle peut entrer dans la formation d’autres roches, après plusieurs transformations.</p>
+        <div class="rockcycle-card rounded-3xl overflow-hidden space-y-0">
+          <div class="rockcycle-heading p-5 sm:p-7">
+            <span class="rockcycle-kicker">LE GRAND VOYAGE DE LA MATIÈRE</span>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
+            <p class="text-sm text-sky-50/90 mt-2 max-w-3xl">Oui ! Les éléments d’une roche peuvent être libérés, transportés, déposés puis intégrés à de nouvelles roches. Découvre les grandes étapes de ce voyage géologique.</p>
           </div>
-          <div class="relative overflow-hidden rounded-xl bg-white border border-sky-200 p-4">
-            <div class="absolute left-[8%] right-[8%] top-8 h-1 rounded-full bg-sky-100"></div>
-            <div class="rockcycle-traveller" aria-hidden="true"></div>
-            <div class="relative grid grid-cols-1 sm:grid-cols-4 gap-3 text-center">
-              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1">
-                <div class="text-2xl">🌧️</div><strong class="text-xs text-sol-terre">1. Altération & érosion</strong>
-                <p class="text-[11px] text-stone-600">La roche se désagrège ; des particules sont libérées et transportées.</p>
-              </div>
-              <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 space-y-1">
-                <div class="text-2xl">🏞️</div><strong class="text-xs text-sol-terre">2. Dépôt des sédiments</strong>
-                <p class="text-[11px] text-stone-600">Les particules se déposent dans un bassin, un lac ou une mer.</p>
-              </div>
-              <div class="rounded-xl bg-stone-100 border border-stone-300 p-3 space-y-1">
-                <div class="text-2xl">🪨</div><strong class="text-xs text-sol-terre">3. Enfouissement</strong>
-                <p class="text-[11px] text-stone-600">Accumulation, compaction et cimentation : une roche sédimentaire peut se former.</p>
-              </div>
-              <div class="rounded-xl bg-orange-50 border border-orange-200 p-3 space-y-1">
-                <div class="text-2xl">🔥</div><strong class="text-xs text-sol-terre">4. Transformations profondes</strong>
-                <p class="text-[11px] text-stone-600">La chaleur et la pression peuvent métamorphiser la roche ; une fusion suivie d’un refroidissement peut former une roche magmatique.</p>
-              </div>
-            </div>
-            <p class="text-[11px] text-sky-900 mt-4 text-center font-semibold">Le parcours peut recommencer : toute roche exposée peut être altérée et érodée à son tour.</p>
+          <div class="rockcycle-scene-wrap">
+            <svg class="rockcycle-scene" viewBox="0 0 1000 430" role="img" aria-labelledby="rockcycle-title rockcycle-desc">
+              <title id="rockcycle-title">Illustration animée du cycle des roches</title>
+              <desc id="rockcycle-desc">Une montagne s’érode. Des sédiments sont transportés par une rivière vers la mer, s’accumulent et se compactent en profondeur. La chaleur transforme les roches ; une fusion puis un refroidissement peuvent former une nouvelle roche magmatique.</desc>
+              <defs>
+                <linearGradient id="rc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd5e8"/><stop offset="1" stop-color="#e7f5e8"/></linearGradient>
+                <linearGradient id="rc-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55b8c5"/><stop offset="1" stop-color="#17647c"/></linearGradient>
+                <linearGradient id="rc-earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a66d"/><stop offset="1" stop-color="#8c563e"/></linearGradient>
+                <linearGradient id="rc-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb45c"/><stop offset="1" stop-color="#d64c32"/></linearGradient>
+                <filter id="rc-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#173b45" flood-opacity=".2"/></filter>
+                <clipPath id="rc-clip"><rect x="0" y="0" width="1000" height="430"/></clipPath>
+              </defs>
+              <g clip-path="url(#rc-clip)">
+                <rect width="1000" height="430" fill="url(#rc-sky)"/>
+                <circle cx="850" cy="68" r="35" fill="#ffe59a"/>
+                <g fill="#fff" opacity=".8"><ellipse cx="145" cy="75" rx="48" ry="17"/><circle cx="124" cy="63" r="20"/><circle cx="158" cy="58" r="25"/><ellipse cx="535" cy="55" rx="40" ry="14"/><circle cx="520" cy="44" r="18"/><circle cx="548" cy="42" r="19"/></g>
+                <path d="M0 250 L95 140 L145 180 L235 75 L315 170 L375 220 L430 250 L470 430 L0 430Z" fill="#66866d"/>
+                <path d="M95 140 L145 180 L235 75 L315 170 L278 156 L235 111 L190 183 L145 205Z" fill="#f3f0df"/>
+                <path d="M0 250 L95 140 L145 180 L235 75 L315 170 L375 220 L430 250 L430 290 L0 290Z" fill="#8d765b"/>
+                <path d="M0 290 Q100 270 190 300 T430 290 L470 430 L0 430Z" fill="url(#rc-earth)"/>
+                <path d="M250 185 L275 211 L264 241 L287 260 L272 285 M322 200 L310 224 L326 244" fill="none" stroke="#51483e" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#c6a37c"><circle cx="355" cy="257" r="5"/><circle cx="378" cy="270" r="4"/><circle cx="337" cy="280" r="3"/><circle cx="400" cy="283" r="5"/></g>
+                <path d="M0 270 Q90 250 170 278 T340 276 Q390 265 455 292" fill="none" stroke="#4d9b78" stroke-width="8"/>
+                <path d="M355 245 C420 260 400 305 470 305 C525 305 530 260 590 275 L650 430 L350 430Z" fill="#62c5d0" opacity=".9"/>
+                <path d="M0 330 Q120 312 220 335 T420 330 Q510 315 610 335 L650 430 L0 430Z" fill="#c18a5c" opacity=".8"/>
+                <path d="M560 270 Q650 250 730 275 T1000 265 L1000 430 L560 430Z" fill="url(#rc-sea)"/>
+                <path d="M560 270 Q650 250 730 275 T1000 265" fill="none" stroke="#e4ffff" stroke-width="5"/>
+                <g fill="#e9d2a4"><path d="M630 295 q35 -13 70 0 t70 0 v9 h-140z"/><path d="M770 315 q35 -12 70 0 t70 0 v8 h-140z"/></g>
+                <path d="M650 320 Q800 300 1000 315 L1000 430 L650 430Z" fill="#b98255"/>
+                <path d="M660 340 Q820 322 1000 338 L1000 365 Q820 348 660 367Z" fill="#e6c58e"/>
+                <path d="M660 368 Q820 350 1000 367 L1000 394 Q820 377 660 395Z" fill="#b66d50"/>
+                <path d="M660 396 Q820 380 1000 395 L1000 430 L660 430Z" fill="#86604c"/>
+                <g stroke="#f4d8a8" stroke-width="2" opacity=".75"><path d="M690 349 l55 5 M780 345 l45 4 M870 350 l65 3 M710 380 l60 -3 M840 378 l55 2"/></g>
+                <path d="M780 430 Q790 395 825 390 Q855 382 870 410 Q900 390 930 430Z" fill="url(#rc-hot)" opacity=".95"/>
+                <path d="M815 430 Q825 405 846 405 Q865 405 877 430" fill="none" stroke="#ffd18a" stroke-width="5"/>
+                <g filter="url(#rc-shadow)" font-family="Arial,sans-serif" font-weight="700" font-size="15">
+                  <g><rect x="24" y="20" width="180" height="34" rx="17" fill="#fff" opacity=".94"/><text x="114" y="42" text-anchor="middle" fill="#365b45">MONTAGNE • ÉROSION</text></g>
+                  <g><rect x="415" y="20" width="176" height="34" rx="17" fill="#fff" opacity=".94"/><text x="503" y="42" text-anchor="middle" fill="#17647c">TRANSPORT</text></g>
+                  <g><rect x="760" y="20" width="204" height="34" rx="17" fill="#fff" opacity=".94"/><text x="862" y="42" text-anchor="middle" fill="#76503c">DÉPÔT & ENFOUISSEMENT</text></g>
+                  <g><rect x="770" y="375" width="190" height="34" rx="17" fill="#fff" opacity=".94"/><text x="865" y="397" text-anchor="middle" fill="#a33c2c">CHALEUR EN PROFONDEUR</text></g>
+                </g>
+                <g class="rc-particles" fill="#e9c18a">
+                  <circle r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M270 220 C360 245 400 300 490 300 S600 285 690 320"/></circle>
+                  <circle r="4"><animateMotion dur="8.5s" begin="-2s" repeatCount="indefinite" path="M300 245 C390 270 430 315 520 310 S620 300 710 340"/></circle>
+                  <circle r="5"><animateMotion dur="9s" begin="-5s" repeatCount="indefinite" path="M330 260 C420 280 450 320 540 320 S650 310 740 350"/></circle>
+                </g>
+                <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M80 90 l-8 17 M112 96 l-8 17 M145 91 l-8 17 M178 100 l-8 17"><animate attributeName="opacity" values=".1;.9;.1" dur="1.5s" repeatCount="indefinite"/></path></g>
+              </g>
+            </svg>
           </div>
-          <p class="text-xs text-stone-600"><strong>À retenir :</strong> les atomes et les éléments chimiques sont réutilisés dans de nouveaux minéraux et de nouvelles roches. Mais le trajet n’est pas une boucle automatique : certains matériaux restent dans les sols ou les sédiments, d’autres sont enfouis, métamorphisés ou recyclés en profondeur. Cela se déroule à l’échelle des temps géologiques.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="rockcycle-steps grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 sm:p-6">
+            <div class="rockcycle-step"><span>01</span><strong>La montagne s’use</strong><p>Pluie, gel et réactions chimiques altèrent les roches. L’érosion libère des grains et des fragments.</p></div>
+            <div class="rockcycle-step"><span>02</span><strong>Les sédiments voyagent</strong><p>L’eau, le vent ou la glace les transportent. Ils se déposent dans un lac, une plaine ou au fond de la mer.</p></div>
+            <div class="rockcycle-step"><span>03</span><strong>Une nouvelle roche se forme</strong><p>Enfouis sous d’autres dépôts, les sédiments se compactent et se cimentent : une roche sédimentaire peut apparaître.</p></div>
+            <div class="rockcycle-step"><span>04</span><strong>La profondeur transforme</strong><p>Pression et chaleur peuvent métamorphiser la roche. Si elle fond puis refroidit, une roche magmatique peut se former.</p></div>
+          </div>
+          <div class="rockcycle-foot px-5 pb-5 sm:px-7 sm:pb-7">
+            <p><strong>Le savais-tu ?</strong> Les mêmes éléments chimiques peuvent participer à plusieurs générations de minéraux et de roches. Ce cycle n’est pas une boucle obligatoire : certains matériaux restent dans les sols ou les sédiments pendant très longtemps, et les roches ne suivent pas toutes le même chemin.</p>
+          </div>
+        </div>        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
           <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>1. La roche n’est plus reconnaissable</strong><p class="text-stone-600">Les fissures s’élargissent, les minéraux se séparent et certains se transforment en argiles et en oxydes.</p></div>
           <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>2. Il reste une altérite</strong><p class="text-stone-600">Un matériau meuble composé de grains résistants, de fragments et de minéraux nouvellement formés. Il peut être épais.</p></div>
           <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>3. Le sol se différencie</strong><p class="text-stone-600">La matière organique, les organismes, l’eau et les transferts de matière organisent progressivement des horizons de sol.</p></div>
