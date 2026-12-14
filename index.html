@@ -831,16 +831,12 @@
     <!-- ONGLET 4 : ALTÉRATION & SOL AGRICOLE                                  -->
     <!-- ===================================================================== -->
     <section id="section-alter" class="hidden space-y-6">
-      <div class="glass-card rounded-2xl border-l-4 border-sol-olivine p-5 space-y-3">
-        <h3 class="text-lg font-extrabold text-sol-terre">Et quand la roche est très altérée, que devient-elle ?</h3>
-        <p class="text-sm text-stone-700">La roche compacte peut progressivement devenir une <strong>arène</strong> (matériau meuble issu de la désagrégation), puis participer à la formation d’un sol organisé en horizons. Les minéraux les plus sensibles se transforment en nouveaux minéraux, notamment des argiles et des oxydes. Les minéraux résistants, comme une partie du quartz, peuvent toutefois rester présents.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-          <div class="rounded-xl bg-stone-50 p-3"><strong>1. Roche très altérée</strong><p class="mt-1 text-stone-600">La roche perd sa cohésion ; ses fragments et ses minéraux se séparent.</p></div>
-          <div class="rounded-xl bg-stone-50 p-3"><strong>2. Matériau parental meuble</strong><p class="mt-1 text-stone-600">L’arène et les minéraux transformés constituent une partie du matériau dans lequel le sol se développe.</p></div>
-          <div class="rounded-xl bg-stone-50 p-3"><strong>3. Sol avec des horizons</strong><p class="mt-1 text-stone-600">Matière organique, organismes, eau et transferts de matière contribuent à différencier les horizons du sol.</p></div>
-        </div>
-        <p class="text-sm text-stone-700"><strong>À retenir :</strong> « tout altéré » ne signifie pas que tout disparaît ni que tous les minéraux deviennent de l’argile. L’altération ralentit ou se poursuit selon l’eau, le climat, la roche et le drainage ; le sol reste un milieu qui évolue.</p>
+      <div class="flex flex-wrap gap-2 rounded-2xl bg-stone-100 p-2" role="tablist" aria-label="Les étapes de formation du sol">
+        <button id="alter-subtab-btn-basic" onclick="setAlterSubtab('basic')" class="alter-subtab-btn rounded-xl bg-sol-terre px-4 py-2.5 text-sm font-bold text-white shadow" role="tab" aria-selected="true">1. Comprendre simplement : de la roche au sol agricole</button>
+        <button id="alter-subtab-btn-animation" onclick="setAlterSubtab('animation')" class="alter-subtab-btn rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-sol-terre border border-stone-300" role="tab" aria-selected="false">2. Altération &amp; Sol agricole — De la roche-mère au sol cultivé</button>
+        <button id="alter-subtab-btn-after" onclick="setAlterSubtab('after')" class="alter-subtab-btn rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-sol-terre border border-stone-300" role="tab" aria-selected="false">3. Et quand la roche est très altérée, que devient-elle ?</button>
       </div>
+      <div id="alter-subtab-basic" class="alter-subtab-panel space-y-6">
       <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-3">
         <h3 class="text-lg font-extrabold text-sol-terre">Comprendre simplement : de la roche au sol agricole</h3>
         <p class="text-sm text-stone-700">Le sol se forme peu à peu à partir de la roche située dessous. L'eau de pluie, l'air et les variations de température cassent et transforment les minéraux : c'est <strong>l'altération</strong>.</p>
@@ -851,6 +847,9 @@
         </div>
         <p class="text-sm text-stone-700"><strong>À retenir :</strong> on ne cultive pas directement la roche. On cultive le sol qui s'est formé au-dessus, et la roche d'origine influence ses propriétés.</p>
       </div>
+
+      </div>
+      <div id="alter-subtab-animation" class="alter-subtab-panel hidden space-y-6">
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-goethite">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -864,6 +863,7 @@
           </button>
         </div>
       </div>
+
 
       <!-- Contrôles du simulateur agricole -->
       <div class="glass-card rounded-2xl p-5 shadow-md space-y-4">
@@ -929,6 +929,29 @@
             </ol>
           </div>
         </div>
+      </div>
+
+      </div>
+      <div id="alter-subtab-after" class="alter-subtab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl border-l-4 border-sol-goethite p-5 space-y-4">
+        <h3 class="text-lg font-extrabold text-sol-terre">Quand toute la roche-mère a été transformée, que reste-t-il ?</h3>
+        <p class="text-sm text-stone-700">Dans la partie supérieure du profil, la roche compacte peut avoir complètement perdu sa structure : on ne reconnaît plus le granite ou le basalte de départ. Elle a été transformée en un matériau meuble appelé <strong>altérite</strong> ; dans le cas du granite désagrégé, on parle souvent d’<strong>arène granitique</strong>. C’est dans ce matériau que le sol se développe.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>1. La roche n’est plus reconnaissable</strong><p class="text-stone-600">Les fissures s’élargissent, les minéraux se séparent et certains se transforment en argiles et en oxydes.</p></div>
+          <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>2. Il reste une altérite</strong><p class="text-stone-600">Un matériau meuble composé de grains résistants, de fragments et de minéraux nouvellement formés. Il peut être épais.</p></div>
+          <div class="rounded-xl bg-stone-50 p-4 space-y-1"><strong>3. Le sol se différencie</strong><p class="text-stone-600">La matière organique, les organismes, l’eau et les transferts de matière organisent progressivement des horizons de sol.</p></div>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+          <strong class="text-sol-terre">Et la roche saine, elle est où ?</strong>
+          <p class="text-sm text-stone-700">Elle peut se trouver plus bas, sous une épaisse couche d’altérite. Dans certains profils très développés, elle n’apparaît pas à la profondeur observée par les élèves : cela ne veut pas dire qu’elle a disparu de toute la planète, mais qu’elle a été transformée dans la zone étudiée.</p>
+        </div>
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 space-y-2">
+          <strong class="text-sol-terre">Et si les matériaux sont emportés ?</strong>
+          <p class="text-sm text-stone-700">L’érosion peut enlever une partie ou la totalité du sol et des altérites. Le sol peut alors devenir très mince, laisser apparaître la roche ou se reformer plus tard à partir de matériaux restants ou apportés.</p>
+        </div>
+        <p class="text-sm text-stone-700"><strong>À retenir :</strong> quand la roche-mère est entièrement transformée dans la zone observée, le sol ne repose pas sur du vide : il se développe dans les matériaux issus de cette transformation. La limite entre sol, altérite et roche saine est progressive et varie selon les lieux.</p>
+      </div>
+
       </div>
     </section>
 
@@ -1095,6 +1118,25 @@
     // =========================================================================
     // NAVIGATION PAR ONGLETS
     // =========================================================================
+    function setAlterSubtab(id) {
+      ['basic', 'animation', 'after'].forEach(key => {
+        const panel = document.getElementById('alter-subtab-' + key);
+        const button = document.getElementById('alter-subtab-btn-' + key);
+        if (!panel || !button) return;
+        panel.classList.toggle('hidden', key !== id);
+        button.classList.toggle('bg-sol-terre', key === id);
+        button.classList.toggle('text-white', key === id);
+        button.classList.toggle('shadow', key === id);
+        button.classList.toggle('bg-white', key !== id);
+        button.classList.toggle('text-sol-terre', key !== id);
+        button.classList.toggle('border', key !== id);
+        button.classList.toggle('border-stone-300', key !== id);
+        button.classList.toggle('font-bold', key === id);
+        button.classList.toggle('font-semibold', key !== id);
+        button.setAttribute('aria-selected', key === id ? 'true' : 'false');
+      });
+      if (id === 'animation') { resizeAlterCanvas(); updateAlterationStats(); }
+    }
     function setMicroSubtab(id) {
       ['eye', 'thin', 'scope'].forEach(key => {
         const panel = document.getElementById('micro-subtab-' + key);
