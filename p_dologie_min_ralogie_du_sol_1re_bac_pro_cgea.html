@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pédologie & Minéralogie du Sol — 1re Bac Pro CGEA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            sol: {
+              terre: '#3E2F26',
+              ardoise: '#242B30',
+              ocre: '#B85D19',
+              goethite: '#9E3E14',
+              olivine: '#6A8D39',
+              olivineClair: '#9EC45B',
+              creme: '#F7F4EE',
+              papier: '#EFECE4',
+              cuivre: '#C87D32',
+              gibbsite: '#5E8C8A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EE;
+      color: #242B30;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(62, 47, 38, 0.14);
+    }
+    canvas {
+      touch-action: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #D6CFC2;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #B85D19;
+      border: 2px solid #FFF;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      margin-top: -6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- EN-TÊTE PÉDAGOGIQUE & SUIVI DE PROGRESSION -->
+  <header class="bg-sol-ardoise text-white shadow-xl border-b-4 border-sol-ocre sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Titre & Référentiel -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sol-ocre to-sol-cuivre flex items-center justify-center shrink-0 shadow-md border border-amber-300/30">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-sol-olivine/30 text-sol-olivineClair border border-sol-olivineClair/40 rounded-md">
+                1re Bac Pro CGEA
+              </span>
+              <span class="text-xs text-stone-300">Partie 2 — Étude physico-chimique</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              Pédologie & Minéralogie du Sol
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-300">
+              Les constituants physiques du sol : <span class="text-amber-300 font-medium">la fraction minérale</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Tableau de bord de progression & Réinitialisation -->
+        <div class="flex flex-wrap items-center gap-3 bg-black/25 px-3.5 py-2 rounded-xl border border-white/10">
+          <div class="flex flex-col min-w-[170px] sm:min-w-[210px]">
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-stone-300">Progression globale</span>
+              <span id="global-progress-text" class="text-amber-300">0 % (0/11)</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-700 rounded-full overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-gradient-to-r from-sol-olivineClair via-amber-400 to-sol-ocre transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center gap-2 mt-1 text-[11px] text-stone-400">
+              <span id="badge-quiz" class="px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700">Exercices: 0/6</span>
+              <span id="badge-micro" class="px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700">Microscope: 0/4</span>
+              <span id="badge-alter" class="px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700">Altération: 0/1</span>
+            </div>
+          </div>
+
+          <button onclick="requestResetProgress()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-700/50 transition flex items-center gap-1.5" title="Réinitialiser la progression">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION PAR 4 ONGLETS DISTINCTS -->
+      <nav class="mt-3 pt-2 border-t border-white/10 flex overflow-x-auto gap-1.5 pb-1 no-scrollbar" aria-label="Modules pédagogiques">
+        <button id="tab-btn-doc" onclick="switchTab('doc')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-sol-ocre text-white shadow">
+          <span>1. Cours / Documents</span>
+        </button>
+        <button id="tab-btn-exercises" onclick="switchTab('exercises')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
+          <span>2. Exercices</span>
+        </button>
+        <button id="tab-btn-micro" onclick="switchTab('micro')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
+          <span>3. Microscope</span>
+        </button>
+        <button id="tab-btn-alter" onclick="switchTab('alter')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
+          <span>4. Altération & Sol agricole</span>
+        </button>
+        <button id="tab-btn-sources" onclick="switchTab('sources')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
+          <span>5. Sources & Références</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BOÎTE DE MESSAGE MODALE (SANS alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+      <h3 id="modal-title" class="text-lg font-bold text-sol-terre mb-2">Réinitialiser la progression</h3>
+      <p id="modal-body" class="text-sm text-stone-600 mb-5">Voulez-vous vraiment remettre à zéro tous vos exercices validés, missions microscope et observations d'altération ?</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 transition">Annuler</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sol-goethite hover:bg-red-800 text-white transition">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-sol-ardoise text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-sol-olivineClair max-w-sm">
+    <div class="flex items-center gap-3">
+      <span class="text-xl">🌾</span>
+      <div>
+        <p id="toast-title" class="text-xs font-bold uppercase tracking-wider text-sol-olivineClair">Progression enregistrée</p>
+        <p id="toast-msg" class="text-sm text-stone-100">Activité validée avec succès !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 1 : COURS / DOCUMENTS (FICHES A À E + INTÉRÊT AGRICOLE)      -->
+    <!-- ===================================================================== -->
+    <section id="section-doc" class="space-y-7">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-ocre">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Cours & Documents — La fraction minérale du sol</h2>
+            <p class="text-sm text-stone-600 mt-1">
+              Parcours les <strong>5 fiches de cours</strong> illustrées par des rendus minéralogiques photoréalistes et comprends l'utilité concrète de ces notions pour ton futur métier en agriculture.
+            </p>
+          </div>
+          <button onclick="switchTab('exercises')" class="shrink-0 px-4 py-2.5 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white font-bold text-sm shadow transition text-center">
+            Passer à l'onglet Exercices →
+          </button>
+        </div>
+      </div>
+
+      <!-- Sélecteur de Fiches (A à E) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button onclick="selectFiche('A')" id="btn-fiche-A" class="fiche-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-sol-terre text-white shadow transition">
+            Fiche A · 3 Phases & 4 Fractions
+          </button>
+          <button onclick="selectFiche('B')" id="btn-fiche-B" class="fiche-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-sol-terre border border-stone-300 hover:bg-stone-100 transition">
+            Fiche B · Minéraux hérités
+          </button>
+          <button onclick="selectFiche('C')" id="btn-fiche-C" class="fiche-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-sol-terre border border-stone-300 hover:bg-stone-100 transition">
+            Fiche C · Altérabilité différentielle
+          </button>
+          <button onclick="selectFiche('D')" id="btn-fiche-D" class="fiche-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-sol-terre border border-stone-300 hover:bg-stone-100 transition">
+            Fiche D · Minéraux secondaires
+          </button>
+          <button onclick="selectFiche('E')" id="btn-fiche-E" class="fiche-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-sol-terre border border-stone-300 hover:bg-stone-100 transition">
+            Fiche E · Roche-mère, argiles & métier agricole
+          </button>
+        </div>
+
+        <!-- FICHE A : 3 PHASES & 4 FRACTIONS -->
+        <div id="fiche-content-A" class="fiche-panel glass-card rounded-2xl p-6 shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-sol-goethite">1. Les composants du sol</span>
+              <h3 class="text-xl font-bold text-sol-terre">Un sol est un système à 3 phases et 4 fractions</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Sur une parcelle agricole, le sol fonctionne comme un milieu vivant structuré en <strong>3 phases</strong> et <strong>4 fractions</strong> :
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-4 rounded-xl bg-sol-papier border border-stone-300">
+                  <h4 class="font-bold text-sol-terre text-sm mb-2 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sol-ocre"></span> Les 3 Phases du système
+                  </h4>
+                  <ul class="text-xs sm:text-sm space-y-1.5 text-stone-700">
+                    <li><strong>1. Air</strong> (phase gazeuse) : circule dans les pores et permet la respiration des racines et des micro-organismes.</li>
+                    <li><strong>2. Eau</strong> (phase liquide) : réserve hydrique et solution du sol transportant les éléments nutritifs.</li>
+                    <li><strong>3. Éléments solides</strong> (phase solide) : charpente minérale et matière organique du sol.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-sol-papier border border-stone-300">
+                  <h4 class="font-bold text-sol-terre text-sm mb-2 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sol-olivine"></span> Les 4 Fractions du sol
+                  </h4>
+                  <ul class="text-xs sm:text-sm space-y-1.5 text-stone-700">
+                    <li><strong>1. Fraction minérale :</strong> issue du substrat géologique, plus ou moins transformée par altération.</li>
+                    <li><strong>2. Fraction organique :</strong> résidus végétaux/animaux et humus.</li>
+                    <li><strong>3. Fraction liquide :</strong> eau et ions dissous disponibles pour la plante.</li>
+                    <li><strong>4. Fraction gazeuse :</strong> air du sol (dioxygène, dioxyde de carbone, azote).</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-stone-800">
+                <strong>À quoi ça sert au champ ?</strong> Si un sol est trop compacté ou gorgé d'eau, l'air du sol (dioxygène, dioxyde de carbone, azote) manque : les racines respirent mal, l'enracinement est superficiel et le passage des engins agricoles provoque du tassement.
+              </div>
+            </div>
+
+            <!-- Schéma interactif de la porosité du sol -->
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-stone-200 shadow-inner">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Équilibre Eau / Air dans la porosité</span>
+                <div class="flex items-center gap-2">
+                  <label for="humidity-slider" class="text-xs font-semibold text-sol-terre">Humidité :</label>
+                  <input id="humidity-slider" type="range" min="15" max="85" value="45" oninput="updateSoilPhaseDiagram(this.value)" class="w-28">
+                  <span id="humidity-val" class="text-xs font-bold text-blue-700 w-9">45 %</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div class="relative rounded-xl overflow-hidden border border-stone-300 bg-stone-100 aspect-square">
+                  <canvas id="phase-canvas" class="w-full h-full"></canvas>
+                </div>
+
+                <div class="flex flex-col justify-between h-full space-y-3">
+                  <div class="h-56 w-full rounded-xl overflow-hidden border border-stone-300 flex flex-col font-bold text-xs shadow-sm">
+                    <div id="bar-air" class="bg-stone-100 text-stone-700 flex items-center justify-center transition-all duration-300 border-b border-stone-300" style="height: 27.5%">
+                      Air (<span id="pct-air">27.5</span> %)
+                    </div>
+                    <div id="bar-eau" class="bg-sky-300/80 text-sky-950 flex items-center justify-center transition-all duration-300 border-b border-stone-300" style="height: 22.5%">
+                      Eau (<span id="pct-eau">22.5</span> %)
+                    </div>
+                    <div class="bg-[#8C8275] text-white flex flex-col items-center justify-center px-2 text-center" style="height: 50%">
+                      <span>Éléments solides (50 %)</span>
+                      <span class="text-[10px] font-normal text-stone-200 mt-0.5">(Fraction minérale + Fraction organique)</span>
+                    </div>
+                  </div>
+                  <p id="humidity-comment" class="text-xs text-stone-600 italic bg-stone-50 p-2.5 rounded-lg border border-stone-200">
+                    État ressuyé favorable aux cultures et au travail du sol : équilibre entre eau disponible et air du sol.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FICHE B : MINÉRAUX HÉRITÉS (RENDUS PHOTORÉALISTES CANVAS SANS BANDE DE COULEUR) -->
+        <div id="fiche-content-B" class="fiche-panel hidden glass-card rounded-2xl p-6 shadow-md space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-stone-200 text-stone-800">a. La fraction minérale — Origine géologique</span>
+            <h3 class="text-xl font-bold text-sol-terre mt-1">Les minéraux hérités (= déjà présents dans la roche-mère)</h3>
+            <p class="text-sm text-stone-600 mt-1">
+              Issus du substrat géologique, ils comprennent les <strong>silicates</strong> (dans les <strong>granites</strong> et les <strong>basaltes</strong>) et les <strong>carbonates</strong> (<strong>calcite</strong> et <strong>dolomite</strong>). Chaque vignette ci-dessous est générée en rendu photoréaliste naturel (grains, clivages, reflets et relief) sans bande de couleur artificielle.
+            </p>
+          </div>
+
+          <!-- Bloc 1 : Silicates dans le Granite -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre border-b border-stone-200 pb-1.5">
+              1. Silicates dans les roches types granites (roche acide) : quartz, feldspath, mica noir
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="granite_roche"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Granite (roche-mère)</div>
+                  <p class="text-xs text-stone-600 mt-1">Roche grenue cristalline associant grains de quartz gris translucides, feldspaths blancs et paillettes de mica noir.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="quartz"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Quartz</div>
+                  <p class="text-xs text-stone-600 mt-1">Grains vitreux gris clair à translucides, cassure conchoïdale nette, très résistant à l'altération.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="feldspath"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Feldspath</div>
+                  <p class="text-xs text-stone-600 mt-1">Cristaux blancs ou rosés opaques à éclat nacré/vitreux, présentant des plans de clivage nets.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="mica_noir"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Mica noir</div>
+                  <p class="text-xs text-stone-600 mt-1">Lamelles noires brillantes superposées en feuillets souples qui se clivent très facilement.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloc 2 : Silicates dans le Basalte -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre border-b border-stone-200 pb-1.5">
+              2. Silicates dans les roches types basaltes (roche basique) : olivine vert clair, pyroxène noir et vert foncé
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-800"><canvas class="mineral-thumb w-full h-full" data-specimen="basalte_roche"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Basalte (roche-mère)</div>
+                  <p class="text-xs text-stone-600 mt-1">Roche volcanique sombre riche en fer et magnésium, renfermant olivine vert clair et pyroxènes.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-800"><canvas class="mineral-thumb w-full h-full" data-specimen="olivine"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Olivine (vert clair)</div>
+                  <p class="text-xs text-stone-600 mt-1">Grains vert clair à vert pistache translucides, éclat vitreux, très altérables sous l'action de l'eau.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-800"><canvas class="mineral-thumb w-full h-full" data-specimen="pyroxene_noir"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Pyroxène noir</div>
+                  <p class="text-xs text-stone-600 mt-1">Cristaux trapus noir intense à éclat vitreux-résineux, riches en magnésium, fer et calcium.</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm">
+                <div class="h-36 w-full bg-stone-800"><canvas class="mineral-thumb w-full h-full" data-specimen="pyroxene_vert"></canvas></div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-sol-terre">Pyroxène vert foncé</div>
+                  <p class="text-xs text-stone-600 mt-1">Variété vert sombre à relief marqué, associée à l'olivine dans les roches basiques.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloc 3 : Carbonates -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre border-b border-stone-200 pb-1.5">
+              3. Carbonates : calcite et dolomite
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm flex flex-col sm:flex-row">
+                <div class="h-36 sm:h-auto sm:w-44 shrink-0 bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="calcite"></canvas></div>
+                <div class="p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="font-bold text-sm text-sol-terre">Calcite</div>
+                    <p class="text-xs text-stone-600 mt-1">Cristaux blancs à translucides à clivages rhomboédriques caractéristiques. Réagit par effervescence vive à l'acide chlorhydrique.</p>
+                  </div>
+                  <button onclick="runFicheHcl('calcite')" class="mt-2 self-start px-3 py-1 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition">
+                    Tester l'effervescence (HCl)
+                  </button>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-stone-300 overflow-hidden shadow-sm flex flex-col sm:flex-row">
+                <div class="h-36 sm:h-auto sm:w-44 shrink-0 bg-stone-200"><canvas class="mineral-thumb w-full h-full" data-specimen="dolomite"></canvas></div>
+                <div class="p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="font-bold text-sm text-sol-terre">Dolomite</div>
+                    <p class="text-xs text-stone-600 mt-1">Carbonate de calcium et de magnésium blanc-gris à reflets rosés/nacrés ; effervescence très faible à froid sur bloc compact.</p>
+                  </div>
+                  <button onclick="runFicheHcl('dolomite')" class="mt-2 self-start px-3 py-1 rounded-lg bg-stone-700 hover:bg-stone-800 text-white text-xs font-bold transition">
+                    Tester l'effervescence (HCl)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="fiche-hcl-box" class="hidden p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-950"></div>
+          </div>
+        </div>
+
+        <!-- FICHE C : ALTÉRABILITÉ DIFFÉRENTIELLE -->
+        <div id="fiche-content-C" class="fiche-panel hidden glass-card rounded-2xl p-6 shadow-md space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-sol-goethite">Comportement face à l'eau et au climat</span>
+            <h3 class="text-xl font-bold text-sol-terre mt-1">L'altérabilité différentielle : le quartz est résistant, les olivines sont très altérables</h3>
+            <p class="text-sm text-stone-600 mt-1">
+              Sous l'effet de l'eau, du climat et des réactions chimiques dans le sol, tous les minéraux hérités ne s'altèrent pas à la même vitesse.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-emerald-50/80 border-2 border-emerald-500 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Résistance élevée</div>
+              <h4 class="text-lg font-bold text-sol-terre">Le quartz est résistant</h4>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Le <strong>quartz</strong> résiste fortement à l'altération chimique. Même lorsque la roche-mère est profondément altérée, les grains de quartz subsistent dans le sol et alimentent la fraction sableuse.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-red-50/80 border-2 border-red-500 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-800">Altérabilité très forte</div>
+              <h4 class="text-lg font-bold text-sol-terre">Les olivines sont très altérables</h4>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                À l'inverse, les <strong>olivines</strong> (notamment l'olivine vert clair du basalte) sont <strong>très altérables</strong>. Elles se dégradent rapidement au contact de l'eau et des solutions du sol, libérant des éléments qui participent à la formation de minéraux secondaires.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FICHE D : MINÉRAUX SECONDAIRES -->
+        <div id="fiche-content-D" class="fiche-panel hidden glass-card rounded-2xl p-6 shadow-md space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sol-ocre/15 text-sol-goethite">Produits de la transformation du sol</span>
+            <h3 class="text-xl font-bold text-sol-terre mt-1">Les minéraux secondaires : argiles et oxydes / hydroxydes de Fe et Al</h3>
+            <p class="text-sm text-stone-600 mt-1">
+              Contrairement aux minéraux hérités déjà présents dans la roche-mère, les <strong>minéraux secondaires</strong> sont formés par l'altération dans le sol.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-5 border border-stone-300 shadow-sm space-y-3">
+              <h4 class="font-bold text-sol-terre text-base">1. Les Argiles</h4>
+              <ul class="text-xs sm:text-sm space-y-2.5 text-stone-700">
+                <li class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                  <strong>Smectites :</strong> argiles gonflantes à forte capacité de rétention en eau et d'échange d'ions ; associées plutôt à l'altération d'une roche basique (comme le basalte).
+                </li>
+                <li class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                  <strong>Illites :</strong> minéraux argileux présents notamment selon les conditions d'altération (notamment sur roches basiques ou issues de micas).
+                </li>
+                <li class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                  <strong>Kaolinites :</strong> argiles peu gonflantes, formées plutôt lors de l'altération d'une roche acide (comme le granite).
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-stone-300 shadow-sm space-y-3">
+              <h4 class="font-bold text-sol-terre text-base">2. Oxydes et hydroxydes de Fer (Fe) et d'Aluminium (Al)</h4>
+              <ul class="text-xs sm:text-sm space-y-2.5 text-stone-700">
+                <li class="p-3.5 rounded-xl bg-orange-50/80 border border-orange-200">
+                  <strong>Goethite (Fe) :</strong> oxyde/hydroxyde de fer de teinte ocre-rouille à brun-jaune, qui donne sa couleur chaude à de nombreux sols et joue un rôle clé dans la structure.
+                </li>
+                <li class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+                  <strong>Gibbsite (Al) :</strong> hydroxyde d'aluminium formé lors d'altérations poussées, à aspect clair / vert-bleuté nacré.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FICHE E : ROCHE-MÈRE, ARGILES & INTÉRÊT POUR UN FUTUR AGRICULTEUR -->
+        <div id="fiche-content-E" class="fiche-panel hidden glass-card rounded-2xl p-6 shadow-md space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sol-olivine/20 text-sol-olivine">Lien roche-mère / argile & pratique agricole</span>
+            <h3 class="text-xl font-bold text-sol-terre mt-1">Roche acide ou roche basique : quel impact sur les argiles et la conduite des cultures ?</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-white border-2 border-stone-300 space-y-2">
+              <div class="text-xs font-extrabold uppercase text-stone-500">Roche acide (ex. Granite)</div>
+              <div class="text-base font-bold text-sol-goethite">→ Donne plutôt de la kaolinite</div>
+              <p class="text-xs sm:text-sm text-stone-700">
+                Les sols sur roches acides riches en quartz et pauvres en bases sont souvent plus filtrants, parfois plus acides et sensibles au lessivage : l'agriculteur surveille le pH, l'amendement calcique/magnésien si nécessaire et le fractionnement de la fertilisation.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border-2 border-sol-olivine space-y-2">
+              <div class="text-xs font-extrabold uppercase text-sol-olivine">Roche basique (ex. Basalte)</div>
+              <div class="text-base font-bold text-sol-olivine">→ Donne plutôt des smectites (ainsi que des illites selon conditions)</div>
+              <p class="text-xs sm:text-sm text-stone-700">
+                Les sols riches en smectites retiennent davantage l'eau et les éléments fertilisants, mais gonflent quand ils sont humides et se rétractent/fissurent en séchant : il faut choisir le bon créneau d'humidité pour travailler le sol et éviter le tassement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Encadré pratique : Intérêt pour un futur agriculteur / technicien agricole -->
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2.5">
+            <h4 class="text-base font-bold text-sol-terre">🌾 Pourquoi tout cela est utile à un futur agriculteur (1re Bac Pro CGEA) ?</h4>
+            <ul class="text-xs sm:text-sm text-stone-800 space-y-1.5 list-disc pl-5">
+              <li><strong>Eau et aération des racines :</strong> comprendre la répartition entre solides, eau et air du sol pour gérer l'irrigation, le drainage et éviter l'asphyxie racinaire.</li>
+              <li><strong>Travail du sol et portance des engins :</strong> anticiper le gonflement/retrait des sols argileux à smectites ou la battance/friabilité des sols sableux riches en quartz.</li>
+              <li><strong>pH, chaulage et nutrition des plantes :</strong> relier la nature minérale (carbonates, roche acide ou basique, argiles, oxydes de Fe et Al) à la disponibilité des éléments nutritifs et aux choix d'amendements.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 2 : EXERCICES (DÉDIÉ ET COMPLET — 6 ÉTAPES INTERACTIVES)      -->
+    <!-- ===================================================================== -->
+    <section id="section-exercises" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-ardoise">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Onglet Exercices — Entraînement guidé 1re Bac Pro CGEA</h2>
+            <p class="text-sm text-stone-600 mt-1">
+              Réponds aux 6 exercices progressifs (QCM, repérage des minéraux hérités, classement hérités/secondaires, altérabilité différentielle, lien roche-mère/argile et cas concret agricole).
+            </p>
+          </div>
+          <span id="exercises-score-badge" class="px-3.5 py-2 rounded-xl bg-sol-ardoise text-amber-300 text-xs font-bold shrink-0">
+            Exercices validés : 0 / 6
+          </span>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 shadow-md space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <span id="quiz-step-indicator" class="text-xs font-extrabold uppercase tracking-wider text-sol-ocre">Exercice 1 / 6</span>
+          <div class="flex flex-wrap gap-1.5" id="quiz-step-pills"></div>
+        </div>
+
+        <div id="quiz-stage-container" class="min-h-[260px]"></div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+          <button id="btn-prev-step" onclick="changeQuizStep(-1)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-800 disabled:opacity-40 transition">
+            ← Exercice précédent
+          </button>
+          <button id="btn-next-step" onclick="changeQuizStep(1)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sol-ardoise hover:bg-stone-700 text-white disabled:opacity-40 transition">
+            Exercice suivant →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 3 : MICROSCOPE PÉTROGRAPHIQUE (LPNA / LPA — SÉLECTION PROPRE)  -->
+    <!-- ===================================================================== -->
+    <section id="section-micro" class="hidden space-y-6">
+      <!-- Bannière d'explication claire du microscope polarisant et de son intérêt -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-olivine space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Microscope polarisant pétrographique (LPNA / LPA)</h2>
+            <p class="text-sm text-stone-700 mt-1">
+              <strong>Qu'est-ce qu'un microscope polarisant et quel est son intérêt ?</strong> C'est un microscope équipé de deux filtres polarisants : le <em>polariseur</em> sous la lame mince et l'<em>analyseur</em> au-dessus.
+              En <strong>LPNA</strong> (lumière naturelle, sans l'analyseur), on observe la couleur propre, la forme, les cassures et les clivages des grains.
+              En <strong>LPA</strong> (lumière polarisée analysée, filtres croisés), la lumière traversant les cristaux révèle des couleurs d'interférence et des extinctions lorsque l'on tourne la platine : cela permet de distinguer des minéraux qui se ressemblent en lumière ordinaire (par exemple différencier le quartz du feldspath ou repérer l'olivine).
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-sol-ardoise text-amber-300 text-xs font-bold shrink-0 self-start">
+            Missions validées : <span id="micro-mission-count">0</span> / 4
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Colonne gauche : Lame mince + Liste de sélection propre des minéraux + Chasse aux minéraux -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="glass-card rounded-2xl p-4 shadow-sm space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">1. Choix de la lame mince</h3>
+            <div class="grid grid-cols-1 gap-2">
+              <button onclick="selectMicroSlide('granite')" id="slide-btn-granite" class="slide-btn text-left p-3 rounded-xl border-2 border-sol-ocre bg-amber-50/70 transition">
+                <div class="font-bold text-sm text-sol-terre">Lame 1 : Granite (roche acide)</div>
+                <div class="text-xs text-stone-600">Quartz, feldspath, mica noir</div>
+              </button>
+              <button onclick="selectMicroSlide('basalte')" id="slide-btn-basalte" class="slide-btn text-left p-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
+                <div class="font-bold text-sm text-sol-terre">Lame 2 : Basalte (roche basique)</div>
+                <div class="text-xs text-stone-600">Olivine vert clair, pyroxènes noir et vert foncé</div>
+              </button>
+              <button onclick="selectMicroSlide('carbonate')" id="slide-btn-carbonate" class="slide-btn text-left p-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
+                <div class="font-bold text-sm text-sol-terre">Lame 3 : Roche carbonatée</div>
+                <div class="text-xs text-stone-600">Calcite & dolomite</div>
+              </button>
+              <button onclick="selectMicroSlide('sol_altere')" id="slide-btn-sol_altere" class="slide-btn text-left p-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
+                <div class="font-bold text-sm text-sol-terre">Lame 4 : Sol en cours d'altération</div>
+                <div class="text-xs text-stone-600">Quartz résistant, argiles, goethite (Fe)</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sélection directe d'un minéral de la lame active (zéro barre orange parasite) -->
+          <div class="glass-card rounded-2xl p-4 shadow-sm space-y-2.5">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">2. Sélectionner un minéral de la lame</h3>
+            <div id="slide-mineral-picker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Chasse aux minéraux (4 missions) -->
+          <div class="glass-card rounded-2xl p-4 shadow-sm border-t-4 border-sol-olivine space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">3. Chasse aux minéraux</h3>
+              <span class="text-xs font-semibold text-sol-olivine">Clique sur un minéral</span>
+            </div>
+            <div class="space-y-2" id="micro-missions-list"></div>
+          </div>
+        </div>
+
+        <!-- Colonne centrale : Oculaire circulaire & Contrôles optiques -->
+        <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+          <div class="relative w-full max-w-[430px] aspect-square rounded-full p-3 bg-gradient-to-b from-stone-800 via-stone-900 to-black shadow-2xl border-4 border-stone-700 flex items-center justify-center">
+            <canvas id="microscope-canvas" class="w-full h-full rounded-full cursor-crosshair"></canvas>
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold tracking-wider border border-white/20 pointer-events-none flex items-center gap-2">
+              <span id="hud-mode-badge" class="text-amber-300">LPNA</span>
+              <span>•</span>
+              <span id="hud-angle-badge">0°</span>
+              <span>•</span>
+              <span id="hud-zoom-badge">×10</span>
+            </div>
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 px-3 py-1 rounded bg-black/70 text-white text-[10px] font-mono pointer-events-none flex flex-col items-center">
+              <div id="scale-bar-line" class="h-0.5 bg-white mb-0.5 transition-all" style="width: 65px;"></div>
+              <span id="scale-bar-label">500 µm</span>
+            </div>
+          </div>
+
+          <div class="w-full glass-card rounded-2xl p-4 shadow-md space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-200">
+              <span class="text-xs font-extrabold uppercase text-sol-terre">Mode d'éclairage :</span>
+              <div class="grid grid-cols-2 gap-1.5 bg-stone-200 p-1 rounded-xl">
+                <button id="btn-lpna" onclick="setPolarizationMode(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sol-terre shadow transition">
+                  LPNA (Naturelle)
+                </button>
+                <button id="btn-lpa" onclick="setPolarizationMode(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition">
+                  LPA (Polarisée)
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-sol-terre">Rotation de la platine :</span>
+                <span id="stage-angle-label" class="text-sol-ocre">0°</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input id="stage-rotation-slider" type="range" min="0" max="360" value="0" oninput="setStageAngle(this.value)" class="flex-1">
+                <button onclick="toggleAutoRotate()" id="btn-auto-rotate" class="px-2.5 py-1 rounded-lg bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-800 transition">
+                  ↻ Auto
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div>
+                <span class="block text-xs font-bold text-sol-terre mb-1.5">Grossissement :</span>
+                <div class="flex gap-1.5">
+                  <button onclick="setMicroZoom(4)" id="zoom-btn-4" class="zoom-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-stone-200 text-stone-800">×4</button>
+                  <button onclick="setMicroZoom(10)" id="zoom-btn-10" class="zoom-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-sol-ardoise text-white">×10</button>
+                  <button onclick="setMicroZoom(40)" id="zoom-btn-40" class="zoom-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-stone-200 text-stone-800">×40</button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-xs font-bold text-sol-terre mb-1.5">Déplacement lame :</span>
+                <div class="flex items-center justify-center gap-1">
+                  <button onclick="panMicroscope(-35, 0)" class="px-2.5 py-1.5 rounded bg-stone-200 hover:bg-stone-300 text-xs font-bold">←</button>
+                  <button onclick="panMicroscope(0, -35)" class="px-2.5 py-1.5 rounded bg-stone-200 hover:bg-stone-300 text-xs font-bold">↑</button>
+                  <button onclick="panMicroscope(0, 35)" class="px-2.5 py-1.5 rounded bg-stone-200 hover:bg-stone-300 text-xs font-bold">↓</button>
+                  <button onclick="panMicroscope(35, 0)" class="px-2.5 py-1.5 rounded bg-stone-200 hover:bg-stone-300 text-xs font-bold">→</button>
+                  <button onclick="resetMicroView()" class="px-2 py-1.5 rounded bg-amber-100 hover:bg-amber-200 text-sol-terre text-xs font-bold" title="Recentrer">⌂</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Fiche d'observation du minéral sélectionné -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="glass-card rounded-2xl p-5 shadow-md border-t-4 border-sol-terre space-y-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">Minéral sélectionné</span>
+            <div id="mineral-inspector-card">
+              <div class="p-4 rounded-xl bg-sol-papier border border-dashed border-stone-400 text-center space-y-2">
+                <p class="text-xs font-semibold text-stone-700">
+                  Clique sur un grain dans l'oculaire ou choisis un minéral dans la liste de gauche pour afficher sa fiche d'observation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 4 : ALTÉRATION & SOL AGRICOLE                                  -->
+    <!-- ===================================================================== -->
+    <section id="section-alter" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-goethite">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Altération & Sol agricole — De la roche-mère au sol cultivé</h2>
+            <p class="text-sm text-stone-600 mt-1">
+              Visualise comment la pluie et l'altération transforment une roche-mère en profondeur vers un sol cultivé en surface : résistance du <strong>quartz</strong> face à la disparition rapide de l'<strong>olivine</strong>, formation des <strong>argiles</strong> (<strong>kaolinite</strong> sur roche acide ; <strong>smectites</strong> et <strong>illites</strong> sur roche basique) et apparition de <strong>goethite (Fe)</strong> et <strong>gibbsite (Al)</strong>.
+            </p>
+          </div>
+          <button onclick="validateAlterationModule()" id="btn-validate-alter" class="shrink-0 px-4 py-2.5 rounded-xl bg-sol-olivine hover:bg-lime-800 text-white font-bold text-xs sm:text-sm shadow transition">
+            ✓ Valider l'observation
+          </button>
+        </div>
+      </div>
+
+      <!-- Contrôles du simulateur agricole -->
+      <div class="glass-card rounded-2xl p-5 shadow-md space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-sol-terre">1. Roche-mère du sol :</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setAlterationRock('acide')" id="rock-btn-acide" class="rock-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-sol-terre text-white shadow transition">
+                Roche acide : Granite<br><span class="font-normal text-[11px] opacity-90">→ Plutôt kaolinite</span>
+              </button>
+              <button onclick="setAlterationRock('basique')" id="rock-btn-basique" class="rock-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-sol-terre border border-stone-300 hover:bg-stone-100 transition">
+                Roche basique : Basalte<br><span class="font-normal text-[11px] opacity-90">→ Plutôt smectites (+ illites)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold">
+              <span class="text-sol-terre uppercase tracking-wider">2. Avancement de l'altération :</span>
+              <span id="alteration-pct-label" class="text-sol-goethite">40 % — Sol en formation</span>
+            </div>
+            <input id="alteration-slider" type="range" min="0" max="100" value="40" oninput="setAlterationLevel(this.value)" class="w-full">
+            <div class="flex justify-between text-[10px] font-semibold text-stone-500">
+              <span>0 % Roche intacte</span>
+              <span>50 % Altération active</span>
+              <span>100 % Sol évolué</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex justify-end">
+            <button onclick="toggleAlterationPlay()" id="btn-alter-play" class="w-full py-3 px-4 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
+              <span id="alter-play-icon">⏸</span>
+              <span id="alter-play-text">Pause pluie</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coupe verticale Sol cultivé (haut) / Roche-mère (bas) + Conséquences agricoles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-4 shadow-md space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-sol-terre">Profil : Sol cultivé (en haut) / Roche-mère altérée (en bas)</h3>
+            <span class="text-[11px] font-semibold text-stone-500">L'eau de pluie infiltre la roche et forme des minéraux secondaires</span>
+          </div>
+          <div class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-300 bg-stone-900">
+            <canvas id="alteration-canvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-2xl p-5 shadow-md space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">Évolution des minéraux</h3>
+            <div id="alter-bars-container" class="space-y-3"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 shadow-md bg-amber-50/80 border border-amber-300 space-y-2">
+            <h4 class="text-sm font-bold text-sol-goethite">Conséquences pour les cultures et le travail du sol</h4>
+            <p id="alter-explanation-text" class="text-xs sm:text-sm text-stone-800 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 5 : SOURCES & RÉFÉRENCES                                       -->
+    <!-- ===================================================================== -->
+    <section id="section-sources" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-md border-l-4 border-sol-ardoise space-y-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-stone-200 text-stone-800">Sources fiables & Rigueur scientifique</span>
+          <h2 class="text-2xl font-serif font-bold text-sol-terre mt-2">Sources, Références & Limites de la simulation</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-white border border-stone-300 space-y-3">
+            <h3 class="text-base font-bold text-sol-terre">1. Support de cours & Ressources scientifiques fiables</h3>
+            <ul class="text-xs sm:text-sm space-y-2.5 text-stone-700 list-disc pl-5">
+              <li>
+                <strong>Cours de référence (1re Bac Pro CGEA) :</strong> <em>Partie 2 — Étude physico-chimique : Les constituants physiques du sol — 1. Les composants / a. La fraction minérale</em> (3 phases, 4 fractions, minéraux hérités silicates/carbonates, altérabilité différentielle, minéraux secondaires argiles et oxydes/hydroxydes de Fe et Al, lien roche-mère/argile).
+              </li>
+              <li>
+                <strong>INRAE & Groupement d'Intérêt Scientifique sur les Sols (GISSOL) :</strong> ressources publiques de référence en science du sol et agronomie en France (propriétés physiques et chimiques des sols, rôle des argiles, matière organique, eau et structure).
+              </li>
+              <li>
+                <strong>Ressources académiques en sciences de la Terre et pédologie :</strong> manuels universitaires et bases pédagogiques de pétrographie et minéralogie des argiles (identification des minéraux silicatés et carbonatés, altération météorique et formation des argiles et oxydes/hydroxydes).
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3">
+            <h3 class="text-base font-bold text-sol-goethite">2. Limites de la simulation numérique</h3>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Cette application est un outil pédagogique interactif destiné à l'apprentissage en <strong>1re Bac Pro CGEA</strong>. Elle comporte des simplifications par rapport au terrain et au laboratoire :
+            </p>
+            <ul class="text-xs sm:text-sm space-y-2 text-stone-700 list-disc pl-5">
+              <li><strong>Microscope polarisant réel :</strong> en laboratoire, une lame mince est taillée à environ 30 micromètres et les teintes observées en lumière polarisée analysée dépendent de l'épaisseur, de la biréfringence exacte et de l'orientation de chaque cristal. La simulation reproduit les principes d'observation (LPNA/LPA, rotation de la platine, extinction) à but pédagogique.</li>
+              <li><strong>Échelle de temps pédologique :</strong> la transformation d'une roche-mère en sol s'étale naturellement sur de très longues durées ; le curseur d'altération est un raccourci visuel pour comprendre le mécanisme.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-sol-terre text-stone-300 text-xs py-4 px-4 mt-8 border-t border-stone-700">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Pédologie & Minéralogie du Sol — <strong>1re Bac Pro CGEA</strong></span>
+      <span class="text-stone-400">Partie 2 : Étude physico-chimique (La fraction minérale)</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLET                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    const state = {
+      activeTab: 'doc',
+      activeFiche: 'A',
+      quizStep: 0,
+      quizCompleted: [false, false, false, false, false, false],
+      microMissionsCompleted: [false, false, false, false],
+      alterationValidated: false,
+      soilHumidity: 45,
+      microSlide: 'granite',
+      microLPA: false,
+      microAngle: 0,
+      microZoom: 10,
+      microPanX: 0,
+      microPanY: 0,
+      microAutoRotate: false,
+      selectedGrain: null,
+      alterRock: 'acide',
+      alterLevel: 40,
+      alterPlaying: true,
+      rainDrops: []
+    };
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('cgea_sol_progress_v2', JSON.stringify({
+          quizCompleted: state.quizCompleted,
+          microMissionsCompleted: state.microMissionsCompleted,
+          alterationValidated: state.alterationValidated
+        }));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('cgea_sol_progress_v2'));
+        if (saved) {
+          if (Array.isArray(saved.quizCompleted)) state.quizCompleted = saved.quizCompleted;
+          if (Array.isArray(saved.microMissionsCompleted)) state.microMissionsCompleted = saved.microMissionsCompleted;
+          if (typeof saved.alterationValidated === 'boolean') state.alterationValidated = saved.alterationValidated;
+        }
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const qCount = state.quizCompleted.filter(Boolean).length;
+      const mCount = state.microMissionsCompleted.filter(Boolean).length;
+      const aCount = state.alterationValidated ? 1 : 0;
+      const totalDone = qCount + mCount + aCount;
+      const totalMax = 11;
+      const pct = Math.round((totalDone / totalMax) * 100);
+
+      document.getElementById('global-progress-text').textContent = `${pct} % (${totalDone}/${totalMax})`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('badge-quiz').textContent = `Exercices: ${qCount}/6`;
+      document.getElementById('badge-micro').textContent = `Microscope: ${mCount}/4`;
+      document.getElementById('badge-alter').textContent = `Altération: ${aCount}/1`;
+      document.getElementById('micro-mission-count').textContent = mCount;
+      const exBadge = document.getElementById('exercises-score-badge');
+      if (exBadge) exBadge.textContent = `Exercices validés : ${qCount} / 6`;
+
+      const btnAlter = document.getElementById('btn-validate-alter');
+      if (state.alterationValidated) {
+        btnAlter.textContent = '★ Observation validée';
+        btnAlter.classList.remove('bg-sol-olivine');
+        btnAlter.classList.add('bg-emerald-700');
+      } else {
+        btnAlter.textContent = '✓ Valider l\'observation';
+        btnAlter.classList.add('bg-sol-olivine');
+        btnAlter.classList.remove('bg-emerald-700');
+      }
+    }
+
+    function showToast(title, msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3400);
+    }
+
+    function requestResetProgress() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      state.quizCompleted = [false, false, false, false, false, false];
+      state.microMissionsCompleted = [false, false, false, false];
+      state.alterationValidated = false;
+      saveProgress();
+      renderQuizStep();
+      renderMicroMissions();
+      closeModal();
+      showToast('Réinitialisation', 'La progression a été remise à zéro.');
+    }
+
+    // =========================================================================
+    // NAVIGATION PAR ONGLETS
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['doc', 'exercises', 'micro', 'alter', 'sources'].forEach(id => {
+        const sec = document.getElementById(`section-${id}`);
+        const btn = document.getElementById(`tab-btn-${id}`);
+        if (id === tabId) {
+          sec.classList.remove('hidden');
+          btn.classList.add('bg-sol-ocre', 'text-white', 'shadow');
+          btn.classList.remove('bg-white/10', 'text-stone-200');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('bg-sol-ocre', 'text-white', 'shadow');
+          btn.classList.add('bg-white/10', 'text-stone-200');
+        }
+      });
+
+      if (tabId === 'doc') {
+        if (state.activeFiche === 'A') drawPhaseCanvas();
+        if (state.activeFiche === 'B') renderSpecimenThumbnails();
+      } else if (tabId === 'exercises') {
+        renderQuizStep();
+      } else if (tabId === 'micro') {
+        resizeMicroCanvas();
+        renderSlideMineralPicker();
+      } else if (tabId === 'alter') {
+        resizeAlterCanvas();
+        updateAlterationStats();
+      }
+    }
+
+    function selectFiche(ficheId) {
+      state.activeFiche = ficheId;
+      ['A', 'B', 'C', 'D', 'E'].forEach(id => {
+        const panel = document.getElementById(`fiche-content-${id}`);
+        const btn = document.getElementById(`btn-fiche-${id}`);
+        if (id === ficheId) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-sol-terre', 'text-white', 'shadow');
+          btn.classList.remove('bg-white', 'text-sol-terre', 'border', 'border-stone-300');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-sol-terre', 'text-white', 'shadow');
+          btn.classList.add('bg-white', 'text-sol-terre', 'border', 'border-stone-300');
+        }
+      });
+      if (ficheId === 'A') drawPhaseCanvas();
+      if (ficheId === 'B') renderSpecimenThumbnails();
+    }
+
+    function runFicheHcl(type) {
+      const box = document.getElementById('fiche-hcl-box');
+      box.classList.remove('hidden');
+      if (type === 'calcite') {
+        box.innerHTML = '<strong>Test HCl sur la calcite :</strong> vive effervescence (dégagement gazeux) au contact de l\'acide chlorhydrique. En agronomie, la présence de calcaire actif influence le pH du sol et le risque de chlorose ferrique sur certaines cultures.';
+      } else {
+        box.innerHTML = '<strong>Test HCl sur la dolomite :</strong> effervescence très faible à nulle à froid sur un bloc compact ; elle ne réagit nettement que sur poudre ou à chaud.';
+      }
+    }
+
+    // =========================================================================
+    // RENDU PHOTORÉALISTE DES MINÉRAUX HÉRITÉS (FICHE B — ZÉRO BANDE DE COULEUR)
+    // =========================================================================
+    function drawMineralSpecimen(canvas, specimen) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(120, Math.floor(rect.width));
+      const h = Math.max(120, Math.floor(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      let seed = specimen.split('').reduce((acc, ch) => acc + ch.charCodeAt(0) * 31, 17);
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      // Fond rocheux naturel varié
+      const bgGrad = ctx.createRadialGradient(w * 0.35, h * 0.3, w * 0.05, w * 0.5, h * 0.5, w * 0.85);
+      if (specimen.includes('basalte') || specimen === 'olivine' || specimen.includes('pyroxene')) {
+        bgGrad.addColorStop(0, '#363B3F');
+        bgGrad.addColorStop(1, '#181B1E');
+      } else {
+        bgGrad.addColorStop(0, '#C9C4BA');
+        bgGrad.addColorStop(1, '#8D877C');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Micro-grain de fond
+      for (let i = 0; i < 180; i++) {
+        ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.09)';
+        ctx.fillRect(rand() * w, rand() * h, 2 + rand() * 3, 2 + rand() * 3);
+      }
+
+      const drawFacet = (cx, cy, rad, fillA, fillB, strokeCol, cleavages) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rand() * Math.PI);
+        ctx.beginPath();
+        const sides = 6 + Math.floor(rand() * 3);
+        for (let s = 0; s < sides; s++) {
+          const ang = (s / sides) * Math.PI * 2;
+          const r = rad * (0.78 + rand() * 0.32);
+          const px = Math.cos(ang) * r;
+          const py = Math.sin(ang) * r;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const g = ctx.createLinearGradient(-rad, -rad, rad, rad);
+        g.addColorStop(0, fillA);
+        g.addColorStop(1, fillB);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        if (cleavages) {
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.32)';
+          ctx.lineWidth = 1;
+          for (let l = -rad; l < rad; l += 6) {
+            ctx.beginPath();
+            ctx.moveTo(-rad, l);
+            ctx.lineTo(rad, l);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      };
+
+      if (specimen === 'granite_roche') {
+        for (let i = 0; i < 24; i++) {
+          const pick = i % 3;
+          if (pick === 0) drawFacet(rand() * w, rand() * h, 10 + rand() * 12, '#E5E7EB', '#9CA3AF', '#4B5563', false);
+          else if (pick === 1) drawFacet(rand() * w, rand() * h, 10 + rand() * 12, '#F9FAFB', '#D6D3CD', '#6B7280', true);
+          else drawFacet(rand() * w, rand() * h, 7 + rand() * 8, '#374151', '#111827', '#090D16', true);
+        }
+      } else if (specimen === 'quartz') {
+        for (let i = 0; i < 14; i++) {
+          drawFacet(w * (0.15 + rand() * 0.7), h * (0.15 + rand() * 0.7), 14 + rand() * 14, '#FFFFFF', '#CBD5E1', '#64748B', false);
+        }
+      } else if (specimen === 'feldspath') {
+        for (let i = 0; i < 12; i++) {
+          drawFacet(w * (0.18 + rand() * 0.64), h * (0.18 + rand() * 0.64), 15 + rand() * 14, '#FAF7F2', '#DDD5C7', '#78716C', true);
+        }
+      } else if (specimen === 'mica_noir') {
+        for (let i = 0; i < 14; i++) {
+          drawFacet(w * (0.15 + rand() * 0.7), h * (0.15 + rand() * 0.7), 13 + rand() * 13, '#4B5563', '#111827', '#030712', true);
+        }
+      } else if (specimen === 'basalte_roche') {
+        for (let i = 0; i < 22; i++) {
+          const pick = i % 3;
+          if (pick === 0) drawFacet(rand() * w, rand() * h, 8 + rand() * 9, '#B8DC6B', '#6D942C', '#365314', false);
+          else if (pick === 1) drawFacet(rand() * w, rand() * h, 8 + rand() * 10, '#27272A', '#09090B', '#000000', true);
+          else drawFacet(rand() * w, rand() * h, 8 + rand() * 9, '#166534', '#052E16', '#022C22', true);
+        }
+      } else if (specimen === 'olivine') {
+        for (let i = 0; i < 15; i++) {
+          drawFacet(w * (0.15 + rand() * 0.7), h * (0.15 + rand() * 0.7), 12 + rand() * 13, '#C7E879', '#7EA838', '#3F6212', false);
+        }
+      } else if (specimen === 'pyroxene_noir') {
+        for (let i = 0; i < 13; i++) {
+          drawFacet(w * (0.15 + rand() * 0.7), h * (0.15 + rand() * 0.7), 12 + rand() * 13, '#3F3F46', '#09090B', '#000000', true);
+        }
+      } else if (specimen === 'pyroxene_vert') {
+        for (let i = 0; i < 13; i++) {
+          drawFacet(w * (0.15 + rand() * 0.7), h * (0.15 + rand() * 0.7), 12 + rand() * 13, '#15803D', '#052E16', '#022C22', true);
+        }
+      } else if (specimen === 'calcite') {
+        for (let i = 0; i < 11; i++) {
+          drawFacet(w * (0.18 + rand() * 0.64), h * (0.18 + rand() * 0.64), 15 + rand() * 14, '#FFFFFF', '#E5E7EB', '#57534E', true);
+        }
+      } else if (specimen === 'dolomite') {
+        for (let i = 0; i < 11; i++) {
+          drawFacet(w * (0.18 + rand() * 0.64), h * (0.18 + rand() * 0.64), 15 + rand() * 14, '#F5F0EC', '#D6C7BE', '#78716C', true);
+        }
+      }
+    }
+
+    function renderSpecimenThumbnails() {
+      document.querySelectorAll('canvas.mineral-thumb').forEach(c => {
+        drawMineralSpecimen(c, c.dataset.specimen);
+      });
+    }
+
+    // =========================================================================
+    // SCHÉMA DES 3 PHASES DU SOL (FICHE A — TEXTE CLAIR SANS FORMULES BRUTES)
+    // =========================================================================
+    const soilGrainsSample = [
+      { x: 0.22, y: 0.22, r: 0.13, rot: 0.2 },
+      { x: 0.55, y: 0.18, r: 0.14, rot: 1.1 },
+      { x: 0.82, y: 0.28, r: 0.12, rot: 2.3 },
+      { x: 0.18, y: 0.55, r: 0.15, rot: 0.8 },
+      { x: 0.50, y: 0.50, r: 0.13, rot: 1.9 },
+      { x: 0.80, y: 0.62, r: 0.14, rot: 0.5 },
+      { x: 0.26, y: 0.84, r: 0.12, rot: 2.7 },
+      { x: 0.62, y: 0.83, r: 0.14, rot: 1.4 }
+    ];
+
+    function updateSoilPhaseDiagram(val) {
+      state.soilHumidity = parseInt(val, 10);
+      document.getElementById('humidity-val').textContent = `${state.soilHumidity} %`;
+      const eauPct = +(50 * (state.soilHumidity / 100)).toFixed(1);
+      const airPct = +(50 - eauPct).toFixed(1);
+      document.getElementById('bar-air').style.height = `${airPct}%`;
+      document.getElementById('bar-eau').style.height = `${eauPct}%`;
+      document.getElementById('pct-air').textContent = airPct;
+      document.getElementById('pct-eau').textContent = eauPct;
+
+      const comment = document.getElementById('humidity-comment');
+      if (state.soilHumidity < 30) {
+        comment.textContent = 'Sol sec : l\'air occupe presque toute la porosité ; l\'eau disponible pour les cultures est limitée.';
+      } else if (state.soilHumidity <= 60) {
+        comment.textContent = 'État ressuyé favorable aux cultures et au travail du sol : équilibre entre eau disponible et air du sol.';
+      } else {
+        comment.textContent = 'Sol très humide / saturé : l\'eau chasse l\'air du sol, ce qui gêne la respiration des racines et favorise le tassement.';
+      }
+      drawPhaseCanvas();
+    }
+
+    function drawPhaseCanvas() {
+      const canvas = document.getElementById('phase-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const size = Math.max(180, Math.floor(rect.width));
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#F5F4F0';
+      ctx.fillRect(0, 0, size, size);
+
+      const waterThickness = 6 + (state.soilHumidity / 100) * 28;
+      ctx.fillStyle = 'rgba(125, 185, 232, 0.72)';
+      soilGrainsSample.forEach(g => {
+        ctx.beginPath();
+        ctx.arc(g.x * size, g.y * size, g.r * size + waterThickness, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      soilGrainsSample.forEach(g => {
+        const cx = g.x * size;
+        const cy = g.y * size;
+        const r = g.r * size;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(g.rot);
+        ctx.beginPath();
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2;
+          const rad = r * (0.88 + 0.14 * Math.sin(i * 2.3));
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const grad = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r);
+        grad.addColorStop(0, '#9E9384');
+        grad.addColorStop(1, '#7A7063');
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = '#5C5347';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // =========================================================================
+    // ONGLET EXERCICES (6 ÉTAPES PROGRESSIVES)
+    // =========================================================================
+    const quizStepsData = [
+      {
+        title: 'Exercice 1 — Les 3 phases et les 4 fractions du sol',
+        type: 'qcm',
+        question: 'Selon le cours, quelles sont les 3 phases d\'un sol et quelles sont ses 4 fractions ?',
+        options: [
+          '3 phases : air, eau, éléments solides ; 4 fractions : minérale, organique, liquide, gazeuse.',
+          '3 phases : sable, limon, argile ; 4 fractions : quartz, feldspath, mica, olivine.',
+          '3 phases : roche-mère, arène, argile ; 4 fractions : kaolinite, smectite, illite, goethite.'
+        ],
+        correctIndex: 0,
+        explanation: 'Un sol est un système à 3 phases (air, eau, éléments solides) et 4 fractions (minérale, organique, liquide, gazeuse).'
+      },
+      {
+        title: 'Exercice 2 — Repérage des minéraux hérités (Granite & Basalte)',
+        type: 'hotspot',
+        question: 'Associe chaque description aux minéraux hérités présents dans le granite ou le basalte :',
+        explanation: 'Le granite (roche acide) contient du quartz, du feldspath et du mica noir ; le basalte (roche basique) contient de l\'olivine vert clair ainsi que des pyroxènes noir et vert foncé.'
+      },
+      {
+        title: 'Exercice 3 — Minéraux hérités ou minéraux secondaires ?',
+        type: 'classify',
+        question: 'Classe chaque minéral selon qu\'il est déjà présent dans la roche-mère (hérité) ou formé par altération (secondaire) :',
+        items: [
+          { id: 'quartz', label: 'Quartz (granite)', target: 'herite' },
+          { id: 'kaolinite', label: 'Kaolinite (argile)', target: 'secondaire' },
+          { id: 'dolomite', label: 'Dolomite (carbonate)', target: 'herite' },
+          { id: 'goethite', label: 'Goethite (Fe)', target: 'secondaire' },
+          { id: 'olivine', label: 'Olivine vert clair (basalte)', target: 'herite' },
+          { id: 'gibbsite', label: 'Gibbsite (Al)', target: 'secondaire' }
+        ],
+        explanation: 'Quartz, dolomite et olivine sont des minéraux hérités de la roche-mère. Kaolinite, goethite et gibbsite sont des minéraux secondaires formés par altération.'
+      },
+      {
+        title: 'Exercice 4 — Altérabilité différentielle',
+        type: 'qcm',
+        question: 'Comment se comportent le quartz et les olivines lors de l\'altération du sol ?',
+        options: [
+          'Le quartz est très altérable et les olivines sont résistantes.',
+          'Le quartz est résistant, tandis que les olivines sont très altérables.',
+          'Ni le quartz ni les olivines ne s\'altèrent jamais.'
+        ],
+        correctIndex: 1,
+        explanation: 'Le quartz est résistant à l\'altération, alors que les olivines sont très altérables.'
+      },
+      {
+        title: 'Exercice 5 — Lien roche-mère et type d\'argile',
+        type: 'matching',
+        question: 'Relie chaque type de roche-mère à l\'argile qui se forme plutôt lors de son altération :',
+        explanation: 'L\'altération d\'une roche acide (comme le granite) donne plutôt de la kaolinite ; l\'altération d\'une roche basique (comme le basalte) donne plutôt des smectites (ainsi que des illites selon les conditions).'
+      },
+      {
+        title: 'Exercice 6 — Cas concret en agriculture (1re Bac Pro CGEA)',
+        type: 'open',
+        question: 'Sur une parcelle dont la roche-mère est un basalte, l\'agriculteur observe un sol brun-ocre riche en argiles gonflantes (smectites) et presque sans olivine vert clair. Explique brièvement ce qu\'il s\'est passé et l\'intérêt pour la gestion de la parcelle.',
+        keywords: ['olivine', 'altérable', 'smectite', 'argile', 'eau'],
+        modelAnswer: 'L\'olivine vert clair du basalte étant très altérable, elle s\'est altérée rapidement sous l\'effet de l\'eau et du climat, tandis que l\'altération d\'une roche basique comme le basalte a formé plutôt des smectites (et des illites selon les conditions) ainsi que des oxydes/hydroxydes (comme la goethite). Pour l\'agriculteur, un sol riche en smectites retient bien l\'eau et les éléments nutritifs mais gonfle à l\'humidité et se rétracte au séchage : il faut adapter l\'irrigation et les interventions culturales pour éviter le tassement.'
+      }
+    ];
+
+    function renderQuizPills() {
+      const container = document.getElementById('quiz-step-pills');
+      container.innerHTML = quizStepsData.map((_, idx) => {
+        const done = state.quizCompleted[idx];
+        const active = state.quizStep === idx;
+        let cls = 'px-3 py-1 rounded-lg text-xs font-bold transition border ';
+        if (active) cls += 'bg-sol-ocre text-white border-sol-ocre shadow';
+        else if (done) cls += 'bg-emerald-100 text-emerald-800 border-emerald-400';
+        else cls += 'bg-white text-stone-600 border-stone-300 hover:bg-stone-100';
+        return `<button onclick="goToQuizStep(${idx})" class="${cls}">${done ? '✓ ' : ''}Ex. ${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function goToQuizStep(idx) {
+      state.quizStep = idx;
+      renderQuizStep();
+    }
+
+    function changeQuizStep(delta) {
+      const next = state.quizStep + delta;
+      if (next >= 0 && next < quizStepsData.length) {
+        state.quizStep = next;
+        renderQuizStep();
+      }
+    }
+
+    function renderQuizStep() {
+      renderQuizPills();
+      const idx = state.quizStep;
+      const step = quizStepsData[idx];
+      const container = document.getElementById('quiz-stage-container');
+
+      document.getElementById('quiz-step-indicator').textContent = `Exercice ${idx + 1} / ${quizStepsData.length}`;
+      document.getElementById('btn-prev-step').disabled = idx === 0;
+      document.getElementById('btn-next-step').disabled = idx === quizStepsData.length - 1;
+
+      let html = `<div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-sol-terre">${step.title}</h3>
+          ${state.quizCompleted[idx] ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Validé</span>' : ''}
+        </div>
+        <p class="text-sm text-stone-700 font-medium">${step.question}</p>`;
+
+      if (step.type === 'qcm') {
+        html += `<div class="space-y-2.5">`;
+        step.options.forEach((opt, oIdx) => {
+          html += `
+            <button onclick="checkQcmAnswer(${idx}, ${oIdx})" id="qcm-opt-${oIdx}" class="w-full text-left p-3.5 rounded-xl border border-stone-300 bg-white hover:bg-amber-50/60 text-sm text-stone-800 font-medium transition flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-stone-200 text-stone-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${String.fromCharCode(65 + oIdx)}</span>
+              <span>${opt}</span>
+            </button>`;
+        });
+        html += `</div>`;
+      } else if (step.type === 'hotspot') {
+        html += `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-stone-300 space-y-2.5">
+              <div class="font-bold text-xs uppercase text-stone-500">Dans le granite (roche acide)</div>
+              <div class="flex items-center justify-between gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
+                <span class="text-xs font-bold text-stone-800">Lamelles noires en feuillets :</span>
+                <select id="hs-granite-1" onchange="checkHotspotStep()" class="text-xs font-bold border border-stone-300 rounded px-2 py-1 bg-white">
+                  <option value="">-- Choisir --</option>
+                  <option value="quartz">Quartz</option>
+                  <option value="feldspath">Feldspath</option>
+                  <option value="mica">Mica noir</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
+                <span class="text-xs font-bold text-stone-800">Cristaux blancs/rosés clivés :</span>
+                <select id="hs-granite-2" onchange="checkHotspotStep()" class="text-xs font-bold border border-stone-300 rounded px-2 py-1 bg-white">
+                  <option value="">-- Choisir --</option>
+                  <option value="quartz">Quartz</option>
+                  <option value="feldspath">Feldspath</option>
+                  <option value="mica">Mica noir</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
+                <span class="text-xs font-bold text-stone-800">Grains gris vitreux résistants :</span>
+                <select id="hs-granite-3" onchange="checkHotspotStep()" class="text-xs font-bold border border-stone-300 rounded px-2 py-1 bg-white">
+                  <option value="">-- Choisir --</option>
+                  <option value="quartz">Quartz</option>
+                  <option value="feldspath">Feldspath</option>
+                  <option value="mica">Mica noir</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-stone-300 space-y-2.5">
+              <div class="font-bold text-xs uppercase text-stone-500">Dans le basalte (roche basique)</div>
+              <div class="flex items-center justify-between gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
+                <span class="text-xs font-bold text-stone-800">Minéral vert clair très altérable :</span>
+                <select id="hs-basalte-1" onchange="checkHotspotStep()" class="text-xs font-bold border border-stone-300 rounded px-2 py-1 bg-white">
+                  <option value="">-- Choisir --</option>
+                  <option value="olivine">Olivine vert clair</option>
+                  <option value="pyroxene">Pyroxène noir et vert foncé</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
+                <span class="text-xs font-bold text-stone-800">Silicates sombres (noir & vert foncé) :</span>
+                <select id="hs-basalte-2" onchange="checkHotspotStep()" class="text-xs font-bold border border-stone-300 rounded px-2 py-1 bg-white">
+                  <option value="">-- Choisir --</option>
+                  <option value="olivine">Olivine vert clair</option>
+                  <option value="pyroxene">Pyroxène noir et vert foncé</option>
+                </select>
+              </div>
+            </div>
+          </div>`;
+      } else if (step.type === 'classify') {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">`;
+        step.items.forEach(item => {
+          html += `
+            <div class="p-3.5 rounded-xl bg-white border border-stone-300 flex flex-col justify-between gap-2">
+              <span class="font-bold text-sm text-sol-terre">${item.label}</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="selectClassify('${item.id}', 'herite')" id="cls-${item.id}-herite" class="cls-btn-${item.id} py-1.5 px-2 rounded-lg text-xs font-bold border border-stone-300 bg-stone-50 hover:bg-stone-100">
+                  Minéral hérité
+                </button>
+                <button onclick="selectClassify('${item.id}', 'secondaire')" id="cls-${item.id}-secondaire" class="cls-btn-${item.id} py-1.5 px-2 rounded-lg text-xs font-bold border border-stone-300 bg-stone-50 hover:bg-stone-100">
+                  Minéral secondaire
+                </button>
+              </div>
+            </div>`;
+        });
+        html += `</div>`;
+      } else if (step.type === 'matching') {
+        html += `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-stone-300 space-y-2">
+              <div class="text-sm font-bold text-sol-terre">Roche acide (ex. Granite)</div>
+              <select id="match-acide" onchange="checkMatchingStep()" class="w-full p-2.5 rounded-xl border border-stone-300 text-sm font-semibold bg-stone-50">
+                <option value="">-- Choisir --</option>
+                <option value="kaolinite">Donne plutôt de la kaolinite</option>
+                <option value="smectites">Donne plutôt des smectites (et illites)</option>
+              </select>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-stone-300 space-y-2">
+              <div class="text-sm font-bold text-sol-terre">Roche basique (ex. Basalte)</div>
+              <select id="match-basique" onchange="checkMatchingStep()" class="w-full p-2.5 rounded-xl border border-stone-300 text-sm font-semibold bg-stone-50">
+                <option value="">-- Choisir --</option>
+                <option value="kaolinite">Donne plutôt de la kaolinite</option>
+                <option value="smectites">Donne plutôt des smectites (et illites)</option>
+              </select>
+            </div>
+          </div>`;
+      } else if (step.type === 'open') {
+        html += `
+          <div class="space-y-3">
+            <textarea id="open-answer-input" rows="4" placeholder="Rédige ta réponse ici..." class="w-full p-3.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-sol-ocre"></textarea>
+            <button onclick="checkOpenAnswer()" class="px-4 py-2 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white text-sm font-bold shadow transition">
+              Vérifier ma réponse et afficher le corrigé
+            </button>
+          </div>`;
+      }
+
+      html += `<div id="quiz-feedback-box" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div></div>`;
+      container.innerHTML = html;
+      window._classifyChoices = {};
+    }
+
+    function showQuizFeedback(isSuccess, text) {
+      const box = document.getElementById('quiz-feedback-box');
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-red-50', 'border-red-300', 'text-red-900');
+      if (isSuccess) {
+        box.classList.add('bg-emerald-50', 'border', 'border-emerald-300', 'text-emerald-900');
+        box.innerHTML = `<strong>✓ Bravo !</strong> ${text}`;
+        if (!state.quizCompleted[state.quizStep]) {
+          state.quizCompleted[state.quizStep] = true;
+          saveProgress();
+          renderQuizPills();
+          showToast('Exercice validé', `Exercice ${state.quizStep + 1} réussi !`);
+        }
+      } else {
+        box.classList.add('bg-red-50', 'border', 'border-red-300', 'text-red-900');
+        box.innerHTML = `<strong>✗ À revoir :</strong> ${text}`;
+      }
+    }
+
+    function checkQcmAnswer(stepIdx, optIdx) {
+      const step = quizStepsData[stepIdx];
+      step.options.forEach((_, i) => {
+        const btn = document.getElementById(`qcm-opt-${i}`);
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+      });
+      const chosen = document.getElementById(`qcm-opt-${optIdx}`);
+      if (optIdx === step.correctIndex) {
+        chosen.classList.add('border-emerald-500', 'bg-emerald-50');
+        showQuizFeedback(true, step.explanation);
+      } else {
+        chosen.classList.add('border-red-500', 'bg-red-50');
+        showQuizFeedback(false, 'Relis la fiche de cours correspondante et essaie une autre réponse.');
+      }
+    }
+
+    function checkHotspotStep() {
+      const g1 = document.getElementById('hs-granite-1').value;
+      const g2 = document.getElementById('hs-granite-2').value;
+      const g3 = document.getElementById('hs-granite-3').value;
+      const b1 = document.getElementById('hs-basalte-1').value;
+      const b2 = document.getElementById('hs-basalte-2').value;
+
+      if (g1 && g2 && g3 && b1 && b2) {
+        if (g1 === 'mica' && g2 === 'feldspath' && g3 === 'quartz' && b1 === 'olivine' && b2 === 'pyroxene') {
+          showQuizFeedback(true, quizStepsData[1].explanation);
+        } else {
+          showQuizFeedback(false, 'Un ou plusieurs minéraux ne correspondent pas à la description.');
+        }
+      }
+    }
+
+    function selectClassify(itemId, choice) {
+      window._classifyChoices[itemId] = choice;
+      document.querySelectorAll(`.cls-btn-${itemId}`).forEach(b => {
+        b.classList.remove('bg-sol-terre', 'text-white', 'border-sol-terre');
+        b.classList.add('bg-stone-50');
+      });
+      const activeBtn = document.getElementById(`cls-${itemId}-${choice}`);
+      activeBtn.classList.remove('bg-stone-50');
+      activeBtn.classList.add('bg-sol-terre', 'text-white', 'border-sol-terre');
+
+      const items = quizStepsData[2].items;
+      if (items.every(it => window._classifyChoices[it.id])) {
+        if (items.every(it => window._classifyChoices[it.id] === it.target)) {
+          showQuizFeedback(true, quizStepsData[2].explanation);
+        } else {
+          showQuizFeedback(false, 'Vérifie la différence entre minéraux hérités (roche-mère) et minéraux secondaires (formés par altération).');
+        }
+      }
+    }
+
+    function checkMatchingStep() {
+      const a = document.getElementById('match-acide').value;
+      const b = document.getElementById('match-basique').value;
+      if (a && b) {
+        if (a === 'kaolinite' && b === 'smectites') {
+          showQuizFeedback(true, quizStepsData[4].explanation);
+        } else {
+          showQuizFeedback(false, 'Roche acide (granite) → plutôt kaolinite ; roche basique (basalte) → plutôt smectites (et illites).');
+        }
+      }
+    }
+
+    function checkOpenAnswer() {
+      const val = document.getElementById('open-answer-input').value.trim();
+      if (val.length < 10) {
+        showQuizFeedback(false, 'Rédige une réponse complète avant de vérifier.');
+        return;
+      }
+      showQuizFeedback(true, `<br><strong>Corrigé type :</strong><br><em>${quizStepsData[5].modelAnswer}</em>`);
+    }
+
+    // =========================================================================
+    // ONGLET MICROSCOPE (LPNA / LPA — SÉLECTION PROPRE SANS BARRE ORANGE)
+    // =========================================================================
+    const mineralCatalog = {
+      quartz: {
+        name: 'Quartz',
+        family: 'Silicate (granite)',
+        origin: 'Minéral hérité',
+        alterability: 'Résistant',
+        lpna: 'Incolore/gris clair limpide, relief faible, sans clivage net.',
+        lpa: 'Couleurs d\'interférence gris-blanc et extinction à la rotation de la platine.'
+      },
+      feldspath: {
+        name: 'Feldspath',
+        family: 'Silicate (granite)',
+        origin: 'Minéral hérité',
+        alterability: 'Altérabilité moyenne',
+        lpna: 'Blanc/gris légèrement trouble, clivages visibles.',
+        lpa: 'Gris-blanc avec macles visibles et extinction à la rotation.'
+      },
+      mica_noir: {
+        name: 'Mica noir',
+        family: 'Silicate (granite)',
+        origin: 'Minéral hérité',
+        alterability: 'Assez altérable',
+        lpna: 'Brun foncé à noir en feuillets, variation d\'intensité de couleur quand on tourne la platine.',
+        lpa: 'Couleurs vives mordorées/irisées et extinction.'
+      },
+      olivine: {
+        name: 'Olivine (vert clair)',
+        family: 'Silicate (basalte)',
+        origin: 'Minéral hérité',
+        alterability: 'Très altérable',
+        lpna: 'Vert clair, contours marqués et fissures/craquelures.',
+        lpa: 'Teintes vives (rose, vert, bleu) et extinction à la rotation.'
+      },
+      pyroxene: {
+        name: 'Pyroxène (noir et vert foncé)',
+        family: 'Silicate (basalte)',
+        origin: 'Minéral hérité',
+        alterability: 'Altérable',
+        lpna: 'Vert foncé à noir, fort relief et clivages.',
+        lpa: 'Teintes vives et extinction à la rotation.'
+      },
+      calcite: {
+        name: 'Calcite & Dolomite',
+        family: 'Carbonates',
+        origin: 'Minéraux hérités',
+        alterability: 'Sensibles à l\'acidité',
+        lpna: 'Clair à nacré, clivages rhomboédriques.',
+        lpa: 'Teintes pastel nacrées.'
+      },
+      argile_plasma: {
+        name: 'Argiles (kaolinite / smectites)',
+        family: 'Minéraux secondaires',
+        origin: 'Formées par altération',
+        alterability: 'Minéral secondaire',
+        lpna: 'Matrice fine brun-beige autour des grains.',
+        lpa: 'Fine biréfringence microcristalline.'
+      },
+      goethite: {
+        name: 'Goethite (Fe)',
+        family: 'Oxyde / hydroxyde de Fe',
+        origin: 'Minéral secondaire',
+        alterability: 'Minéral secondaire',
+        lpna: 'Teinte ocre-rouille à brun-rouge marquée.',
+        lpa: 'Conserve sa couleur ocre-rouille.'
+      }
+    };
+
+    const microMissions = [
+      { id: 0, slide: 'basalte', target: 'olivine', label: 'Mission 1 : Repérer l\'olivine (vert clair, très altérable) dans le basalte.' },
+      { id: 1, slide: 'granite', target: 'quartz', label: 'Mission 2 : Sélectionner le quartz (résistant) dans le granite.' },
+      { id: 2, slide: 'granite', target: 'mica_noir', label: 'Mission 3 : Sélectionner le mica noir dans le granite.' },
+      { id: 3, slide: 'sol_altere', target: 'goethite', label: 'Mission 4 : Repérer la goethite (Fe, ocre-rouille) dans le sol altéré.' }
+    ];
+
+    const slideGrainsMap = {};
+    function buildSlideGrains() {
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const makePolygons = (typesList, count, radiusScale, bgType) => {
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          const angle = rand() * Math.PI * 2;
+          const dist = Math.sqrt(rand()) * 190;
+          const cx = Math.cos(angle) * dist;
+          const cy = Math.sin(angle) * dist;
+          const r = (24 + rand() * 32) * radiusScale;
+          const type = typesList[i % typesList.length];
+          const verts = [];
+          const n = 6 + Math.floor(rand() * 3);
+          for (let v = 0; v < n; v++) {
+            const va = (v / n) * Math.PI * 2;
+            const vr = r * (0.8 + rand() * 0.3);
+            verts.push({ x: Math.cos(va) * vr, y: Math.sin(va) * vr });
+          }
+          list.push({
+            id: `${bgType}_${i}`,
+            type,
+            cx,
+            cy,
+            r,
+            verts,
+            extAngle: Math.floor(rand() * 90),
+            hueOffset: Math.floor(rand() * 360),
+            cleavageAngle: rand() * Math.PI
+          });
+        }
+        return list;
+      };
+
+      slideGrainsMap.granite = makePolygons(['quartz', 'feldspath', 'mica_noir', 'quartz', 'feldspath'], 40, 1.12, 'granite');
+      slideGrainsMap.basalte = makePolygons(['olivine', 'pyroxene', 'olivine', 'pyroxene'], 28, 0.95, 'basalte');
+      slideGrainsMap.carbonate = makePolygons(['calcite'], 34, 1.08, 'carbonate');
+      slideGrainsMap.sol_altere = makePolygons(['quartz', 'argile_plasma', 'goethite', 'quartz', 'goethite', 'argile_plasma'], 34, 1.0, 'sol_altere');
+    }
+    buildSlideGrains();
+
+    function renderMicroMissions() {
+      const box = document.getElementById('micro-missions-list');
+      box.innerHTML = microMissions.map((m, idx) => {
+        const done = state.microMissionsCompleted[idx];
+        return `
+          <div class="p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 ${done ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-stone-200 text-stone-700'}">
+            <span><strong>${done ? '✓' : '○'}</strong> ${m.label}</span>
+            ${!done ? `<button onclick="selectMicroSlide('${m.slide}')" class="shrink-0 px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-[10px]">Lame</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderSlideMineralPicker() {
+      const picker = document.getElementById('slide-mineral-picker');
+      const grains = slideGrainsMap[state.microSlide] || [];
+      const uniqueTypes = [...new Set(grains.map(g => g.type))];
+
+      picker.innerHTML = uniqueTypes.map(t => {
+        const isSelected = state.selectedGrain && state.selectedGrain.type === t;
+        const label = mineralCatalog[t] ? mineralCatalog[t].name : t;
+        return `
+          <button onclick="selectMineralByType('${t}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition border ${isSelected ? 'bg-sol-terre text-white border-sol-terre' : 'bg-stone-100 hover:bg-stone-200 text-stone-800 border-stone-300'}">
+            ${label}
+          </button>`;
+      }).join('');
+    }
+
+    function selectMineralByType(type) {
+      const grains = slideGrainsMap[state.microSlide] || [];
+      const match = grains.find(g => g.type === type);
+      if (match) {
+        // Centre doucement la vue sur le cristal choisi
+        state.microPanX = Math.max(-120, Math.min(120, -match.cx));
+        state.microPanY = Math.max(-120, Math.min(120, -match.cy));
+        inspectMineralGrain(match);
+        renderSlideMineralPicker();
+      }
+    }
+
+    function selectMicroSlide(slideId) {
+      state.microSlide = slideId;
+      state.microPanX = 0;
+      state.microPanY = 0;
+      state.selectedGrain = null;
+
+      document.querySelectorAll('.slide-btn').forEach(btn => {
+        btn.classList.remove('border-2', 'border-sol-ocre', 'bg-amber-50/70');
+        btn.classList.add('border', 'border-stone-300', 'bg-white');
+      });
+      const activeBtn = document.getElementById(`slide-btn-${slideId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border', 'border-stone-300', 'bg-white');
+        activeBtn.classList.add('border-2', 'border-sol-ocre', 'bg-amber-50/70');
+      }
+
+      document.getElementById('mineral-inspector-card').innerHTML = `
+        <div class="p-4 rounded-xl bg-sol-papier border border-dashed border-stone-400 text-center">
+          <p class="text-xs font-semibold text-stone-700">Clique sur un grain dans l'oculaire ou choisis un minéral ci-dessus.</p>
+        </div>`;
+      renderSlideMineralPicker();
+    }
+
+    function setPolarizationMode(isLpa) {
+      state.microLPA = isLpa;
+      const btnLpna = document.getElementById('btn-lpna');
+      const btnLpa = document.getElementById('btn-lpa');
+      const badge = document.getElementById('hud-mode-badge');
+
+      if (isLpa) {
+        btnLpa.classList.add('bg-sol-ardoise', 'text-amber-300', 'shadow');
+        btnLpa.classList.remove('text-stone-600');
+        btnLpna.classList.remove('bg-white', 'text-sol-terre', 'shadow');
+        btnLpna.classList.add('text-stone-600');
+        badge.textContent = 'LPA';
+        badge.className = 'text-cyan-300';
+      } else {
+        btnLpna.classList.add('bg-white', 'text-sol-terre', 'shadow');
+        btnLpna.classList.remove('text-stone-600');
+        btnLpa.classList.remove('bg-sol-ardoise', 'text-amber-300', 'shadow');
+        btnLpa.classList.add('text-stone-600');
+        badge.textContent = 'LPNA';
+        badge.className = 'text-amber-300';
+      }
+    }
+
+    function setStageAngle(deg) {
+      state.microAngle = parseInt(deg, 10) % 360;
+      document.getElementById('stage-angle-label').textContent = `${state.microAngle}°`;
+      document.getElementById('hud-angle-badge').textContent = `${state.microAngle}°`;
+    }
+
+    function toggleAutoRotate() {
+      state.microAutoRotate = !state.microAutoRotate;
+      const btn = document.getElementById('btn-auto-rotate');
+      btn.classList.toggle('bg-sol-ocre', state.microAutoRotate);
+      btn.classList.toggle('text-white', state.microAutoRotate);
+    }
+
+    function setMicroZoom(z) {
+      state.microZoom = z;
+      document.getElementById('hud-zoom-badge').textContent = `×${z}`;
+      document.querySelectorAll('.zoom-btn').forEach(b => {
+        b.classList.remove('bg-sol-ardoise', 'text-white');
+        b.classList.add('bg-stone-200', 'text-stone-800');
+      });
+      const active = document.getElementById(`zoom-btn-${z}`);
+      active.classList.remove('bg-stone-200', 'text-stone-800');
+      active.classList.add('bg-sol-ardoise', 'text-white');
+
+      const bar = document.getElementById('scale-bar-line');
+      const lbl = document.getElementById('scale-bar-label');
+      if (z === 4) { bar.style.width = '45px'; lbl.textContent = '1 mm'; }
+      else if (z === 10) { bar.style.width = '65px'; lbl.textContent = '500 µm'; }
+      else { bar.style.width = '90px'; lbl.textContent = '100 µm'; }
+    }
+
+    function panMicroscope(dx, dy) {
+      state.microPanX = Math.max(-130, Math.min(130, state.microPanX + dx));
+      state.microPanY = Math.max(-130, Math.min(130, state.microPanY + dy));
+    }
+
+    function resetMicroView() {
+      state.microPanX = 0;
+      state.microPanY = 0;
+      setStageAngle(0);
+      document.getElementById('stage-rotation-slider').value = 0;
+    }
+
+    function inspectMineralGrain(grain) {
+      state.selectedGrain = grain;
+      renderSlideMineralPicker();
+      const info = mineralCatalog[grain.type];
+      if (!info) return;
+
+      document.getElementById('mineral-inspector-card').innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-base font-extrabold text-sol-terre">${info.name}</h4>
+            <span class="px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[10px] font-bold">${info.family}</span>
+          </div>
+          <div class="text-xs space-y-1.5 text-stone-700">
+            <p><strong>Statut :</strong> ${info.origin} — ${info.alterability}</p>
+            <div class="p-2.5 rounded-lg bg-stone-100 border border-stone-200">
+              <span class="font-bold text-sol-terre">En LPNA :</span> ${info.lpna}
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 text-stone-100">
+              <span class="font-bold text-cyan-300">En LPA :</span> ${info.lpa}
+            </div>
+          </div>
+        </div>`;
+
+      microMissions.forEach((m, idx) => {
+        if (!state.microMissionsCompleted[idx] && state.microSlide === m.slide && grain.type === m.target) {
+          state.microMissionsCompleted[idx] = true;
+          saveProgress();
+          renderMicroMissions();
+          showToast('Mission réussie !', `${info.name} identifié.`);
+        }
+      });
+    }
+
+    function resizeMicroCanvas() {
+      const canvas = document.getElementById('microscope-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const s = Math.max(250, Math.floor(rect.width - 24));
+      canvas.width = s;
+      canvas.height = s;
+    }
+
+    function drawMicroscopeFrame() {
+      const canvas = document.getElementById('microscope-canvas');
+      if (!canvas || state.activeTab !== 'micro') return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      if (state.microAutoRotate) {
+        setStageAngle(state.microAngle + 1);
+        document.getElementById('stage-rotation-slider').value = state.microAngle;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (state.microSlide === 'basalte') {
+        ctx.fillStyle = state.microLPA ? '#111318' : '#3E3A35';
+      } else if (state.microSlide === 'sol_altere') {
+        ctx.fillStyle = state.microLPA ? '#1E1A16' : '#C89E74';
+      } else {
+        ctx.fillStyle = state.microLPA ? '#121316' : '#F3EFE6';
+      }
+      ctx.fillRect(0, 0, w, h);
+
+      const zoomFactor = state.microZoom === 4 ? 0.75 : state.microZoom === 10 ? 1.15 : 1.85;
+      const radAngle = (state.microAngle * Math.PI) / 180;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(zoomFactor, zoomFactor);
+      ctx.translate(state.microPanX, state.microPanY);
+      ctx.rotate(radAngle);
+
+      const grains = slideGrainsMap[state.microSlide] || [];
+      grains.forEach(g => {
+        const relDeg = (state.microAngle + g.extAngle) % 90;
+        const distFromExt = Math.min(relDeg, 90 - relDeg);
+        const intensity = Math.sin((distFromExt / 45) * (Math.PI / 2));
+
+        ctx.save();
+        ctx.translate(g.cx, g.cy);
+        ctx.beginPath();
+        g.verts.forEach((v, i) => {
+          if (i === 0) ctx.moveTo(v.x, v.y);
+          else ctx.lineTo(v.x, v.y);
+        });
+        ctx.closePath();
+
+        if (!state.microLPA) {
+          if (g.type === 'quartz') {
+            ctx.fillStyle = 'rgba(248, 247, 242, 0.85)';
+            ctx.strokeStyle = 'rgba(150, 145, 135, 0.55)';
+            ctx.lineWidth = 1;
+          } else if (g.type === 'feldspath') {
+            ctx.fillStyle = 'rgba(232, 226, 214, 0.92)';
+            ctx.strokeStyle = 'rgba(120, 110, 98, 0.7)';
+            ctx.lineWidth = 1.2;
+          } else if (g.type === 'mica_noir') {
+            const pleo = 0.4 + 0.6 * Math.abs(Math.cos(radAngle + g.cleavageAngle));
+            ctx.fillStyle = `rgb(${Math.round(95 * pleo + 45)}, ${Math.round(58 * pleo + 25)}, ${Math.round(24 * pleo + 12)})`;
+            ctx.strokeStyle = '#2B190B';
+            ctx.lineWidth = 1.5;
+          } else if (g.type === 'olivine') {
+            ctx.fillStyle = 'rgba(166, 209, 98, 0.88)';
+            ctx.strokeStyle = '#3B5218';
+            ctx.lineWidth = 2.2;
+          } else if (g.type === 'pyroxene') {
+            ctx.fillStyle = g.hueOffset % 2 === 0 ? 'rgba(42, 74, 48, 0.92)' : 'rgba(54, 46, 38, 0.94)';
+            ctx.strokeStyle = '#18241A';
+            ctx.lineWidth = 2.0;
+          } else if (g.type === 'calcite') {
+            ctx.fillStyle = 'rgba(242, 238, 230, 0.88)';
+            ctx.strokeStyle = 'rgba(90, 85, 80, 0.75)';
+            ctx.lineWidth = 1.6;
+          } else if (g.type === 'argile_plasma') {
+            ctx.fillStyle = 'rgba(196, 154, 108, 0.85)';
+            ctx.strokeStyle = 'rgba(140, 102, 66, 0.6)';
+            ctx.lineWidth = 1;
+          } else if (g.type === 'goethite') {
+            ctx.fillStyle = 'rgba(166, 62, 20, 0.92)';
+            ctx.strokeStyle = '#6B2208';
+            ctx.lineWidth = 1.8;
+          }
+        } else {
+          if (g.type === 'quartz' || g.type === 'feldspath') {
+            const lum = Math.round(20 + intensity * 195);
+            ctx.fillStyle = `rgb(${lum}, ${lum}, ${lum})`;
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+          } else if (g.type === 'mica_noir') {
+            ctx.fillStyle = `rgba(217, 119, 6, ${0.15 + intensity * 0.85})`;
+            ctx.strokeStyle = '#451A03';
+            ctx.lineWidth = 1.4;
+          } else if (g.type === 'olivine' || g.type === 'pyroxene') {
+            const palette = ['236, 72, 153', '16, 185, 129', '6, 182, 212', '245, 158, 11'];
+            const col = palette[g.hueOffset % palette.length];
+            ctx.fillStyle = `rgba(${col}, ${0.12 + intensity * 0.88})`;
+            ctx.strokeStyle = '#111';
+            ctx.lineWidth = 1.8;
+          } else if (g.type === 'calcite') {
+            ctx.fillStyle = `rgba(244, 215, 228, ${0.25 + intensity * 0.7})`;
+            ctx.strokeStyle = '#666';
+            ctx.lineWidth = 1.5;
+          } else if (g.type === 'argile_plasma') {
+            ctx.fillStyle = `rgba(180, 145, 95, ${0.3 + intensity * 0.5})`;
+            ctx.strokeStyle = '#3B2F22';
+            ctx.lineWidth = 1;
+          } else if (g.type === 'goethite') {
+            ctx.fillStyle = 'rgba(158, 52, 16, 0.92)';
+            ctx.strokeStyle = '#4A1806';
+            ctx.lineWidth = 1.5;
+          }
+        }
+
+        ctx.fill();
+        ctx.stroke();
+
+        // Mise en surbrillance discrète du cristal sélectionné
+        if (state.selectedGrain && state.selectedGrain.id === g.id) {
+          ctx.strokeStyle = '#38BDF8';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+
+      const vig = ctx.createRadialGradient(cx, cy, w * 0.38, cx, cy, w * 0.5);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function setupMicroscopeInteractions() {
+      const canvas = document.getElementById('microscope-canvas');
+      let isDragging = false;
+      let startX = 0, startY = 0, movedDist = 0;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        movedDist = 0;
+        const p = getPos(e);
+        startX = p.x; startY = p.y;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const p = getPos(e);
+        const dx = p.x - startX;
+        const dy = p.y - startY;
+        movedDist += Math.hypot(dx, dy);
+        if (movedDist > 5) {
+          panMicroscope(dx * 0.7, dy * 0.7);
+          startX = p.x; startY = p.y;
+        }
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (movedDist <= 6) {
+          const rect = canvas.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width) * canvas.width;
+          const py = ((e.clientY - rect.top) / rect.height) * canvas.height;
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const zoomFactor = state.microZoom === 4 ? 0.75 : state.microZoom === 10 ? 1.15 : 1.85;
+          const rad = (-state.microAngle * Math.PI) / 180;
+          const vx = (px - cx) / zoomFactor - state.microPanX;
+          const vy = (py - cy) / zoomFactor - state.microPanY;
+          const lx = vx * Math.cos(rad) - vy * Math.sin(rad);
+          const ly = vx * Math.sin(rad) + vy * Math.cos(rad);
+
+          const grains = slideGrainsMap[state.microSlide] || [];
+          for (let i = grains.length - 1; i >= 0; i--) {
+            const g = grains[i];
+            if (Math.hypot(lx - g.cx, ly - g.cy) <= g.r * 1.05) {
+              inspectMineralGrain(g);
+              break;
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // ONGLET 4 : ALTÉRATION & SOL AGRICOLE
+    // =========================================================================
+    function setAlterationRock(mode) {
+      state.alterRock = mode;
+      document.querySelectorAll('.rock-btn').forEach(b => {
+        b.classList.remove('bg-sol-terre', 'text-white', 'shadow');
+        b.classList.add('bg-white', 'text-sol-terre', 'border', 'border-stone-300');
+      });
+      const active = document.getElementById(`rock-btn-${mode}`);
+      active.classList.remove('bg-white', 'text-sol-terre', 'border', 'border-stone-300');
+      active.classList.add('bg-sol-terre', 'text-white', 'shadow');
+      updateAlterationStats();
+    }
+
+    function setAlterationLevel(val) {
+      state.alterLevel = parseInt(val, 10);
+      let label = 'Roche intacte';
+      if (state.alterLevel > 0 && state.alterLevel <= 35) label = 'Altération débutante';
+      else if (state.alterLevel <= 70) label = 'Sol en formation';
+      else label = 'Sol évolué';
+      document.getElementById('alteration-pct-label').textContent = `${state.alterLevel} % — ${label}`;
+      updateAlterationStats();
+    }
+
+    function toggleAlterationPlay() {
+      state.alterPlaying = !state.alterPlaying;
+      document.getElementById('alter-play-icon').textContent = state.alterPlaying ? '⏸' : '▶';
+      document.getElementById('alter-play-text').textContent = state.alterPlaying ? 'Pause pluie' : 'Reprendre';
+    }
+
+    function validateAlterationModule() {
+      if (!state.alterationValidated) {
+        state.alterationValidated = true;
+        saveProgress();
+        showToast('Observation validée !', 'Tu as étudié l\'altération et ses conséquences agricoles.');
+      }
+    }
+
+    function updateAlterationStats() {
+      const a = state.alterLevel / 100;
+      const bars = document.getElementById('alter-bars-container');
+      const exp = document.getElementById('alter-explanation-text');
+
+      if (state.alterRock === 'acide') {
+        const qPct = Math.round(35 - a * 3);
+        const fmPct = Math.round(65 * (1 - a * 0.85));
+        const kaoPct = Math.round(a * 46);
+        const oxPct = Math.max(0, 100 - qPct - fmPct - kaoPct);
+        bars.innerHTML = `
+          ${renderStatBar('Quartz résistant (hérité)', qPct, 'bg-stone-400')}
+          ${renderStatBar('Feldspath & mica noir (hérités)', fmPct, 'bg-stone-700')}
+          ${renderStatBar('Kaolinite (argile secondaire)', kaoPct, 'bg-amber-600')}
+          ${renderStatBar('Goethite (Fe) & gibbsite (Al)', oxPct, 'bg-sol-goethite')}
+        `;
+        exp.innerHTML = `<strong>Sur granite (roche acide) :</strong> le <strong>quartz</strong> résiste et reste présent dans la fraction sableuse, tandis que l'altération forme plutôt de la <strong>kaolinite</strong> ainsi que de la <strong>goethite (Fe)</strong> et de la <strong>gibbsite (Al)</strong>. En agriculture, ces sols sont souvent plus filtrants et parfois plus acides : il faut surveiller le pH, l'amendement calcaire et l'apport d'eau/engrais.`;
+      } else {
+        const oliPct = Math.max(0, Math.round(35 * Math.pow(1 - a, 2.2)));
+        const pyrPct = Math.max(0, Math.round(65 * (1 - a * 0.9)));
+        const smecPct = Math.round(a * 58);
+        const oxPct = Math.max(0, 100 - oliPct - pyrPct - smecPct);
+        bars.innerHTML = `
+          ${renderStatBar('Olivine vert clair (très altérable)', oliPct, 'bg-sol-olivineClair')}
+          ${renderStatBar('Pyroxènes noir et vert foncé', pyrPct, 'bg-emerald-900')}
+          ${renderStatBar('Smectites (+ illites selon conditions)', smecPct, 'bg-amber-600')}
+          ${renderStatBar('Goethite (Fe) & gibbsite (Al)', oxPct, 'bg-sol-goethite')}
+        `;
+        exp.innerHTML = `<strong>Sur basalte (roche basique) :</strong> l'<strong>olivine vert clair</strong>, très altérable, disparaît rapidement, tandis que l'altération donne plutôt des <strong>smectites</strong> (ainsi que des <strong>illites</strong> selon les conditions) et de la <strong>goethite (Fe)</strong> / <strong>gibbsite (Al)</strong>. Au champ, un sol riche en smectites retient bien l'eau mais gonfle quand il est humide et se rétracte en séchant : il faut éviter de travailler le sol trop humide pour limiter le tassement.`;
+      }
+    }
+
+    function renderStatBar(label, pct, colorClass) {
+      return `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span class="text-stone-700">${label}</span>
+            <span class="font-bold text-sol-terre">${pct} %</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+            <div class="h-full ${colorClass} transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>`;
+    }
+
+    for (let i = 0; i < 40; i++) {
+      state.rainDrops.push({ x: Math.random(), y: Math.random(), speed: 0.006 + Math.random() * 0.008 });
+    }
+
+    function resizeAlterCanvas() {
+      const canvas = document.getElementById('alteration-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(280, Math.floor(rect.width));
+      canvas.height = Math.max(280, Math.floor(rect.height));
+    }
+
+    function drawAlterationFrame() {
+      const canvas = document.getElementById('alteration-canvas');
+      if (!canvas || state.activeTab !== 'alter') return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (state.alterPlaying) {
+        state.rainDrops.forEach(d => {
+          d.y += d.speed;
+          if (d.y > 1) { d.y = 0; d.x = Math.random(); }
+        });
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      const ratio = state.alterLevel / 100;
+
+      // Zone supérieure : Sol cultivé (épaisseur croissante avec l'altération)
+      const topSoilH = h * (0.14 + ratio * 0.42);
+      const rockTopY = topSoilH;
+
+      // Sol cultivé en haut
+      const topGrad = ctx.createLinearGradient(0, 0, 0, topSoilH);
+      if (state.alterRock === 'acide') {
+        topGrad.addColorStop(0, '#5C4028');
+        topGrad.addColorStop(1, '#A8794A');
+      } else {
+        topGrad.addColorStop(0, '#4A2C18');
+        topGrad.addColorStop(1, '#8F421E');
+      }
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, w, topSoilH);
+
+      // Roche-mère en bas
+      ctx.fillStyle = state.alterRock === 'acide' ? '#9C9890' : '#25292E';
+      ctx.fillRect(0, rockTopY, w, h - rockTopY);
+
+      // Pluie tombant de haut en bas
+      state.rainDrops.forEach(d => {
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(d.x * w, d.y * h);
+        ctx.lineTo(d.x * w - 2, d.y * h + 8);
+        ctx.stroke();
+      });
+
+      // Étiquettes claires Sol cultivé / Roche-mère
+      ctx.fillStyle = 'rgba(24, 28, 32, 0.82)';
+      ctx.fillRect(12, 12, 220, 24);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('SOL CULTIVÉ (argiles, oxydes, racines)', 20, 28);
+
+      ctx.fillStyle = 'rgba(24, 28, 32, 0.82)';
+      ctx.fillRect(12, rockTopY + 12, 260, 24);
+      ctx.fillStyle = '#FCD34D';
+      const rockLabel = state.alterRock === 'acide' ? 'ROCHE-MÈRE : GRANITE (roche acide)' : 'ROCHE-MÈRE : BASALTE (roche basique)';
+      ctx.fillText(rockLabel, 20, rockTopY + 28);
+    }
+
+    function mainLoop() {
+      if (state.activeTab === 'micro') drawMicroscopeFrame();
+      else if (state.activeTab === 'alter') drawAlterationFrame();
+      requestAnimationFrame(mainLoop);
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.activeTab === 'doc') {
+        if (state.activeFiche === 'A') drawPhaseCanvas();
+        if (state.activeFiche === 'B') renderSpecimenThumbnails();
+      } else if (state.activeTab === 'micro') {
+        resizeMicroCanvas();
+      } else if (state.activeTab === 'alter') {
+        resizeAlterCanvas();
+      }
+    });
+
+    window.onload = function () {
+      loadProgress();
+      drawPhaseCanvas();
+      renderQuizStep();
+      renderMicroMissions();
+      renderSlideMineralPicker();
+      setupMicroscopeInteractions();
+      updateAlterationStats();
+      resizeMicroCanvas();
+      resizeAlterCanvas();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
