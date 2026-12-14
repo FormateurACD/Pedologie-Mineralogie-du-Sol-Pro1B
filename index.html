@@ -2299,64 +2299,76 @@
 
     function setupMicroscopeInteractions() {
       const canvas = document.getElementById('microscope-canvas');
-      let isDragging = false;
+      let activePointerId = null;
       let startX = 0, startY = 0, movedDist = 0;
+
+      // Le geste sur la lame est réservé au microscope, pas au défilement de la page.
+      canvas.style.touchAction = 'none';
 
       const getPos = (e) => {
         const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         return {
-          x: ((clientX - rect.left) / rect.width) * canvas.width,
-          y: ((clientY - rect.top) / rect.height) * canvas.height
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height
         };
       };
 
-      canvas.addEventListener('mousedown', (e) => {
-        isDragging = true;
+      const inspectAt = (e) => {
+        const p = getPos(e);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const zoomFactor = state.microZoom === 4 ? 0.75 : state.microZoom === 10 ? 1.15 : 1.85;
+        const rad = (-state.microAngle * Math.PI) / 180;
+        const vx = (p.x - cx) / zoomFactor - state.microPanX;
+        const vy = (p.y - cy) / zoomFactor - state.microPanY;
+        const lx = vx * Math.cos(rad) - vy * Math.sin(rad);
+        const ly = vx * Math.sin(rad) + vy * Math.cos(rad);
+
+        const grains = slideGrainsMap[state.microSlide] || [];
+        for (let i = grains.length - 1; i >= 0; i--) {
+          const g = grains[i];
+          if (Math.hypot(lx - g.cx, ly - g.cy) <= g.r * 1.05) {
+            inspectMineralGrain(g);
+            break;
+          }
+        }
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (activePointerId !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        activePointerId = e.pointerId;
         movedDist = 0;
         const p = getPos(e);
-        startX = p.x; startY = p.y;
+        startX = p.x;
+        startY = p.y;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        e.preventDefault();
       });
 
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activePointerId) return;
         const p = getPos(e);
         const dx = p.x - startX;
         const dy = p.y - startY;
         movedDist += Math.hypot(dx, dy);
         if (movedDist > 5) {
           panMicroscope(dx * 0.7, dy * 0.7);
-          startX = p.x; startY = p.y;
+          startX = p.x;
+          startY = p.y;
         }
+        e.preventDefault();
       });
 
-      window.addEventListener('mouseup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (movedDist <= 6) {
-          const rect = canvas.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / rect.width) * canvas.width;
-          const py = ((e.clientY - rect.top) / rect.height) * canvas.height;
-          const cx = canvas.width / 2;
-          const cy = canvas.height / 2;
-          const zoomFactor = state.microZoom === 4 ? 0.75 : state.microZoom === 10 ? 1.15 : 1.85;
-          const rad = (-state.microAngle * Math.PI) / 180;
-          const vx = (px - cx) / zoomFactor - state.microPanX;
-          const vy = (py - cy) / zoomFactor - state.microPanY;
-          const lx = vx * Math.cos(rad) - vy * Math.sin(rad);
-          const ly = vx * Math.sin(rad) + vy * Math.cos(rad);
+      const finishPointer = (e, allowInspect) => {
+        if (e.pointerId !== activePointerId) return;
+        const wasTap = movedDist <= 6;
+        activePointerId = null;
+        if (allowInspect && wasTap) inspectAt(e);
+      };
 
-          const grains = slideGrainsMap[state.microSlide] || [];
-          for (let i = grains.length - 1; i >= 0; i--) {
-            const g = grains[i];
-            if (Math.hypot(lx - g.cx, ly - g.cy) <= g.r * 1.05) {
-              inspectMineralGrain(g);
-              break;
-            }
-          }
-        }
-      });
+      canvas.addEventListener('pointerup', (e) => finishPointer(e, true));
+      canvas.addEventListener('pointercancel', (e) => finishPointer(e, false));
+      canvas.addEventListener('lostpointercapture', (e) => finishPointer(e, false));
     }
 
     // =========================================================================
