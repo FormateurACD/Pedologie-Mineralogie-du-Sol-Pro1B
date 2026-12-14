@@ -188,7 +188,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2">
           <div class="p-6 sm:p-9 flex flex-col justify-center gap-4">
             <span class="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">1re Bac Pro CGEA · Bretagne</span>
-            <h2 class="text-2xl sm:text-4xl font-serif font-bold leading-tight">Donner du sens aux cours pour les futurs agriculteurs bretons</h2>
+            <h2 class="text-2xl sm:text-4xl font-serif font-bold leading-tight">Mais comment se forme notre sol ?</h2>
             <p class="text-sm sm:text-base text-stone-200 leading-relaxed">Un sol n'est pas seulement de la terre sous nos bottes. C'est un outil de travail vivant : comprendre sa roche d'origine, ses minéraux, son eau et sa structure aide à prendre de meilleures décisions dans chaque parcelle.</p>
             <div class="flex flex-wrap gap-3 pt-1">
               <button onclick="switchTab('doc')" class="px-5 py-3 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white text-sm font-bold shadow">Commencer les cours →</button>
@@ -232,7 +232,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Cours & Documents — La fraction minérale du sol</h2>
             <p class="text-sm text-stone-600 mt-1">
-              Parcours les <strong>5 fiches de cours</strong> illustrées par des rendus minéralogiques photoréalistes et comprends l'utilité concrète de ces notions pour ton futur métier en agriculture.
+              Parcours les <strong>5 fiches de cours</strong> et comprends l'utilité concrète de ces notions pour ton futur métier en agriculture.
             </p>
           </div>
           <button onclick="switchTab('exercises')" class="shrink-0 px-4 py-2.5 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white font-bold text-sm shadow transition text-center">
@@ -589,7 +589,7 @@
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-ardoise">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Onglet Exercices — Entraînement guidé 1re Bac Pro CGEA</h2>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Exercices — Entraînement guidé</h2>
             <p class="text-sm text-stone-600 mt-1">
               Réponds aux 6 exercices progressifs (QCM, repérage des minéraux hérités, classement hérités/secondaires, altérabilité différentielle, lien roche-mère/argile et cas concret agricole).
             </p>
@@ -623,6 +623,42 @@
     <!-- ONGLET 3 : MICROSCOPE PÉTROGRAPHIQUE (LPNA / LPA — SÉLECTION PROPRE)  -->
     <!-- ===================================================================== -->
     <section id="section-micro" class="hidden space-y-6">
+      <div class="flex flex-wrap gap-2 rounded-2xl bg-stone-100 p-2" role="tablist" aria-label="Parcours microscope">
+        <button id="micro-subtab-btn-eye" onclick="setMicroSubtab('eye')" class="micro-subtab-btn rounded-xl bg-sol-terre px-4 py-2.5 text-sm font-bold text-white shadow" role="tab" aria-selected="true">1. À quoi ressemblent les roches à l’œil nu ?</button>
+        <button id="micro-subtab-btn-thin" onclick="setMicroSubtab('thin')" class="micro-subtab-btn rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-sol-terre border border-stone-300" role="tab" aria-selected="false">2. Photographies réelles de lames minces</button>
+        <button id="micro-subtab-btn-scope" onclick="setMicroSubtab('scope')" class="micro-subtab-btn rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-sol-terre border border-stone-300" role="tab" aria-selected="false">3. Le microscope</button>
+      </div>
+      <div id="micro-subtab-eye" class="micro-subtab-panel space-y-5">
+      <!-- PHOTOGRAPHIES DE ROCHES EN ÉCHANTILLON (CAILLOUX) -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-sol-terre">À quoi ressemblent les roches à l'œil nu ?</h3>
+          <p class="text-xs text-stone-600 mt-1">Photographies d'échantillons de roches, à comparer avec les lames minces observées au microscope.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pink_Granite_.JPG" alt="Échantillon de granite rose, roche à grains visibles" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite rose de Bretagne</strong><br>Roche claire à rosée : quartz, feldspaths souvent rosés et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Pink_Granite_.JPG" target="_blank" rel="noopener noreferrer">Photo : Eugenio Hansen, CC BY-SA 3.0</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basalt_closeup_sample.jpg" alt="Échantillon de basalte sombre à grain fin" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Basalte</strong><br>Roche volcanique généralement sombre, à grains très fins.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Basalt_closeup_sample.jpg" target="_blank" rel="noopener noreferrer">Photo : Andrea R Bair, CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Calcite_on_limestone_%28GeoDIL_number_-_691%29.jpg" alt="Échantillon de calcaire avec calcite" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Roche carbonatée (calcaire)</strong><br>Roche constituée principalement de calcite ; les carbonates réagissent à l'acide dilué.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Calcite_on_limestone_(GeoDIL_number_-_691).jpg" target="_blank" rel="noopener noreferrer">Photo : GeoDIL / Wikimedia Commons</a></figcaption>
+          </figure>
+        </div>
+      </div>
+
+
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 space-y-1">
+        <h3 class="font-extrabold text-sol-terre">À quoi sert cette observation pour un agriculteur breton ?</h3>
+        <p class="text-sm text-stone-700">Reconnaître une roche comme le granite rose aide à comprendre une partie de l'origine du sol. Le granite contient notamment quartz et feldspaths : leur altération contribue à former des particules et des argiles. Cela participe aux propriétés du sol (texture, réserve en eau, acidité), qu'il faudra ensuite vérifier directement dans la parcelle avant de choisir une intervention.</p>
+      </div>
+
+      </div>
+      <div id="micro-subtab-thin" class="micro-subtab-panel hidden space-y-5">
       <!-- Bannière d'explication claire du microscope polarisant et de son intérêt -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-olivine space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -639,6 +675,7 @@
           </span>
         </div>
       </div>
+
 
       <!-- PHOTOMICROGRAPHIES DE RÉFÉRENCE : IMAGES RÉELLES DE LAMES MINCES -->
       <div class="glass-card rounded-2xl p-5 space-y-3">
@@ -662,32 +699,9 @@
         </div>
       </div>
 
-      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 space-y-1">
-        <h3 class="font-extrabold text-sol-terre">À quoi sert cette observation pour un agriculteur breton ?</h3>
-        <p class="text-sm text-stone-700">Reconnaître une roche comme le granite rose aide à comprendre une partie de l'origine du sol. Le granite contient notamment quartz et feldspaths : leur altération contribue à former des particules et des argiles. Cela participe aux propriétés du sol (texture, réserve en eau, acidité), qu'il faudra ensuite vérifier directement dans la parcelle avant de choisir une intervention.</p>
-      </div>
-      <!-- PHOTOGRAPHIES DE ROCHES EN ÉCHANTILLON (CAILLOUX) -->
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <div>
-          <h3 class="text-base font-extrabold text-sol-terre">À quoi ressemblent les roches à l'œil nu ?</h3>
-          <p class="text-xs text-stone-600 mt-1">Photographies d'échantillons de roches, à comparer avec les lames minces observées au microscope.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pink_Granite_.JPG" alt="Échantillon de granite rose, roche à grains visibles" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
-            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite rose de Bretagne</strong><br>Roche claire à rosée : quartz, feldspaths souvent rosés et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Pink_Granite_.JPG" target="_blank" rel="noopener noreferrer">Photo : Eugenio Hansen, CC BY-SA 3.0</a></figcaption>
-          </figure>
-          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basalt_closeup_sample.jpg" alt="Échantillon de basalte sombre à grain fin" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
-            <figcaption class="p-3 text-xs text-stone-700"><strong>Basalte</strong><br>Roche volcanique généralement sombre, à grains très fins.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Basalt_closeup_sample.jpg" target="_blank" rel="noopener noreferrer">Photo : Andrea R Bair, CC BY-SA 4.0</a></figcaption>
-          </figure>
-          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Calcite_on_limestone_%28GeoDIL_number_-_691%29.jpg" alt="Échantillon de calcaire avec calcite" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
-            <figcaption class="p-3 text-xs text-stone-700"><strong>Roche carbonatée (calcaire)</strong><br>Roche constituée principalement de calcite ; les carbonates réagissent à l'acide dilué.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Calcite_on_limestone_(GeoDIL_number_-_691).jpg" target="_blank" rel="noopener noreferrer">Photo : GeoDIL / Wikimedia Commons</a></figcaption>
-          </figure>
-        </div>
-      </div>
 
+      </div>
+      <div id="micro-subtab-scope" class="micro-subtab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Colonne gauche : Lame mince + Liste de sélection propre des minéraux + Chasse aux minéraux -->
         <div class="lg:col-span-4 space-y-5">
@@ -809,12 +823,24 @@
           </div>
         </div>
       </div>
+
+      </div>
     </section>
 
     <!-- ===================================================================== -->
     <!-- ONGLET 4 : ALTÉRATION & SOL AGRICOLE                                  -->
     <!-- ===================================================================== -->
     <section id="section-alter" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl border-l-4 border-sol-olivine p-5 space-y-3">
+        <h3 class="text-lg font-extrabold text-sol-terre">Et quand la roche est très altérée, que devient-elle ?</h3>
+        <p class="text-sm text-stone-700">La roche compacte peut progressivement devenir une <strong>arène</strong> (matériau meuble issu de la désagrégation), puis participer à la formation d’un sol organisé en horizons. Les minéraux les plus sensibles se transforment en nouveaux minéraux, notamment des argiles et des oxydes. Les minéraux résistants, comme une partie du quartz, peuvent toutefois rester présents.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-xl bg-stone-50 p-3"><strong>1. Roche très altérée</strong><p class="mt-1 text-stone-600">La roche perd sa cohésion ; ses fragments et ses minéraux se séparent.</p></div>
+          <div class="rounded-xl bg-stone-50 p-3"><strong>2. Matériau parental meuble</strong><p class="mt-1 text-stone-600">L’arène et les minéraux transformés constituent une partie du matériau dans lequel le sol se développe.</p></div>
+          <div class="rounded-xl bg-stone-50 p-3"><strong>3. Sol avec des horizons</strong><p class="mt-1 text-stone-600">Matière organique, organismes, eau et transferts de matière contribuent à différencier les horizons du sol.</p></div>
+        </div>
+        <p class="text-sm text-stone-700"><strong>À retenir :</strong> « tout altéré » ne signifie pas que tout disparaît ni que tous les minéraux deviennent de l’argile. L’altération ralentit ou se poursuit selon l’eau, le climat, la roche et le drainage ; le sol reste un milieu qui évolue.</p>
+      </div>
       <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-3">
         <h3 class="text-lg font-extrabold text-sol-terre">Comprendre simplement : de la roche au sol agricole</h3>
         <p class="text-sm text-stone-700">Le sol se forme peu à peu à partir de la roche située dessous. L'eau de pluie, l'air et les variations de température cassent et transforment les minéraux : c'est <strong>l'altération</strong>.</p>
@@ -1069,6 +1095,25 @@
     // =========================================================================
     // NAVIGATION PAR ONGLETS
     // =========================================================================
+    function setMicroSubtab(id) {
+      ['eye', 'thin', 'scope'].forEach(key => {
+        const panel = document.getElementById('micro-subtab-' + key);
+        const button = document.getElementById('micro-subtab-btn-' + key);
+        if (!panel || !button) return;
+        panel.classList.toggle('hidden', key !== id);
+        button.classList.toggle('bg-sol-terre', key === id);
+        button.classList.toggle('text-white', key === id);
+        button.classList.toggle('shadow', key === id);
+        button.classList.toggle('bg-white', key !== id);
+        button.classList.toggle('text-sol-terre', key !== id);
+        button.classList.toggle('border', key !== id);
+        button.classList.toggle('border-stone-300', key !== id);
+        button.classList.toggle('font-bold', key === id);
+        button.classList.toggle('font-semibold', key !== id);
+        button.setAttribute('aria-selected', key === id ? 'true' : 'false');
+      });
+      if (id === 'scope') { resizeMicroCanvas(); renderSlideMineralPicker(); }
+    }
     function switchTab(tabId) {
       state.activeTab = tabId;
       ['home', 'doc', 'exercises', 'micro', 'alter', 'sources'].forEach(id => {
