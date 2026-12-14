@@ -100,12 +100,13 @@
     .rockcycle-card { background:#f7f8f5; border:1px solid #c9d2cc; box-shadow:0 12px 30px rgba(30,48,42,.12); }
     .rockcycle-heading { background:linear-gradient(120deg,#183d42,#315e58 60%,#526d5b); }
     .rockcycle-kicker { color:#c8dfd0; font-size:10px; font-weight:900; letter-spacing:.2em; }
-    .rockcycle-photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:16px; background:#e9efeb; }
-    .rockcycle-photo { overflow:hidden; border-radius:16px; background:#fff; border:1px solid #d5ddd7; box-shadow:0 5px 16px rgba(30,48,42,.1); }
-    .rockcycle-photo img { display:block; width:100%; height:290px; object-fit:cover; background:#dce4df; }
-    .rockcycle-photo figcaption { display:flex; flex-direction:column; gap:6px; padding:13px 15px 15px; color:#52615a; font-size:12px; line-height:1.55; }
-    .rockcycle-photo figcaption strong { color:#29483e; font-size:13px; }
-    .rockcycle-photo figcaption a { color:#246a65; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    .rockcycle-video-panel { padding:16px; background:#e9efeb; }
+    .rockcycle-video-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:16px; background:#101918; box-shadow:0 8px 24px rgba(20,40,35,.18); }
+    .rockcycle-video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .rockcycle-video-caption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 4px 2px; color:#52615a; font-size:12px; line-height:1.55; }
+    .rockcycle-video-caption strong { display:block; color:#29483e; font-size:13px; margin-bottom:3px; }
+    .rockcycle-video-caption p { max-width:760px; }
+    .rockcycle-video-caption a { color:#246a65; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
     .rockcycle-photo-note { margin:0 16px; padding:0 0 14px; color:#64716a; font-size:11px; line-height:1.55; }
     .rockcycle-step { min-height:160px; padding:16px; border-radius:14px; background:#fff; border:1px solid #d5ddd7; box-shadow:0 3px 10px rgba(30,48,42,.05); }
     .rockcycle-step span { display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:50%; background:#e1ebe4; color:#315b49; font-size:11px; font-weight:900; margin-bottom:10px; }
@@ -125,11 +126,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Titre & Référentiel -->
         <div class="flex items-start sm:items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sol-ocre to-sol-cuivre flex items-center justify-center shrink-0 shadow-md border border-amber-300/30">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-            </svg>
-          </div>
+          <img src="https://raw.githubusercontent.com/FormateurACD/Accueil/main/logo-pommerit.png" alt="Logo de l'établissement" class="w-12 h-12 rounded-xl object-contain bg-white p-1 shrink-0 shadow-md border border-white/30">
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-sol-olivine/30 text-sol-olivineClair border border-sol-olivineClair/40 rounded-md">
@@ -976,17 +973,22 @@
             <h4 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
             <p class="text-sm text-sky-50/90 mt-2 max-w-3xl">Oui. Regarde cette coupe de paysage : elle montre comment des roches en surface peuvent être érodées, puis comment leurs débris peuvent devenir une roche sédimentaire. En profondeur, d’autres transformations sont possibles.</p>
           </div>
-          <div class="rockcycle-photo-grid">
-            <figure class="rockcycle-photo">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/River_sedimentation_%26_erosion.jpg" alt="Photographie réelle d'une rivière qui érode et remanie des dépôts de galets et de graviers." loading="lazy">
-              <figcaption><strong>1–2 · Érosion, transport et dépôt</strong><span>Rivière de la Kander, Suisse. Les galets et graviers sont transportés puis déposés lorsque le courant ralentit.</span><a href="https://commons.wikimedia.org/wiki/File:River_sedimentation_%26_erosion.jpg" target="_blank" rel="noopener">Photo : Woudloper — domaine public</a></figcaption>
-            </figure>
-            <figure class="rockcycle-photo">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Affleurement_du_Mioc%C3%A8ne_sous_alluvions_quaternaires%2C_Prades.jpg" alt="Photographie réelle d'un affleurement au bord de la Têt à Prades, avec dépôts alluviaux et terrain ancien." loading="lazy">
-              <figcaption><strong>3 · Dépôts et couches géologiques</strong><span>Prades, Pyrénées-Orientales : un affleurement du Miocène sous des alluvions quaternaires. Un exemple réel de terrains d'âges différents superposés.</span><a href="https://commons.wikimedia.org/wiki/File:Affleurement_du_Mioc%C3%A8ne_sous_alluvions_quaternaires,_Prades.jpg" target="_blank" rel="noopener">Photo : Alan Mattingly — CC0</a></figcaption>
-            </figure>
+          <div class="rockcycle-video-panel">
+            <div class="rockcycle-video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/MgYRbwsJnpM?rel=0"
+                title="Le cycle des roches sédimentaires — École Nationale Supérieure de Géologie"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+            <div class="rockcycle-video-caption">
+              <div><strong>Vidéo pédagogique — École Nationale Supérieure de Géologie (ENSG)</strong><p>Une vraie vidéo de géologie qui présente l’altération, l’érosion, le transport, la sédimentation, la diagenèse et le retour des roches à l’affleurement.</p></div>
+              <a href="https://www.youtube.com/watch?v=MgYRbwsJnpM" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo sur YouTube</a>
+            </div>
           </div>
-          <p class="rockcycle-photo-note">Ce sont de vraies photographies de terrain, pas une reconstitution dessinée. Elles montrent des phénomènes et des terrains réels ; elles ne représentent pas les étapes successives d'un seul et même échantillon.</p>
+          <p class="rockcycle-photo-note">La vidéo suit surtout le devenir des matériaux issus d’une roche de surface jusqu’à la formation d’une roche sédimentaire. Les autres transformations possibles du cycle (métamorphisme, fusion et cristallisation) sont rappelées dans les étapes ci-dessous.</p>
           <div class="rockcycle-steps grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 sm:p-6">
             <div class="rockcycle-step"><span>01</span><strong>Altération et érosion</strong><p>La pluie, le gel et les réactions chimiques fragilisent la roche. Des fragments et des grains sont arrachés au relief.</p></div>
             <div class="rockcycle-step"><span>02</span><strong>Transport des sédiments</strong><p>La rivière entraîne les particules vers l’aval. Quand le courant ralentit, elles se déposent dans un lac ou une mer.</p></div>
