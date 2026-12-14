@@ -192,13 +192,12 @@
             <p class="text-sm sm:text-base text-stone-200 leading-relaxed">Un sol n'est pas seulement de la terre sous nos bottes. C'est un outil de travail vivant : comprendre sa roche d'origine, ses minéraux, son eau et sa structure aide à prendre de meilleures décisions dans chaque parcelle.</p>
             <div class="flex flex-wrap gap-3 pt-1">
               <button onclick="switchTab('doc')" class="px-5 py-3 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white text-sm font-bold shadow">Commencer les cours →</button>
-              <button onclick="switchTab('alter')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold">Voir la formation du sol</button>
             </div>
           </div>
           <div class="min-h-[260px] lg:min-h-[390px] relative">
             <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/2013-morbihan-ile-berder-rankosol-granite0109.jpg" alt="Profil de sol et granite fracturé sur l'île Berder, dans le Morbihan" class="absolute inset-0 w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-            <p class="absolute bottom-4 left-4 right-4 text-xs text-white drop-shadow-lg">Un profil réel du Morbihan : le sol de surface repose sur une roche granitique fracturée. Photo : Wikimedia Commons, fichier « 2013-morbihan-ile-berder-rankosol-granite0109.jpg ».</p>
+            <p class="absolute bottom-4 left-4 right-4 text-xs text-white drop-shadow-lg">Un profil réel : le sol de surface repose sur une roche granitique fracturée. Photo : Wikimedia Commons, 2013.</p>
           </div>
         </div>
       </div>
@@ -831,7 +830,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Altération & Sol agricole — De la roche-mère au sol cultivé</h2>
             <p class="text-sm text-stone-600 mt-1">
-              Observe une photographie réelle d'un profil breton et utilise le curseur pour comprendre, de façon qualitative, comment l'altération transforme progressivement la roche-mère : résistance du <strong>quartz</strong> face à la disparition rapide de l'<strong>olivine</strong>, formation des <strong>argiles</strong> (<strong>kaolinite</strong> sur roche acide ; <strong>smectites</strong> et <strong>illites</strong> sur roche basique) et apparition de <strong>goethite (Fe)</strong> et <strong>gibbsite (Al)</strong>.
+              Observe une illustration animée réaliste d'une coupe de sol et utilise le curseur pour comprendre comment l'altération transforme progressivement la roche-mère : résistance du <strong>quartz</strong> face à la disparition rapide de l'<strong>olivine</strong>, formation des <strong>argiles</strong> (<strong>kaolinite</strong> sur roche acide ; <strong>smectites</strong> et <strong>illites</strong> sur roche basique) et apparition de <strong>goethite (Fe)</strong> et <strong>gibbsite (Al)</strong>.
             </p>
           </div>
           <button onclick="validateAlterationModule()" id="btn-validate-alter" class="shrink-0 px-4 py-2.5 rounded-xl bg-sol-olivine hover:bg-lime-800 text-white font-bold text-xs sm:text-sm shadow transition">
@@ -872,18 +871,17 @@
         </div>
       </div>
 
-      <!-- Photographie de terrain : profil réel de granite altéré dans le Morbihan -->
+      <!-- Illustration animée réaliste : profil de sol, racines, eau et roche altérée -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 glass-card rounded-2xl p-4 shadow-md space-y-3">
           <div>
-            <h3 class="text-base font-extrabold text-sol-terre">Observer un vrai profil de sol breton</h3>
-            <p class="text-xs text-stone-600 mt-1">Photographie de terrain prise sur l'île Berder, dans le Morbihan : on distingue la végétation et les racines en surface, le sol brun, puis le granite fracturé en profondeur.</p>
+            <h3 class="text-base font-extrabold text-sol-terre">Coupe animée d'un sol développé sur granite</h3>
+            <p class="text-xs text-stone-600 mt-1">Une illustration pédagogique en mouvement : la pluie s'infiltre, les racines explorent le sol, les fissures s'élargissent et la roche se transforme progressivement en arène granitique puis en terre.</p>
           </div>
-          <figure class="overflow-hidden rounded-xl border border-stone-300 bg-stone-100">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/2013-morbihan-ile-berder-rankosol-granite0109.jpg" alt="Coupe réelle d'un profil de sol au-dessus d'un granite fracturé sur l'île Berder dans le Morbihan" class="w-full max-h-[560px] object-cover object-center">
-            <figcaption class="p-3 text-xs text-stone-600 bg-white">Île Berder (Morbihan) — profil de sol développé sur granite. Source : Wikimedia Commons, photographie « 2013-morbihan-ile-berder-rankosol-granite0109.jpg ».</figcaption>
-          </figure>
-          <p class="text-xs text-stone-600">Cette photographie montre un exemple local réel ; elle ne représente pas tous les sols bretons. La profondeur et les propriétés d'une parcelle doivent être vérifiées sur le terrain.</p>
+          <div class="overflow-hidden rounded-xl border border-stone-300 bg-sky-100">
+            <canvas id="alteration-canvas" class="w-full h-[430px] sm:h-[500px] block" aria-label="Illustration animée de l'altération du granite et de la formation du sol"></canvas>
+          </div>
+          <p class="text-[11px] text-stone-500">Schéma animé réaliste mais simplifié : les vitesses de transformation sont accélérées pour rendre le phénomène visible.</p>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
@@ -897,11 +895,11 @@
             <p id="alter-explanation-text" class="text-xs sm:text-sm text-stone-800 leading-relaxed"></p>
           </div>
           <div class="glass-card rounded-2xl p-5 space-y-2">
-            <h4 class="font-bold text-sol-terre text-sm">Lecture de la photographie</h4>
+            <h4 class="font-bold text-sol-terre text-sm">Lire la coupe du sol</h4>
             <ol class="list-decimal pl-5 text-xs text-stone-700 space-y-1.5">
-              <li><strong>En haut :</strong> végétation, matière organique et racines.</li>
-              <li><strong>Au milieu :</strong> terre et fragments de roche déjà altérés.</li>
-              <li><strong>En bas :</strong> granite fracturé, encore reconnaissable comme roche d'origine.</li>
+              <li><strong>En surface :</strong> végétation, litière et horizon riche en matière organique.</li>
+              <li><strong>Dans le sol :</strong> racines, terre fine et fragments de granite altéré.</li>
+              <li><strong>En profondeur :</strong> roche-mère fissurée, progressivement désagrégée par l'eau.</li>
             </ol>
           </div>
         </div>
@@ -2250,109 +2248,174 @@
       if (!canvas || state.activeTab !== 'alter') return;
       const ctx = canvas.getContext('2d');
       const w = canvas.width, h = canvas.height;
+      if (!w || !h) return;
       const ratio = state.alterLevel / 100;
       const t = timestamp / 1000;
-      const soilH = h * (0.25 + ratio * 0.30);
-      const rockY = soilH + h * 0.06;
       const isGranite = state.alterRock === 'acide';
+      const surfaceY = h * 0.235;
+      const weatherDepth = h * (0.12 + ratio * 0.27);
+      const rockTop = surfaceY + weatherDepth;
+      const rockBase = h * 0.98;
 
-      if (state.alterPlaying) {
-        state.rainDrops.forEach(d => {
-          d.y += d.speed;
-          if (d.y > 1) { d.y = 0; d.x = Math.random(); }
-        });
-      }
-
-      // Background sky and a small vegetation strip.
+      // Softly animated daylight.
       ctx.clearRect(0, 0, w, h);
-      const sky = ctx.createLinearGradient(0, 0, 0, soilH);
-      sky.addColorStop(0, '#dceef4'); sky.addColorStop(1, '#f4f0df');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, soilH);
-      ctx.fillStyle = '#6f8e43'; ctx.fillRect(0, soilH - 5, w, 7);
-
-      // Cultivated topsoil and a lighter subsoil horizon.
-      const top = ctx.createLinearGradient(0, soilH, 0, rockY + h * 0.20);
-      top.addColorStop(0, isGranite ? '#59402e' : '#4b2d1d');
-      top.addColorStop(1, isGranite ? '#a47a51' : '#986044');
-      ctx.fillStyle = top; ctx.fillRect(0, soilH, w, rockY - soilH + h * 0.20);
-      ctx.fillStyle = 'rgba(190,145,92,0.42)';
-      ctx.fillRect(0, soilH + h * 0.10, w, h * 0.055);
-
-      // Soil crumbs / mineral grains, increasingly mixed as alteration progresses.
-      for (let i = 0; i < 145; i++) {
-        const x = ((i * 73) % 997) / 997 * w;
-        const y = soilH + (((i * 47) % 991) / 991) * Math.max(12, rockY - soilH + h * 0.18);
-        const r = 1.2 + ((i * 13) % 9) / 5;
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(225,190,135,.75)' : 'rgba(45,34,25,.45)';
-        ctx.fill();
+      const sky = ctx.createLinearGradient(0, 0, 0, surfaceY + 25);
+      sky.addColorStop(0, '#9fc8d7'); sky.addColorStop(0.72, '#d8e6d9'); sky.addColorStop(1, '#e8dfc7');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,.30)';
+      for (let i=0;i<3;i++) {
+        const cx = ((i*0.39 + 0.12 + t*0.006) % 1.25) * w - 45;
+        ctx.beginPath(); ctx.ellipse(cx, 34+i*13, 43, 11, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx+22, 30+i*13, 27, 13, 0, 0, Math.PI*2); ctx.fill();
       }
 
-      // Parent rock: coherent at low alteration, increasingly fractured and weathered at high alteration.
-      const rockGrad = ctx.createLinearGradient(0, rockY, 0, h);
-      if (isGranite) { rockGrad.addColorStop(0, '#b7aaa0'); rockGrad.addColorStop(1, '#77736f'); }
-      else { rockGrad.addColorStop(0, '#555b5d'); rockGrad.addColorStop(1, '#252b2d'); }
-      ctx.fillStyle = rockGrad; ctx.fillRect(0, rockY, w, h - rockY);
+      // Distant Breton hedgerow and gently rolling field.
+      ctx.fillStyle = '#66835a';
+      ctx.beginPath(); ctx.moveTo(0,surfaceY+4);
+      for(let x=0;x<=w;x+=22) ctx.lineTo(x,surfaceY-7+Math.sin(x*.018)*5+Math.sin(x*.047)*2);
+      ctx.lineTo(w,surfaceY+23); ctx.lineTo(0,surfaceY+23); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4f713e';
+      for(let x=12;x<w;x+=34) {
+        const yy=surfaceY-7+Math.sin(x*.018)*5;
+        ctx.beginPath(); ctx.arc(x,yy-5,8+(x%3),0,Math.PI*2); ctx.fill();
+      }
 
-      // Cracks and weathering fronts become more numerous as the slider advances.
-      const crackCount = Math.round(3 + ratio * 15);
-      ctx.strokeStyle = isGranite ? 'rgba(75,65,58,.8)' : 'rgba(12,20,22,.9)';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < crackCount; i++) {
-        const x = (i + 0.5) * w / crackCount;
-        const depth = h * (0.10 + ratio * 0.42);
-        ctx.beginPath(); ctx.moveTo(x, rockY + 4);
-        ctx.lineTo(x + Math.sin(i * 2.1) * (8 + ratio * 16), rockY + depth * 0.45);
-        ctx.lineTo(x - Math.cos(i * 1.7) * (5 + ratio * 13), rockY + depth);
+      // Soil horizons with softly irregular boundaries.
+      const soilGrad=ctx.createLinearGradient(0,surfaceY,0,rockTop+90);
+      soilGrad.addColorStop(0,'#38291f'); soilGrad.addColorStop(.24,'#59402e');
+      soilGrad.addColorStop(.62,'#805b3d'); soilGrad.addColorStop(1,'#b28b60');
+      ctx.fillStyle=soilGrad; ctx.beginPath(); ctx.moveTo(0,surfaceY);
+      for(let x=0;x<=w;x+=12) ctx.lineTo(x,surfaceY+Math.sin(x*.023)*2.5);
+      ctx.lineTo(w,rockTop+95); ctx.lineTo(0,rockTop+95); ctx.closePath(); ctx.fill();
+
+      // Fine organic litter at the surface.
+      for(let i=0;i<190;i++) {
+        const x=(i*67%997)/997*w, y=surfaceY+2+(i*29%19);
+        ctx.strokeStyle=i%2?'rgba(48,72,35,.75)':'rgba(190,151,78,.75)';
+        ctx.lineWidth=1.1; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+3+(i%5),y-1+(i%4)); ctx.stroke();
+      }
+
+      // Soil crumb texture and mottling, deterministic so the scene stays stable.
+      for(let i=0;i<1150;i++) {
+        const x=(i*127%991)/991*w;
+        const y=surfaceY+8+(i*83%997)/997*(rockTop+82-surfaceY);
+        const r=.45+(i%5)*.34;
+        ctx.fillStyle=i%4===0?'rgba(219,180,123,.22)':i%3===0?'rgba(28,20,15,.20)':'rgba(245,220,174,.10)';
+        ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      }
+      // A darker, organic-rich topsoil lens.
+      ctx.fillStyle='rgba(35,25,20,.20)';
+      ctx.beginPath(); ctx.moveTo(0,surfaceY+8);
+      for(let x=0;x<=w;x+=18) ctx.lineTo(x,surfaceY+15+Math.sin(x*.032)*4);
+      ctx.lineTo(w,surfaceY+47); ctx.lineTo(0,surfaceY+47); ctx.closePath(); ctx.fill();
+
+      // Weathered granite / saprolite: irregular ochre and pale feldspar-rich material.
+      const sap=ctx.createLinearGradient(0,rockTop,0,rockTop+160);
+      sap.addColorStop(0,'#b99b78'); sap.addColorStop(.48,'#a58a6d'); sap.addColorStop(1,'#827565');
+      ctx.fillStyle=sap; ctx.fillRect(0,rockTop,w,rockBase-rockTop);
+      for(let i=0;i<420;i++) {
+        const x=(i*193%997)/997*w;
+        const y=rockTop+(i*71%991)/991*(rockBase-rockTop);
+        const rx=1.5+(i%8)*1.1, ry=1+(i%5)*1.2;
+        ctx.fillStyle=i%3===0?'rgba(220,199,164,.50)':i%3===1?'rgba(93,78,62,.28)':'rgba(193,164,126,.38)';
+        ctx.beginPath(); ctx.ellipse(x,y,rx,ry,(i%7)*.18,0,Math.PI*2); ctx.fill();
+      }
+
+      // Large coherent parent-rock masses, with rounded irregular edges.
+      const rockGrad=ctx.createLinearGradient(0,rockTop+90,0,h);
+      if(isGranite){rockGrad.addColorStop(0,'#b6aaa0');rockGrad.addColorStop(.45,'#91877e');rockGrad.addColorStop(1,'#625f5c');}
+      else{rockGrad.addColorStop(0,'#59615f');rockGrad.addColorStop(.5,'#39413f');rockGrad.addColorStop(1,'#202927');}
+      ctx.fillStyle=rockGrad;
+      ctx.beginPath(); ctx.moveTo(0,rockTop+75);
+      for(let x=0;x<=w;x+=14) ctx.lineTo(x,rockTop+75+Math.sin(x*.025)*11+Math.sin(x*.071)*4);
+      ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath(); ctx.fill();
+
+      // Mineral speckles in the granite blocks.
+      for(let i=0;i<760;i++) {
+        const x=(i*139%997)/997*w, y=rockTop+90+(i*97%991)/991*(h-rockTop-90);
+        const r=.7+(i%4)*.45;
+        const col=isGranite?(i%4===0?'rgba(229,211,194,.72)':i%4===1?'rgba(64,58,56,.68)':i%4===2?'rgba(190,157,143,.62)':'rgba(238,232,218,.50)'):(i%3===0?'rgba(177,190,170,.45)':'rgba(18,25,24,.55)');
+        ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      }
+
+      // Fractures extend upward into the weathering zone as alteration advances.
+      const fractures=9;
+      for(let i=0;i<fractures;i++) {
+        const x=(i+.45)*w/fractures;
+        const topY=rockTop+70+(i%3)*16;
+        const spread=12+ratio*26;
+        ctx.beginPath(); ctx.moveTo(x,topY);
+        ctx.bezierCurveTo(x-spread,topY+55,x+spread,topY+95,x+(i%2?1:-1)*spread*.45,h*.91);
+        ctx.strokeStyle='rgba(40,34,30,.68)'; ctx.lineWidth=2.2+ratio*1.6; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x+3,topY+3);
+        ctx.bezierCurveTo(x-spread*.6,topY+55,x+spread*.6,topY+95,x+2,h*.91);
+        ctx.strokeStyle='rgba(232,220,199,.30)'; ctx.lineWidth=1; ctx.stroke();
+      }
+
+      // Fragments breaking away at the weathering front.
+      const fragments=Math.round(10+ratio*75);
+      for(let i=0;i<fragments;i++) {
+        const x=(i*79%997)/997*w;
+        const y=rockTop-10+(i*43%100)/100*(h*.22+ratio*h*.20);
+        const size=2+(i%6)*(0.8+ratio*.8);
+        ctx.fillStyle=isGranite?(i%2?'#b9a99a':'#d0bda6'):(i%2?'#606965':'#8c8a77');
+        ctx.beginPath();
+        for(let p=0;p<6;p++){const a=p*Math.PI/3,rr=size*(.72+((i*p+3)%5)*.08);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr*.75;if(p===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+        ctx.closePath();ctx.fill();
+      }
+
+      // Crop row: stems and leaves sway gently in the wind.
+      for(let i=0;i<7;i++) {
+        const x=w*(.08+i*.135), sway=Math.sin(t*1.25+i)*3.5, base=surfaceY+2;
+        ctx.strokeStyle='#496d35';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,base);ctx.quadraticCurveTo(x+sway,base-22,x+sway*1.5,base-43-(i%3)*5);ctx.stroke();
+        for(let k=0;k<3;k++){
+          const yy=base-12-k*11, side=(k%2?1:-1);
+          ctx.fillStyle=k===1?'#73984b':'#527a3a';ctx.beginPath();ctx.ellipse(x+sway*1.1+side*7,yy,8,3.2,side*.4,0,Math.PI*2);ctx.fill();
+        }
+      }
+
+      // Root systems branch into the soil and subtly move with growth.
+      ctx.lineCap='round';
+      for(let r=0;r<6;r++) {
+        const x=w*(.09+r*.15), rootLen=(h*.19+ratio*h*.17);
+        ctx.strokeStyle='rgba(220,190,139,.95)';ctx.lineWidth=2.3-(r%2)*.5;
+        ctx.beginPath();ctx.moveTo(x,surfaceY+2);
+        ctx.bezierCurveTo(x-9,surfaceY+rootLen*.28,x+Math.sin(t+r)*5,surfaceY+rootLen*.65,x-12+Math.sin(t*.7+r)*4,surfaceY+rootLen);
         ctx.stroke();
-      }
-      // Weathered fragments at the contact between soil and parent rock.
-      for (let i = 0; i < Math.round(8 + ratio * 45); i++) {
-        const x = ((i * 67) % 991) / 991 * w;
-        const y = rockY + ((i * 29) % 100) / 100 * h * (0.08 + ratio * 0.30);
-        const size = 2 + ((i * 11) % 8) * (0.5 + ratio);
-        ctx.fillStyle = isGranite ? 'rgba(218,190,160,.8)' : 'rgba(130,125,105,.8)';
-        ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
+        for(let b=0;b<3;b++){
+          const by=surfaceY+rootLen*(.32+b*.19);
+          ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x-3,by);ctx.quadraticCurveTo(x-17,by+8,x-22-(b*2),by+20);ctx.stroke();
+        }
       }
 
-      // Rain and infiltration paths. Pausing the rain freezes their motion.
-      state.rainDrops.forEach((d, i) => {
-        const x = d.x * w, y = d.y * h;
-        ctx.strokeStyle = 'rgba(37,139,190,.75)'; ctx.lineWidth = 1.7;
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 9); ctx.stroke();
-        if (state.alterPlaying && d.y > soilH / h && d.y < rockY / h + ratio * .25) {
-          ctx.fillStyle = 'rgba(70,170,210,.48)';
-          ctx.beginPath(); ctx.arc(x + Math.sin(t * 2 + i) * 3, y + 10, 2.2, 0, Math.PI * 2); ctx.fill();
+      // Moving rain at the surface and blue seepage along cracks.
+      if(state.alterPlaying) state.rainDrops.forEach(d=>{d.y+=d.speed;if(d.y>1){d.y=0;d.x=Math.random();}});
+      state.rainDrops.forEach((d,i)=>{
+        const x=d.x*w, y=d.y*surfaceY;
+        ctx.strokeStyle='rgba(51,133,181,.75)';ctx.lineWidth=1.4;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-1.5,y+7);ctx.stroke();
+        if(state.alterPlaying && d.y>.75 && d.y<1.05){
+          const px=(.12+(i%7)*.13)*w, py=surfaceY+((t*18+i*19)%(Math.max(30,weatherDepth+80)));
+          ctx.fillStyle='rgba(74,164,202,.72)';ctx.beginPath();ctx.ellipse(px,py,2.1,5,0,0,Math.PI*2);ctx.fill();
         }
       });
 
-      // Roots grow down from the crop row and branch through the soil.
-      ctx.strokeStyle = '#e5d0a1'; ctx.lineWidth = 2.2;
-      for (let r = 0; r < 7; r++) {
-        const x = (r + 1) * w / 8;
-        const rootLength = (h * (0.10 + ratio * 0.22)) * (0.8 + 0.2 * Math.sin(t + r));
-        ctx.beginPath(); ctx.moveTo(x, soilH - 3);
-        ctx.quadraticCurveTo(x + Math.sin(r * 2) * 12, soilH + rootLength * .45, x + Math.cos(r) * 7, soilH + rootLength);
-        ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + 2, soilH + rootLength * .55);
-        ctx.lineTo(x - 13, soilH + rootLength * .72); ctx.stroke();
-      }
+      // Horizon and annotation strips.
+      ctx.fillStyle='rgba(28,24,20,.68)';ctx.fillRect(10,10,Math.min(190,w*.38),24);
+      ctx.fillStyle='#fff';ctx.font='bold 11px Inter, sans-serif';ctx.fillText(isGranite?'PROFIL SUR GRANITE':'PROFIL SUR BASALTE',18,26);
+      ctx.fillStyle='rgba(28,24,20,.68)';ctx.fillRect(w-160,10,150,24);
+      ctx.fillStyle='#fff';ctx.textAlign='right';ctx.fillText('Altération : '+state.alterLevel+' %',w-18,26);ctx.textAlign='left';
 
-      // Labels and an explanatory legend.
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(10, 10, Math.min(w - 20, 260), 43);
-      ctx.fillStyle = '#294234'; ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('PLUIE → INFILTRATION → ALTÉRATION', 18, 27);
-      ctx.font = '10px Inter, sans-serif'; ctx.fillText('Racines, pores et particules dans le sol cultivé', 18, 43);
-      ctx.fillStyle = 'rgba(24,28,32,.78)'; ctx.fillRect(10, soilH + 8, 166, 22);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Inter, sans-serif'; ctx.fillText('HORIZON DE SOL', 18, soilH + 23);
-      ctx.fillStyle = 'rgba(24,28,32,.78)'; ctx.fillRect(10, Math.min(h - 30, rockY + 10), 205, 22);
-      ctx.fillStyle = '#fef3c7'; ctx.fillText(isGranite ? 'GRANITE : roche-mère' : 'BASALTE : roche-mère', 18, Math.min(h - 15, rockY + 25));
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.fillText('Altération : ' + state.alterLevel + ' %', w - 125, 25);
+      // Layer labels, kept readable on desktop and mobile.
+      ctx.font='600 11px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.92)';
+      ctx.fillText('Horizon humifère',12,surfaceY+35);
+      ctx.fillStyle='#3f3328';ctx.fillText('Arène granitique / roche altérée',12,Math.min(h-22,rockTop+35));
+      ctx.fillStyle='#fff';ctx.fillText(isGranite?'Granite fissuré':'Basalte fissuré',12,h-14);
     }
 
     function mainLoop(timestamp) {
       if (state.activeTab === 'micro') drawMicroscopeFrame();
+      if (state.activeTab === 'alter') drawAlterationFrame(timestamp);
 
       requestAnimationFrame(mainLoop);
     }
@@ -2363,6 +2426,8 @@
         if (state.activeFiche === 'B') renderSpecimenThumbnails();
       } else if (state.activeTab === 'micro') {
         resizeMicroCanvas();
+      } else if (state.activeTab === 'alter') {
+        resizeAlterCanvas();
       }
     });
 
