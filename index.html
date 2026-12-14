@@ -100,14 +100,8 @@
     .rockcycle-card { background:#f7f8f5; border:1px solid #c9d2cc; box-shadow:0 12px 30px rgba(30,48,42,.12); }
     .rockcycle-heading { background:linear-gradient(120deg,#183d42,#315e58 60%,#526d5b); }
     .rockcycle-kicker { color:#c8dfd0; font-size:10px; font-weight:900; letter-spacing:.2em; }
-    .rockcycle-video-panel { padding:16px; background:#e9efeb; }
-    .rockcycle-video-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:16px; background:#101918; box-shadow:0 8px 24px rgba(20,40,35,.18); }
-    .rockcycle-video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-    .rockcycle-video-caption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 4px 2px; color:#52615a; font-size:12px; line-height:1.55; }
-    .rockcycle-video-caption strong { display:block; color:#29483e; font-size:13px; margin-bottom:3px; }
-    .rockcycle-video-caption p { max-width:760px; }
-    .rockcycle-video-caption a { color:#246a65; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
-    .rockcycle-photo-note { margin:0 16px; padding:0 0 14px; color:#64716a; font-size:11px; line-height:1.55; }
+    .rockcycle-scene-wrap { background:#dce7e2; overflow:hidden; }
+    .rockcycle-scene { display:block; width:100%; height:auto; }
     .rockcycle-step { min-height:160px; padding:16px; border-radius:14px; background:#fff; border:1px solid #d5ddd7; box-shadow:0 3px 10px rgba(30,48,42,.05); }
     .rockcycle-step span { display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:50%; background:#e1ebe4; color:#315b49; font-size:11px; font-weight:900; margin-bottom:10px; }
     .rockcycle-step strong { display:block; color:#29483e; font-size:13px; margin-bottom:6px; }
@@ -971,24 +965,78 @@
           <div class="rockcycle-heading p-5 sm:p-7">
             <span class="rockcycle-kicker">COMPRENDRE LE CYCLE DES ROCHES</span>
             <h4 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
-            <p class="text-sm text-sky-50/90 mt-2 max-w-3xl">Oui ! Cette vidéo de l’École Nationale Supérieure de Géologie montre le parcours réel des matériaux : altération de la roche, transport des débris, dépôt des sédiments, puis transformation progressive en roche sédimentaire.</p>
+            <p class="text-sm text-sky-50/90 mt-2 max-w-3xl">Oui. Regarde cette coupe de paysage : elle montre comment des roches en surface peuvent être érodées, puis comment leurs débris peuvent devenir une roche sédimentaire. En profondeur, d’autres transformations sont possibles.</p>
           </div>
-          <div class="rockcycle-video-panel">
-            <div class="rockcycle-video-frame">
-              <iframe
-                src="https://ultv.univ-lorraine.fr/video/6618-le-cycle-des-roches-sedimentaires/?is_iframe=true"
-                title="Le cycle des roches sédimentaires — Université de Lorraine"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
-            </div>
-            <div class="rockcycle-video-caption">
-              <div><strong>Vidéo pédagogique — Université de Lorraine</strong><p>Une vidéo en français de 4 min 47 s : altération, érosion, transport, sédimentation, diagenèse et exhumation des roches.</p></div>
-              <a href="https://ultv.univ-lorraine.fr/video/6618-le-cycle-des-roches-sedimentaires/" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo sur le site de l’Université de Lorraine</a>
-            </div>
+          <div class="rockcycle-scene-wrap">
+            <svg class="rockcycle-scene" viewBox="0 0 1200 590" role="img" aria-labelledby="rockcycle-title rockcycle-desc">
+              <title id="rockcycle-title">Coupe géologique réaliste simplifiée du cycle des roches</title>
+              <desc id="rockcycle-desc">Coupe de paysage montrant une montagne rocheuse érodée, une rivière qui transporte des sédiments, leur dépôt en couches au fond d'un bassin, leur enfouissement et leur transformation en roche sédimentaire. En profondeur, une roche peut aussi être métamorphisée ou fondre puis cristalliser après refroidissement.</desc>
+              <defs>
+                <linearGradient id="rc-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8eb9cc"/><stop offset="1" stop-color="#e4e6d7"/></linearGradient>
+                <linearGradient id="rc-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7ebac1"/><stop offset="1" stop-color="#286a7a"/></linearGradient>
+                <linearGradient id="rc-rock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a8974"/><stop offset=".5" stop-color="#6e6559"/><stop offset="1" stop-color="#454a48"/></linearGradient>
+                <linearGradient id="rc-deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9b7355"/><stop offset="1" stop-color="#4f3d39"/></linearGradient>
+                <linearGradient id="rc-magma" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffbf70"/><stop offset=".55" stop-color="#df683d"/><stop offset="1" stop-color="#a83c31"/></linearGradient>
+                <filter id="rc-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feColorMatrix values=".45 0 0 0 .25 .35 0 0 0 .22 .25 0 0 0 .18 0 0 0 .22 0"/></filter>
+                <filter id="rc-soft"><feGaussianBlur stdDeviation="3"/></filter>
+                <clipPath id="rc-clip"><rect width="1200" height="590"/></clipPath>
+                <marker id="rc-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#fff"/></marker>
+              </defs>
+              <g clip-path="url(#rc-clip)">
+                <rect width="1200" height="590" fill="url(#rc-sky)"/>
+                <circle cx="1050" cy="78" r="36" fill="#f3d99b" opacity=".8"/>
+                <path d="M0 260 Q140 210 250 235 T500 250 L620 270 Q790 255 930 255 T1200 240 L1200 590 L0 590Z" fill="url(#rc-deep)"/>
+                <!-- relief montagneux rocheux -->
+                <path d="M0 265 L105 210 L185 105 L230 140 L315 38 L390 142 L465 190 L550 245 L630 270 L630 340 L0 340Z" fill="url(#rc-rock)"/>
+                <path d="M105 210 L185 105 L230 140 L315 38 L390 142 L345 125 L315 72 L260 160 L230 169 L185 137 L145 225Z" fill="#d5d0c4"/>
+                <path d="M0 265 L105 210 L185 105 L230 140 L315 38 L390 142 L465 190 L550 245 L630 270" fill="none" stroke="#514e49" stroke-width="8" opacity=".6"/>
+                <path d="M185 105 L202 170 L180 196 L210 223 M315 38 L298 116 L330 151 L305 194 M390 142 L410 190 L390 220" fill="none" stroke="#403f3b" stroke-width="7" opacity=".8"/>
+                <path d="M0 265 Q90 250 160 260 T330 265 T500 255 L630 270 L630 295 Q450 290 300 300 T0 305Z" fill="#78634d"/>
+                <g fill="#b9a58b" opacity=".9"><path d="M370 178 l18 8 -10 14 -19 -5z"/><path d="M420 205 l17 4 -8 13 -20 -3z"/><path d="M465 224 l13 5 -8 10 -15 -3z"/><path d="M510 244 l14 4 -6 9 -15 -2z"/></g>
+                <!-- vallée, rivière et transport -->
+                <path d="M0 306 Q110 295 220 315 T430 306 Q510 292 610 310" fill="none" stroke="#5d805f" stroke-width="15"/>
+                <path d="M345 300 Q390 315 420 340 Q455 366 505 345 Q545 326 595 346 L650 385" fill="none" stroke="#b9d1c5" stroke-width="26"/>
+                <path d="M345 300 Q390 315 420 340 Q455 366 505 345 Q545 326 595 346 L650 385" fill="none" stroke="url(#rc-water)" stroke-width="19"/>
+                <path d="M365 305 Q405 325 430 342 Q465 358 505 346" fill="none" stroke="#d7eef0" stroke-width="3" opacity=".8"/>
+                <!-- bassin marin -->
+                <path d="M610 275 Q760 260 900 272 T1200 255 L1200 375 Q1030 393 860 375 T610 385Z" fill="url(#rc-water)"/>
+                <path d="M610 275 Q760 260 900 272 T1200 255" fill="none" stroke="#e5f1e9" stroke-width="5"/>
+                <!-- dépôts successifs -->
+                <path d="M620 365 Q760 345 900 365 T1200 350 L1200 415 Q1020 430 850 412 T620 430Z" fill="#c6a174"/>
+                <path d="M620 415 Q770 395 900 415 T1200 400 L1200 465 Q1030 480 850 460 T620 480Z" fill="#a96f50"/>
+                <path d="M620 465 Q770 445 900 465 T1200 450 L1200 520 Q1020 535 850 515 T620 535Z" fill="#806052"/>
+                <path d="M620 520 Q780 500 900 520 T1200 505 L1200 590 L620 590Z" fill="#62504a"/>
+                <g fill="none" stroke="#e0c49c" stroke-width="3" opacity=".65"><path d="M660 385 Q760 367 860 385 T1110 375"/><path d="M660 438 Q760 420 860 438 T1110 428"/><path d="M660 490 Q760 472 860 490 T1110 480"/></g>
+                <!-- zone profonde chaude et corps magmatique -->
+                <path d="M800 590 Q810 520 875 500 Q930 480 960 535 Q1010 490 1065 590Z" fill="url(#rc-magma)" opacity=".95"/>
+                <path d="M840 590 Q850 535 900 520 Q940 510 965 555" fill="none" stroke="#ffc783" stroke-width="7" opacity=".8"/>
+                <path d="M1020 590 Q1040 540 1080 525 Q1120 510 1150 560" fill="none" stroke="#e9a36b" stroke-width="5" opacity=".8"/>
+                <!-- texture minérale -->
+                <rect width="1200" height="590" filter="url(#rc-grain)" opacity=".18"/>
+                <!-- grains qui descendent le cours d'eau -->
+                <g fill="#ead0a5" stroke="#8a6c50" stroke-width="1.5">
+                  <circle r="6"><animateMotion dur="8s" repeatCount="indefinite" path="M330 260 Q390 300 430 340 T610 375"/></circle>
+                  <circle r="4"><animateMotion dur="10s" begin="-3s" repeatCount="indefinite" path="M350 270 Q400 310 450 345 T650 380"/></circle>
+                  <circle r="5"><animateMotion dur="9s" begin="-5s" repeatCount="indefinite" path="M370 275 Q420 315 470 350 T680 390"/></circle>
+                </g>
+                <!-- repères et flèches numérotés -->
+                <g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+                  <g><circle cx="150" cy="325" r="20" fill="#fff" stroke="#345b50" stroke-width="4"/><text x="150" y="332" fill="#234d43" font-size="18">1</text></g>
+                  <g><circle cx="480" cy="285" r="20" fill="#fff" stroke="#28778a" stroke-width="4"/><text x="480" y="292" fill="#205e6c" font-size="18">2</text></g>
+                  <g><circle cx="890" cy="330" r="20" fill="#fff" stroke="#986c42" stroke-width="4"/><text x="890" y="337" fill="#785331" font-size="18">3</text></g>
+                  <g><circle cx="950" cy="535" r="20" fill="#fff" stroke="#bd573a" stroke-width="4"/><text x="950" y="542" fill="#a34430" font-size="18">4</text></g>
+                </g>
+                <g font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#233d3a" paint-order="stroke" stroke="#f4f2e8" stroke-width="5" stroke-linejoin="round">
+                  <text x="30" y="35">RELIEF CONTINENTAL</text>
+                  <text x="430" y="235">RIVIÈRE : transport des débris</text>
+                  <text x="850" y="300">BASSIN DE SÉDIMENTATION</text>
+                  <text x="690" y="565" fill="#fff" stroke="#60443a">ENFOUISSEMENT • PRESSION • CHALEUR</text>
+                </g>
+                <path d="M155 350 Q260 370 390 345" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="8 8" marker-end="url(#rc-arrow)" opacity=".9"/>
+                <path d="M680 390 Q780 420 860 410" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="8 8" marker-end="url(#rc-arrow)" opacity=".9"/>
+              </g>
+            </svg>
           </div>
-          <p class="rockcycle-photo-note">La vidéo suit surtout le devenir des matériaux issus d’une roche de surface jusqu’à la formation d’une roche sédimentaire. Les autres transformations possibles du cycle (métamorphisme, fusion et cristallisation) sont rappelées dans les étapes ci-dessous.</p>
           <div class="rockcycle-steps grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 sm:p-6">
             <div class="rockcycle-step"><span>01</span><strong>Altération et érosion</strong><p>La pluie, le gel et les réactions chimiques fragilisent la roche. Des fragments et des grains sont arrachés au relief.</p></div>
             <div class="rockcycle-step"><span>02</span><strong>Transport des sédiments</strong><p>La rivière entraîne les particules vers l’aval. Quand le courant ralentit, elles se déposent dans un lac ou une mer.</p></div>
