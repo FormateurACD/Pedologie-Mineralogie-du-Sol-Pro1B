@@ -132,20 +132,23 @@
 
       <!-- NAVIGATION PAR 4 ONGLETS DISTINCTS -->
       <nav class="mt-3 pt-2 border-t border-white/10 flex overflow-x-auto gap-1.5 pb-1 no-scrollbar" aria-label="Modules pédagogiques">
+        <button id="tab-btn-home" onclick="switchTab('home')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-sol-ocre text-white shadow">
+          <span>1. Accueil</span>
+        </button>
         <button id="tab-btn-doc" onclick="switchTab('doc')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-sol-ocre text-white shadow">
-          <span>1. Cours / Documents</span>
+          <span>2. Cours / Documents</span>
         </button>
         <button id="tab-btn-exercises" onclick="switchTab('exercises')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
-          <span>2. Exercices</span>
+          <span>3. Exercices</span>
         </button>
         <button id="tab-btn-micro" onclick="switchTab('micro')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
-          <span>3. Microscope</span>
+          <span>4. Microscope</span>
         </button>
         <button id="tab-btn-alter" onclick="switchTab('alter')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
-          <span>4. Altération & Sol agricole</span>
+          <span>5. Altération & Sol agricole</span>
         </button>
         <button id="tab-btn-sources" onclick="switchTab('sources')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white/10 text-stone-200 hover:bg-white/20">
-          <span>5. Sources & Références</span>
+          <span>6. Sources & Références</span>
         </button>
       </nav>
     </div>
@@ -180,6 +183,50 @@
     <!-- ===================================================================== -->
     <!-- ONGLET 1 : COURS / DOCUMENTS (FICHES A À E + INTÉRÊT AGRICOLE)      -->
     <!-- ===================================================================== -->
+    <section id="section-home" class="space-y-7">
+      <div class="relative overflow-hidden rounded-3xl bg-sol-ardoise text-white shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <div class="p-6 sm:p-9 flex flex-col justify-center gap-4">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">1re Bac Pro CGEA · Bretagne</span>
+            <h2 class="text-2xl sm:text-4xl font-serif font-bold leading-tight">Donner du sens aux cours pour les futurs agriculteurs bretons</h2>
+            <p class="text-sm sm:text-base text-stone-200 leading-relaxed">Un sol n'est pas seulement de la terre sous nos bottes. C'est un outil de travail vivant : comprendre sa roche d'origine, ses minéraux, son eau et sa structure aide à prendre de meilleures décisions dans chaque parcelle.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="switchTab('doc')" class="px-5 py-3 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white text-sm font-bold shadow">Commencer les cours →</button>
+              <button onclick="switchTab('alter')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold">Voir la formation du sol</button>
+            </div>
+          </div>
+          <div class="min-h-[260px] lg:min-h-[390px] relative">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/2013-morbihan-ile-berder-rankosol-granite0109.jpg" alt="Profil de sol et granite fracturé sur l'île Berder, dans le Morbihan" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <p class="absolute bottom-4 left-4 right-4 text-xs text-white drop-shadow-lg">Un profil réel du Morbihan : le sol de surface repose sur une roche granitique fracturée. Photo : Wikimedia Commons, fichier « 2013-morbihan-ile-berder-rankosol-granite0109.jpg ».</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-sol-olivine space-y-3">
+        <h3 class="text-lg font-extrabold text-sol-terre">Pourquoi ces connaissances sont-elles utiles en agriculture bretonne ?</h3>
+        <p class="text-sm text-stone-700">En Bretagne, les sols ne sont pas tous identiques : leur fonctionnement dépend notamment de la roche d'origine, de la texture, de la profondeur, de la matière organique et de l'eau. Comprendre les minéraux et les propriétés du sol aide à prendre de meilleures décisions au champ.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-amber-50 p-3"><strong>Choisir le bon moment pour intervenir</strong><p class="mt-1 text-stone-700">Repérer un sol trop humide ou trop compact pour éviter ornières, tassement et dégradation de la structure.</p></div>
+          <div class="rounded-xl bg-sky-50 p-3"><strong>Gérer l'eau</strong><p class="mt-1 text-stone-700">Comprendre infiltration, réserve utile et drainage, notamment lors des périodes très pluvieuses ou plus sèches.</p></div>
+          <div class="rounded-xl bg-emerald-50 p-3"><strong>Raisonner la fertilité</strong><p class="mt-1 text-stone-700">Relier pH, argiles, matière organique et minéraux pour adapter les amendements et préserver les éléments nutritifs.</p></div>
+          <div class="rounded-xl bg-stone-100 p-3"><strong>Protéger les parcelles</strong><p class="mt-1 text-stone-700">Adapter couverture du sol et travail du sol pour limiter ruissellement, érosion et pertes de terre.</p></div>
+        </div>
+        <p class="text-xs text-stone-600"><strong>Le fil conducteur :</strong> observer le sol, comprendre son origine et son état, puis adapter ses pratiques à la parcelle plutôt que d'appliquer la même méthode partout.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2"><div class="text-2xl">🚜</div><h3 class="font-bold text-sol-terre">Intervenir au bon moment</h3><p class="text-sm text-stone-700">Reconnaître un sol trop humide pour éviter le tassement, les ornières et la dégradation de la structure.</p></div>
+        <div class="glass-card rounded-2xl p-5 space-y-2"><div class="text-2xl">💧</div><h3 class="font-bold text-sol-terre">Mieux gérer l'eau</h3><p class="text-sm text-stone-700">Comprendre infiltration, drainage et réserve utile pour raisonner les périodes pluvieuses et sèches.</p></div>
+        <div class="glass-card rounded-2xl p-5 space-y-2"><div class="text-2xl">🌱</div><h3 class="font-bold text-sol-terre">Raisonner la fertilité</h3><p class="text-sm text-stone-700">Relier texture, argiles, pH et matière organique aux besoins de la parcelle et aux amendements.</p></div>
+        <div class="glass-card rounded-2xl p-5 space-y-2"><div class="text-2xl">🌧️</div><h3 class="font-bold text-sol-terre">Protéger les terres</h3><p class="text-sm text-stone-700">Adapter couverture et travail du sol pour limiter ruissellement, érosion et pertes de terre.</p></div>
+      </div>
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 sm:p-6">
+        <h3 class="font-bold text-emerald-950">L'objectif du parcours</h3>
+        <p class="text-sm text-emerald-950 mt-1">Passer de « je connais un minéral » à « je comprends ce qu'il peut changer dans le fonctionnement de ma parcelle ». Les observations de terrain, les analyses de sol et le contexte local restent indispensables avant toute décision technique.</p>
+      </div>
+    </section>
+
     <section id="section-doc" class="space-y-7">
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-ocre">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -195,17 +242,7 @@
         </div>
       </div>
 
-      <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-sol-olivine space-y-3">
-        <h3 class="text-lg font-extrabold text-sol-terre">Pourquoi ces connaissances sont-elles utiles en agriculture bretonne ?</h3>
-        <p class="text-sm text-stone-700">En Bretagne, les sols ne sont pas tous identiques : leur fonctionnement dépend notamment de la roche d'origine, de la texture, de la profondeur, de la matière organique et de l'eau. Comprendre les minéraux et les propriétés du sol aide à prendre de meilleures décisions au champ.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-          <div class="rounded-xl bg-amber-50 p-3"><strong>Choisir le bon moment pour intervenir</strong><p class="mt-1 text-stone-700">Repérer un sol trop humide ou trop compact pour éviter ornières, tassement et dégradation de la structure.</p></div>
-          <div class="rounded-xl bg-sky-50 p-3"><strong>Gérer l'eau</strong><p class="mt-1 text-stone-700">Comprendre infiltration, réserve utile et drainage, notamment lors des périodes très pluvieuses ou plus sèches.</p></div>
-          <div class="rounded-xl bg-emerald-50 p-3"><strong>Raisonner la fertilité</strong><p class="mt-1 text-stone-700">Relier pH, argiles, matière organique et minéraux pour adapter les amendements et préserver les éléments nutritifs.</p></div>
-          <div class="rounded-xl bg-stone-100 p-3"><strong>Protéger les parcelles</strong><p class="mt-1 text-stone-700">Adapter couverture du sol et travail du sol pour limiter ruissellement, érosion et pertes de terre.</p></div>
-        </div>
-        <p class="text-xs text-stone-600"><strong>Le fil conducteur :</strong> observer le sol, comprendre son origine et son état, puis adapter ses pratiques à la parcelle plutôt que d'appliquer la même méthode partout.</p>
-      </div>
+
 
       <!-- Sélecteur de Fiches (A à E) -->
       <div class="space-y-4">
@@ -794,7 +831,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-serif font-bold text-sol-terre">Altération & Sol agricole — De la roche-mère au sol cultivé</h2>
             <p class="text-sm text-stone-600 mt-1">
-              Visualise comment la pluie et l'altération transforment une roche-mère en profondeur vers un sol cultivé en surface : résistance du <strong>quartz</strong> face à la disparition rapide de l'<strong>olivine</strong>, formation des <strong>argiles</strong> (<strong>kaolinite</strong> sur roche acide ; <strong>smectites</strong> et <strong>illites</strong> sur roche basique) et apparition de <strong>goethite (Fe)</strong> et <strong>gibbsite (Al)</strong>.
+              Observe une photographie réelle d'un profil breton et utilise le curseur pour comprendre, de façon qualitative, comment l'altération transforme progressivement la roche-mère : résistance du <strong>quartz</strong> face à la disparition rapide de l'<strong>olivine</strong>, formation des <strong>argiles</strong> (<strong>kaolinite</strong> sur roche acide ; <strong>smectites</strong> et <strong>illites</strong> sur roche basique) et apparition de <strong>goethite (Fe)</strong> et <strong>gibbsite (Al)</strong>.
             </p>
           </div>
           <button onclick="validateAlterationModule()" id="btn-validate-alter" class="shrink-0 px-4 py-2.5 rounded-xl bg-sol-olivine hover:bg-lime-800 text-white font-bold text-xs sm:text-sm shadow transition">
@@ -831,36 +868,41 @@
             </div>
           </div>
 
-          <div class="lg:col-span-2 flex justify-end">
-            <button onclick="toggleAlterationPlay()" id="btn-alter-play" class="w-full py-3 px-4 rounded-xl bg-sol-ocre hover:bg-sol-goethite text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
-              <span id="alter-play-icon">⏸</span>
-              <span id="alter-play-text">Pause pluie</span>
-            </button>
-          </div>
+
         </div>
       </div>
 
-      <!-- Coupe verticale Sol cultivé (haut) / Roche-mère (bas) + Conséquences agricoles -->
+      <!-- Photographie de terrain : profil réel de granite altéré dans le Morbihan -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 glass-card rounded-2xl p-4 shadow-md space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-sol-terre">Profil : Sol cultivé (en haut) / Roche-mère altérée (en bas)</h3>
-            <span class="text-[11px] font-semibold text-stone-500">L'eau de pluie infiltre la roche et forme des minéraux secondaires</span>
+          <div>
+            <h3 class="text-base font-extrabold text-sol-terre">Observer un vrai profil de sol breton</h3>
+            <p class="text-xs text-stone-600 mt-1">Photographie de terrain prise sur l'île Berder, dans le Morbihan : on distingue la végétation et les racines en surface, le sol brun, puis le granite fracturé en profondeur.</p>
           </div>
-          <div class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-300 bg-stone-900">
-            <canvas id="alteration-canvas" class="w-full h-full"></canvas>
-          </div>
+          <figure class="overflow-hidden rounded-xl border border-stone-300 bg-stone-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/2013-morbihan-ile-berder-rankosol-granite0109.jpg" alt="Coupe réelle d'un profil de sol au-dessus d'un granite fracturé sur l'île Berder dans le Morbihan" class="w-full max-h-[560px] object-cover object-center">
+            <figcaption class="p-3 text-xs text-stone-600 bg-white">Île Berder (Morbihan) — profil de sol développé sur granite. Source : Wikimedia Commons, photographie « 2013-morbihan-ile-berder-rankosol-granite0109.jpg ».</figcaption>
+          </figure>
+          <p class="text-xs text-stone-600">Cette photographie montre un exemple local réel ; elle ne représente pas tous les sols bretons. La profondeur et les propriétés d'une parcelle doivent être vérifiées sur le terrain.</p>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
           <div class="glass-card rounded-2xl p-5 shadow-md space-y-3">
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">Évolution des minéraux</h3>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">Ce qui change avec l'altération</h3>
             <div id="alter-bars-container" class="space-y-3"></div>
+            <p class="text-[11px] text-stone-500">Les barres sont une représentation pédagogique qualitative, pas des pourcentages mesurés dans cette photographie.</p>
           </div>
-
           <div class="glass-card rounded-2xl p-5 shadow-md bg-amber-50/80 border border-amber-300 space-y-2">
-            <h4 class="text-sm font-bold text-sol-goethite">Conséquences pour les cultures et le travail du sol</h4>
+            <h4 class="text-sm font-bold text-sol-goethite">Et pour l'agriculteur ?</h4>
             <p id="alter-explanation-text" class="text-xs sm:text-sm text-stone-800 leading-relaxed"></p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-sol-terre text-sm">Lecture de la photographie</h4>
+            <ol class="list-decimal pl-5 text-xs text-stone-700 space-y-1.5">
+              <li><strong>En haut :</strong> végétation, matière organique et racines.</li>
+              <li><strong>Au milieu :</strong> terre et fragments de roche déjà altérés.</li>
+              <li><strong>En bas :</strong> granite fracturé, encore reconnaissable comme roche d'origine.</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -1031,7 +1073,7 @@
     // =========================================================================
     function switchTab(tabId) {
       state.activeTab = tabId;
-      ['doc', 'exercises', 'micro', 'alter', 'sources'].forEach(id => {
+      ['home', 'doc', 'exercises', 'micro', 'alter', 'sources'].forEach(id => {
         const sec = document.getElementById(`section-${id}`);
         const btn = document.getElementById(`tab-btn-${id}`);
         if (id === tabId) {
@@ -2311,7 +2353,7 @@
 
     function mainLoop(timestamp) {
       if (state.activeTab === 'micro') drawMicroscopeFrame();
-      else if (state.activeTab === 'alter') drawAlterationFrame(timestamp);
+
       requestAnimationFrame(mainLoop);
     }
 
@@ -2321,14 +2363,12 @@
         if (state.activeFiche === 'B') renderSpecimenThumbnails();
       } else if (state.activeTab === 'micro') {
         resizeMicroCanvas();
-      } else if (state.activeTab === 'alter') {
-        resizeAlterCanvas();
       }
     });
 
     window.onload = function () {
       loadProgress();
-      switchTab('doc');
+      switchTab('home');
       selectFiche('A');
       drawPhaseCanvas();
       renderQuizStep();
