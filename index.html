@@ -290,28 +290,24 @@
           </div>
         </div>
 
-        <!-- REPÈRES DE POROSITÉ : BRETAGNE / FRANCE -->
-        <div class="mt-5 rounded-2xl border border-sky-200 bg-sky-50/80 p-5 space-y-3">
-          <div>
-            <h4 class="font-extrabold text-sol-terre">Repère : porosité des sols bretons et comparaison avec la France</h4>
-            <p class="text-xs sm:text-sm text-stone-700 mt-1">La porosité totale correspond au pourcentage du volume du sol occupé par des vides (air + eau). Elle dépend surtout de la texture, de la structure, de la matière organique et du tassement : il n'existe donc pas une valeur unique valable pour toute la Bretagne.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="rounded-xl bg-white border border-sky-100 p-3">
-              <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Repère général en France</div>
-              <div class="text-2xl font-extrabold text-sol-terre mt-1">50 à 60 %</div>
-              <p class="text-xs text-stone-600 mt-1">Ordre de grandeur recommandé pour une couche support de végétation bien structurée (référence BRGM), et non une moyenne statistique de tous les sols français.</p>
+        <!-- REPÈRE SIMPLIFIÉ DE POROSITÉ — FICHE A UNIQUEMENT -->
+        <div id="fiche-porosity-note" class="fiche-panel hidden mt-5 rounded-2xl border border-sky-200 bg-sky-50/80 p-5 space-y-3">
+          <h4 class="font-extrabold text-sol-terre">Repère simple : composition du sol</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white p-4 border border-sky-100">
+              <div class="font-bold text-sky-800 text-sm">Repère indiqué pour la Bretagne</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">70 % de particules de terre</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">30 % de pores</div>
+              <p class="text-sm text-stone-700 mt-2">Dans les pores : <strong>15 % d'eau</strong> et <strong>15 % d'air (gaz)</strong>.</p>
             </div>
-            <div class="rounded-xl bg-white border border-sky-100 p-3">
-              <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Exemple mesuré en Bretagne</div>
-              <div class="text-2xl font-extrabold text-sol-terre mt-1">44 à 58 %</div>
-              <p class="text-xs text-stone-600 mt-1">Valeurs calculées à partir de densités apparentes publiées pour un profil pédologique breton (environ 1,12 à 1,48 g/cm³). Cet exemple local n'est pas une moyenne régionale.</p>
+            <div class="rounded-xl bg-white p-4 border border-sky-100">
+              <div class="font-bold text-emerald-800 text-sm">Repère idéal simplifié</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">50 % de particules</div>
+              <div class="text-2xl font-extrabold text-sol-terre mt-1">50 % de pores</div>
+              <p class="text-sm text-stone-700 mt-2">Les pores contiennent de l'eau et de l'air. Cet équilibre facilite l'alimentation en eau et la respiration des racines.</p>
             </div>
           </div>
-          <div class="rounded-xl bg-white/80 p-3 text-xs sm:text-sm text-stone-700">
-            <strong>Comment comparer correctement ?</strong> On calcule : porosité (%) = [(2,65 − densité apparente) ÷ 2,65] × 100. Les données nationales BDAT décrivent surtout texture et propriétés chimiques ; elles ne fournissent pas directement une moyenne de porosité Bretagne/France homogène. On ne peut donc pas conclure que les sols bretons sont globalement plus ou moins poreux que les autres sols français sans mesures comparables.
-          </div>
-          <p class="text-[11px] text-stone-500">Sources : <a class="underline" href="https://infoterre.brgm.fr/rapports/RP-69462-FR.pdf" target="_blank" rel="noopener noreferrer">BRGM – repères de porosité</a> · <a class="underline" href="https://www.gfpesticides.org/bdd_fichiers/548c06e46721f57efcda5bde85c46e40188374f8696.pdf" target="_blank" rel="noopener noreferrer">INRAE – exemple de profil pédologique breton</a> · <a class="underline" href="https://gissol.hub.inrae.fr/programmes/bdat" target="_blank" rel="noopener noreferrer">GIS Sol – BDAT</a>.</p>
+          <p class="text-xs text-stone-600">C'est un repère pédagogique simplifié : la répartition réelle varie selon le sol, la météo et le tassement.</p>
         </div>
 
         <!-- FICHE B : MINÉRAUX HÉRITÉS (RENDUS PHOTORÉALISTES CANVAS SANS BANDE DE COULEUR) -->
@@ -471,17 +467,6 @@
             </p>
           </div>
 
-          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4 sm:p-5 space-y-2">
-            <h4 class="font-extrabold text-sol-terre">À quoi sert cette fiche ? À comprendre ce que devient la roche quand elle se transforme en sol.</h4>
-            <p class="text-sm text-stone-700">La roche se désagrège et ses minéraux réagissent avec l'eau et l'air. De nouveaux minéraux apparaissent : ce sont les minéraux secondaires. Ils influencent ensuite la réserve en eau, la disponibilité des éléments nutritifs, la couleur et le comportement du sol au travail.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div class="rounded-xl bg-white p-3"><strong>1. Roche-mère</strong><br>Granite ou basalte : minéraux hérités.</div>
-              <div class="rounded-xl bg-white p-3"><strong>2. Altération</strong><br>Eau, air et climat transforment les minéraux.</div>
-              <div class="rounded-xl bg-white p-3"><strong>3. Sol formé</strong><br>Argiles et oxydes modifient rétention d'eau, structure et fertilité.</div>
-            </div>
-            <p class="text-xs text-stone-700"><strong>Le lien avec le métier :</strong> reconnaître les argiles aide à anticiper le ressuyage, le risque de tassement et la réserve en eau. Pour voir les conséquences sur les pratiques, passe ensuite à la <button onclick="selectFiche('E')" class="font-bold underline text-sol-goethite">Fiche E – Roche-mère, argiles et métier agricole</button>.</p>
-          </div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-2xl p-5 border border-stone-300 shadow-sm space-y-3">
               <h4 class="font-bold text-sol-terre text-base">1. Les Argiles</h4>
@@ -538,7 +523,7 @@
 
           <!-- Encadré pratique : Intérêt pour un futur agriculteur / technicien agricole -->
           <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2.5">
-            <h4 class="text-base font-bold text-sol-terre">🌾 Pourquoi tout cela est utile à un futur agriculteur (1re Bac Pro CGEA) ?</h4>
+            <h4 class="text-base font-bold text-sol-terre">🌾 Pourquoi tout cela est utile à un futur agriculteur ?</h4>
             <ul class="text-xs sm:text-sm text-stone-800 space-y-1.5 list-disc pl-5">
               <li><strong>Eau et aération des racines :</strong> comprendre la répartition entre solides, eau et air du sol pour gérer l'irrigation, le drainage et éviter l'asphyxie racinaire.</li>
               <li><strong>Travail du sol et portance des engins :</strong> anticiper le gonflement/retrait des sols argileux à smectites ou la battance/friabilité des sols sableux riches en quartz.</li>
@@ -625,6 +610,28 @@
           <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thin_section_scan_crossed_polarizers_Siilinj%C3%A4rvi_R636-116.75.jpg" alt="Photomicrographie d'une roche riche en carbonates avec calcite et dolomite" loading="lazy" class="w-full h-40 object-cover bg-stone-100">
             <figcaption class="p-3 text-xs text-stone-700"><strong>Roche carbonatée</strong><br>Plages de calcite et de dolomite en lumière polarisée.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Thin_section_scan_crossed_polarizers_Siilinj%C3%A4rvi_R636-116.75.jpg" target="_blank" rel="noopener noreferrer">Image : Wikimedia Commons, CC BY-SA</a></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- PHOTOGRAPHIES DE ROCHES EN ÉCHANTILLON (CAILLOUX) -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-sol-terre">À quoi ressemblent les roches à l'œil nu ?</h3>
+          <p class="text-xs text-stone-600 mt-1">Photographies d'échantillons de roches, à comparer avec les lames minces observées au microscope.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Granite.jpg" alt="Échantillon de granite, roche à grains visibles" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite</strong><br>Roche claire avec grains visibles : quartz, feldspaths et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Granite.jpg" target="_blank" rel="noopener noreferrer">Photo : Eurico Zimbres, CC BY-SA 2.0 Brazil</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basalt_closeup_sample.jpg" alt="Échantillon de basalte sombre à grain fin" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Basalte</strong><br>Roche volcanique généralement sombre, à grains très fins.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Basalt_closeup_sample.jpg" target="_blank" rel="noopener noreferrer">Photo : Andrea R Bair, CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Calcite_on_limestone_%28GeoDIL_number_-_691%29.jpg" alt="Échantillon de calcaire avec calcite" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Roche carbonatée (calcaire)</strong><br>Roche constituée principalement de calcite ; les carbonates réagissent à l'acide dilué.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Calcite_on_limestone_(GeoDIL_number_-_691).jpg" target="_blank" rel="noopener noreferrer">Photo : GeoDIL / Wikimedia Commons</a></figcaption>
           </figure>
         </div>
       </div>
@@ -756,6 +763,16 @@
     <!-- ONGLET 4 : ALTÉRATION & SOL AGRICOLE                                  -->
     <!-- ===================================================================== -->
     <section id="section-alter" class="hidden space-y-6">
+      <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-3">
+        <h3 class="text-lg font-extrabold text-sol-terre">Comprendre simplement : de la roche au sol agricole</h3>
+        <p class="text-sm text-stone-700">Le sol se forme peu à peu à partir de la roche située dessous. L'eau de pluie, l'air et les variations de température cassent et transforment les minéraux : c'est <strong>l'altération</strong>.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-xl bg-white p-3"><strong>1. La roche-mère</strong><p class="mt-1 text-stone-600">Granite ou basalte : c'est la roche de départ.</p></div>
+          <div class="rounded-xl bg-white p-3"><strong>2. L'altération</strong><p class="mt-1 text-stone-600">L'eau et l'air transforment les minéraux et produisent notamment des argiles.</p></div>
+          <div class="rounded-xl bg-white p-3"><strong>3. Le sol agricole</strong><p class="mt-1 text-stone-600">Les argiles et les autres éléments influencent la rétention d'eau, la fertilité et la facilité de travail du sol.</p></div>
+        </div>
+        <p class="text-sm text-stone-700"><strong>À retenir :</strong> on ne cultive pas directement la roche. On cultive le sol qui s'est formé au-dessus, et la roche d'origine influence ses propriétés.</p>
+      </div>
       <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-sol-goethite">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -1029,6 +1046,8 @@
       state.activeFiche = ficheId;
       ['A', 'B', 'C', 'D', 'E'].forEach(id => {
         const panel = document.getElementById(`fiche-content-${id}`);
+        const porosityNote = document.getElementById('fiche-porosity-note');
+        if (porosityNote) porosityNote.classList.toggle('hidden', ficheId !== 'A');
         const btn = document.getElementById(`btn-fiche-${id}`);
         if (id === ficheId) {
           panel.classList.remove('hidden');
