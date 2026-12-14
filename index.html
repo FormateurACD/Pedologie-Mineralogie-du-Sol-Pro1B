@@ -195,6 +195,18 @@
         </div>
       </div>
 
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-sol-olivine space-y-3">
+        <h3 class="text-lg font-extrabold text-sol-terre">Pourquoi ces connaissances sont-elles utiles en agriculture bretonne ?</h3>
+        <p class="text-sm text-stone-700">En Bretagne, les sols ne sont pas tous identiques : leur fonctionnement dépend notamment de la roche d'origine, de la texture, de la profondeur, de la matière organique et de l'eau. Comprendre les minéraux et les propriétés du sol aide à prendre de meilleures décisions au champ.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-amber-50 p-3"><strong>Choisir le bon moment pour intervenir</strong><p class="mt-1 text-stone-700">Repérer un sol trop humide ou trop compact pour éviter ornières, tassement et dégradation de la structure.</p></div>
+          <div class="rounded-xl bg-sky-50 p-3"><strong>Gérer l'eau</strong><p class="mt-1 text-stone-700">Comprendre infiltration, réserve utile et drainage, notamment lors des périodes très pluvieuses ou plus sèches.</p></div>
+          <div class="rounded-xl bg-emerald-50 p-3"><strong>Raisonner la fertilité</strong><p class="mt-1 text-stone-700">Relier pH, argiles, matière organique et minéraux pour adapter les amendements et préserver les éléments nutritifs.</p></div>
+          <div class="rounded-xl bg-stone-100 p-3"><strong>Protéger les parcelles</strong><p class="mt-1 text-stone-700">Adapter couverture du sol et travail du sol pour limiter ruissellement, érosion et pertes de terre.</p></div>
+        </div>
+        <p class="text-xs text-stone-600"><strong>Le fil conducteur :</strong> observer le sol, comprendre son origine et son état, puis adapter ses pratiques à la parcelle plutôt que d'appliquer la même méthode partout.</p>
+      </div>
+
       <!-- Sélecteur de Fiches (A à E) -->
       <div class="space-y-4">
         <div class="flex flex-wrap gap-2" role="tablist">
@@ -614,6 +626,10 @@
         </div>
       </div>
 
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 space-y-1">
+        <h3 class="font-extrabold text-sol-terre">À quoi sert cette observation pour un agriculteur breton ?</h3>
+        <p class="text-sm text-stone-700">Reconnaître une roche comme le granite rose aide à comprendre une partie de l'origine du sol. Le granite contient notamment quartz et feldspaths : leur altération contribue à former des particules et des argiles. Cela participe aux propriétés du sol (texture, réserve en eau, acidité), qu'il faudra ensuite vérifier directement dans la parcelle avant de choisir une intervention.</p>
+      </div>
       <!-- PHOTOGRAPHIES DE ROCHES EN ÉCHANTILLON (CAILLOUX) -->
       <div class="glass-card rounded-2xl p-5 space-y-3">
         <div>
@@ -622,8 +638,8 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Granite.jpg" alt="Échantillon de granite, roche à grains visibles" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
-            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite</strong><br>Roche claire avec grains visibles : quartz, feldspaths et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Granite.jpg" target="_blank" rel="noopener noreferrer">Photo : Eurico Zimbres, CC BY-SA 2.0 Brazil</a></figcaption>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pink_Granite_.JPG" alt="Échantillon de granite rose, roche à grains visibles" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
+            <figcaption class="p-3 text-xs text-stone-700"><strong>Granite rose de Bretagne</strong><br>Roche claire à rosée : quartz, feldspaths souvent rosés et micas.<br><a class="underline text-sol-goethite" href="https://commons.wikimedia.org/wiki/File:Pink_Granite_.JPG" target="_blank" rel="noopener noreferrer">Photo : Eugenio Hansen, CC BY-SA 3.0</a></figcaption>
           </figure>
           <figure class="rounded-xl overflow-hidden border border-stone-200 bg-white">
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basalt_closeup_sample.jpg" alt="Échantillon de basalte sombre à grain fin" loading="lazy" class="w-full h-44 object-cover bg-stone-100">
@@ -643,8 +659,8 @@
             <h3 class="text-sm font-extrabold uppercase tracking-wider text-sol-terre">1. Choix de la lame mince</h3>
             <div class="grid grid-cols-1 gap-2">
               <button onclick="selectMicroSlide('granite')" id="slide-btn-granite" class="slide-btn text-left p-3 rounded-xl border-2 border-sol-ocre bg-amber-50/70 transition">
-                <div class="font-bold text-sm text-sol-terre">Lame 1 : Granite (roche acide)</div>
-                <div class="text-xs text-stone-600">Quartz, feldspath, mica noir</div>
+                <div class="font-bold text-sm text-sol-terre">Lame 1 : Granite rose (roche acide)</div>
+                <div class="text-xs text-stone-600">Quartz, feldspaths rosés, mica noir</div>
               </button>
               <button onclick="selectMicroSlide('basalte')" id="slide-btn-basalte" class="slide-btn text-left p-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
                 <div class="font-bold text-sm text-sol-terre">Lame 2 : Basalte (roche basique)</div>
@@ -922,7 +938,8 @@
       alterRock: 'acide',
       alterLevel: 40,
       alterPlaying: true,
-      rainDrops: []
+      rainDrops: [],
+      alterFrame: 0
     };
 
     function saveProgress() {
@@ -2186,12 +2203,16 @@
       canvas.height = Math.max(280, Math.floor(rect.height));
     }
 
-    function drawAlterationFrame() {
+    function drawAlterationFrame(timestamp = 0) {
       const canvas = document.getElementById('alteration-canvas');
       if (!canvas || state.activeTab !== 'alter') return;
       const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width, h = canvas.height;
+      const ratio = state.alterLevel / 100;
+      const t = timestamp / 1000;
+      const soilH = h * (0.25 + ratio * 0.30);
+      const rockY = soilH + h * 0.06;
+      const isGranite = state.alterRock === 'acide';
 
       if (state.alterPlaying) {
         state.rainDrops.forEach(d => {
@@ -2200,56 +2221,97 @@
         });
       }
 
+      // Background sky and a small vegetation strip.
       ctx.clearRect(0, 0, w, h);
-      const ratio = state.alterLevel / 100;
+      const sky = ctx.createLinearGradient(0, 0, 0, soilH);
+      sky.addColorStop(0, '#dceef4'); sky.addColorStop(1, '#f4f0df');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, soilH);
+      ctx.fillStyle = '#6f8e43'; ctx.fillRect(0, soilH - 5, w, 7);
 
-      // Zone supérieure : Sol cultivé (épaisseur croissante avec l'altération)
-      const topSoilH = h * (0.14 + ratio * 0.42);
-      const rockTopY = topSoilH;
+      // Cultivated topsoil and a lighter subsoil horizon.
+      const top = ctx.createLinearGradient(0, soilH, 0, rockY + h * 0.20);
+      top.addColorStop(0, isGranite ? '#59402e' : '#4b2d1d');
+      top.addColorStop(1, isGranite ? '#a47a51' : '#986044');
+      ctx.fillStyle = top; ctx.fillRect(0, soilH, w, rockY - soilH + h * 0.20);
+      ctx.fillStyle = 'rgba(190,145,92,0.42)';
+      ctx.fillRect(0, soilH + h * 0.10, w, h * 0.055);
 
-      // Sol cultivé en haut
-      const topGrad = ctx.createLinearGradient(0, 0, 0, topSoilH);
-      if (state.alterRock === 'acide') {
-        topGrad.addColorStop(0, '#5C4028');
-        topGrad.addColorStop(1, '#A8794A');
-      } else {
-        topGrad.addColorStop(0, '#4A2C18');
-        topGrad.addColorStop(1, '#8F421E');
+      // Soil crumbs / mineral grains, increasingly mixed as alteration progresses.
+      for (let i = 0; i < 145; i++) {
+        const x = ((i * 73) % 997) / 997 * w;
+        const y = soilH + (((i * 47) % 991) / 991) * Math.max(12, rockY - soilH + h * 0.18);
+        const r = 1.2 + ((i * 13) % 9) / 5;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(225,190,135,.75)' : 'rgba(45,34,25,.45)';
+        ctx.fill();
       }
-      ctx.fillStyle = topGrad;
-      ctx.fillRect(0, 0, w, topSoilH);
 
-      // Roche-mère en bas
-      ctx.fillStyle = state.alterRock === 'acide' ? '#9C9890' : '#25292E';
-      ctx.fillRect(0, rockTopY, w, h - rockTopY);
+      // Parent rock: coherent at low alteration, increasingly fractured and weathered at high alteration.
+      const rockGrad = ctx.createLinearGradient(0, rockY, 0, h);
+      if (isGranite) { rockGrad.addColorStop(0, '#b7aaa0'); rockGrad.addColorStop(1, '#77736f'); }
+      else { rockGrad.addColorStop(0, '#555b5d'); rockGrad.addColorStop(1, '#252b2d'); }
+      ctx.fillStyle = rockGrad; ctx.fillRect(0, rockY, w, h - rockY);
 
-      // Pluie tombant de haut en bas
-      state.rainDrops.forEach(d => {
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(d.x * w, d.y * h);
-        ctx.lineTo(d.x * w - 2, d.y * h + 8);
+      // Cracks and weathering fronts become more numerous as the slider advances.
+      const crackCount = Math.round(3 + ratio * 15);
+      ctx.strokeStyle = isGranite ? 'rgba(75,65,58,.8)' : 'rgba(12,20,22,.9)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < crackCount; i++) {
+        const x = (i + 0.5) * w / crackCount;
+        const depth = h * (0.10 + ratio * 0.42);
+        ctx.beginPath(); ctx.moveTo(x, rockY + 4);
+        ctx.lineTo(x + Math.sin(i * 2.1) * (8 + ratio * 16), rockY + depth * 0.45);
+        ctx.lineTo(x - Math.cos(i * 1.7) * (5 + ratio * 13), rockY + depth);
         ctx.stroke();
+      }
+      // Weathered fragments at the contact between soil and parent rock.
+      for (let i = 0; i < Math.round(8 + ratio * 45); i++) {
+        const x = ((i * 67) % 991) / 991 * w;
+        const y = rockY + ((i * 29) % 100) / 100 * h * (0.08 + ratio * 0.30);
+        const size = 2 + ((i * 11) % 8) * (0.5 + ratio);
+        ctx.fillStyle = isGranite ? 'rgba(218,190,160,.8)' : 'rgba(130,125,105,.8)';
+        ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Rain and infiltration paths. Pausing the rain freezes their motion.
+      state.rainDrops.forEach((d, i) => {
+        const x = d.x * w, y = d.y * h;
+        ctx.strokeStyle = 'rgba(37,139,190,.75)'; ctx.lineWidth = 1.7;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 9); ctx.stroke();
+        if (state.alterPlaying && d.y > soilH / h && d.y < rockY / h + ratio * .25) {
+          ctx.fillStyle = 'rgba(70,170,210,.48)';
+          ctx.beginPath(); ctx.arc(x + Math.sin(t * 2 + i) * 3, y + 10, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
       });
 
-      // Étiquettes claires Sol cultivé / Roche-mère
-      ctx.fillStyle = 'rgba(24, 28, 32, 0.82)';
-      ctx.fillRect(12, 12, 220, 24);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.fillText('SOL CULTIVÉ (argiles, oxydes, racines)', 20, 28);
+      // Roots grow down from the crop row and branch through the soil.
+      ctx.strokeStyle = '#e5d0a1'; ctx.lineWidth = 2.2;
+      for (let r = 0; r < 7; r++) {
+        const x = (r + 1) * w / 8;
+        const rootLength = (h * (0.10 + ratio * 0.22)) * (0.8 + 0.2 * Math.sin(t + r));
+        ctx.beginPath(); ctx.moveTo(x, soilH - 3);
+        ctx.quadraticCurveTo(x + Math.sin(r * 2) * 12, soilH + rootLength * .45, x + Math.cos(r) * 7, soilH + rootLength);
+        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + 2, soilH + rootLength * .55);
+        ctx.lineTo(x - 13, soilH + rootLength * .72); ctx.stroke();
+      }
 
-      ctx.fillStyle = 'rgba(24, 28, 32, 0.82)';
-      ctx.fillRect(12, rockTopY + 12, 260, 24);
-      ctx.fillStyle = '#FCD34D';
-      const rockLabel = state.alterRock === 'acide' ? 'ROCHE-MÈRE : GRANITE (roche acide)' : 'ROCHE-MÈRE : BASALTE (roche basique)';
-      ctx.fillText(rockLabel, 20, rockTopY + 28);
+      // Labels and an explanatory legend.
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(10, 10, Math.min(w - 20, 260), 43);
+      ctx.fillStyle = '#294234'; ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('PLUIE → INFILTRATION → ALTÉRATION', 18, 27);
+      ctx.font = '10px Inter, sans-serif'; ctx.fillText('Racines, pores et particules dans le sol cultivé', 18, 43);
+      ctx.fillStyle = 'rgba(24,28,32,.78)'; ctx.fillRect(10, soilH + 8, 166, 22);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Inter, sans-serif'; ctx.fillText('HORIZON DE SOL', 18, soilH + 23);
+      ctx.fillStyle = 'rgba(24,28,32,.78)'; ctx.fillRect(10, Math.min(h - 30, rockY + 10), 205, 22);
+      ctx.fillStyle = '#fef3c7'; ctx.fillText(isGranite ? 'GRANITE : roche-mère' : 'BASALTE : roche-mère', 18, Math.min(h - 15, rockY + 25));
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('Altération : ' + state.alterLevel + ' %', w - 125, 25);
     }
 
-    function mainLoop() {
+    function mainLoop(timestamp) {
       if (state.activeTab === 'micro') drawMicroscopeFrame();
-      else if (state.activeTab === 'alter') drawAlterationFrame();
+      else if (state.activeTab === 'alter') drawAlterationFrame(timestamp);
       requestAnimationFrame(mainLoop);
     }
 
@@ -2266,6 +2328,8 @@
 
     window.onload = function () {
       loadProgress();
+      switchTab('doc');
+      selectFiche('A');
       drawPhaseCanvas();
       renderQuizStep();
       renderMicroMissions();
