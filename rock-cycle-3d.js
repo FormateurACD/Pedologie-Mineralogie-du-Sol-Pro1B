@@ -586,8 +586,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       camera.updateProjectionMatrix();
     }
 
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(mount);
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (resizeObserver) resizeObserver.observe(mount);
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
@@ -671,7 +671,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
     window.addEventListener('pagehide', function () {
       if (animationId) cancelAnimationFrame(animationId);
-      resizeObserver.disconnect();
+      if (resizeObserver) resizeObserver.disconnect();
       renderer.dispose();
     }, { once: true });
   }
