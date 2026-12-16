@@ -1,5 +1,5 @@
 
-import * as THREE from './vendor/three.module.js';
+import * as THREE from './three.module.js';
 
 (() => {
   const mount = document.getElementById('rockcycle-3d-stage');
