@@ -6,6 +6,7 @@ import * as THREE from './three.module.js';
   if (!mount) return;
 
   const fallback = document.getElementById('rockcycle-3d-fallback');
+  const fallbackSvg = document.getElementById('rockcycle-2d-fallback');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stageData = [
     {
@@ -573,6 +574,8 @@ import * as THREE from './three.module.js';
       mount.insertBefore(renderer.domElement, mount.firstChild);
       initialiseScene();
     } catch (error) {
+      if (renderer && renderer.domElement) renderer.domElement.style.display = 'none';
+      if (fallbackSvg) fallbackSvg.hidden = false;
       if (fallback) fallback.hidden = false;
       if (ui.live) ui.live.textContent = 'MODE TEXTE';
       return;
@@ -665,6 +668,7 @@ import * as THREE from './three.module.js';
       }
       updateScene(elapsed);
       renderer.render(scene, camera);
+      if (fallbackSvg && !fallbackSvg.hidden) fallbackSvg.hidden = true;
     }
 
     animate();
