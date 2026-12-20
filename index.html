@@ -2905,6 +2905,8 @@
     buttons.forEach(b => b.addEventListener('click', () => { stop(); show(Number(b.dataset.stage)); }));
     timeline.addEventListener('input', () => { stop(); show(Number(timeline.value)); });
     play.addEventListener('click', start);
+    const restart = root.querySelector('#rockcycle-reset-view');
+    if (restart) restart.addEventListener('click', () => { stop(); show(0); start(); });
     show(0);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
     else stop();
