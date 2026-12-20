@@ -2848,7 +2848,7 @@
       ['SOULÈVEMENT ET EXHUMATION','Les mouvements tectoniques peuvent ramener des roches vers la surface. Les roches sédimentaires, métamorphiques et magmatiques peuvent alors subir une nouvelle altération.','RETOUR À L’AFFLEUREMENT']
     ];
     const root = document;
-    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage]')];
+    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage], .rockcycle-return[data-stage]')];
     const timeline = root.getElementById('rockcycle-timeline');
     const play = root.getElementById('rockcycle-play');
     const number = root.getElementById('rockcycle-stage-number');
