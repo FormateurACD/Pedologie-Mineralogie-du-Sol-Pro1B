@@ -263,6 +263,16 @@
     .rockcycle-flow-note{margin-top:12px;color:#52675a;font-size:11px;line-height:1.5;text-align:center}
     @media(max-width:760px){.rockcycle-visual-wrap{padding:8px}.rockcycle-diagram{padding:10px}.rockcycle-diagram-row{grid-template-columns:minmax(0,1fr);gap:5px}.rockcycle-arrow{transform:rotate(90deg);height:18px;line-height:18px}.rockcycle-flow-box{min-height:0;width:100%;padding:10px}.rockcycle-down-link{height:42px}.rockcycle-branches{margin:10px 0 0;grid-template-columns:1fr 1fr}.rockcycle-return{font-size:10px}}
 
+
+    /* Cycle sédimentaire : schéma 2D simplifié en six étapes */
+    .rockcycle-sediment-layers{height:22px;margin-top:14px;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(0deg,#c8b18d 0 4px,#e6d8bd 4px 7px,#b7a17e 7px 9px)}
+    .rockcycle-sed-flow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px}
+    .rockcycle-sed-flow .rockcycle-flow-box{min-height:132px;padding:11px 9px}
+    .rockcycle-sed-flow .rockcycle-arrow{font-size:20px}
+    .rockcycle-cycle-return{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:10px;border-top:2px solid #9aaf9b;color:#42634d;background:#f0f6f0;font-size:11px;text-align:center}
+    .rockcycle-cycle-return span{font-size:24px}
+    @media(max-width:850px){.rockcycle-sed-flow{grid-template-columns:minmax(0,1fr);gap:5px}.rockcycle-sed-flow .rockcycle-arrow{transform:rotate(90deg);height:18px;line-height:18px}.rockcycle-sed-flow .rockcycle-flow-box{min-height:0}.rockcycle-cycle-return{font-size:10px}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1128,37 +1138,26 @@
           </div>
 
           <div class="rockcycle-visual-wrap">
-            <div class="rockcycle-diagram" aria-label="Schéma du cycle des roches, avec les trois familles de roches et leurs transformations">
-              <div class="rockcycle-diagram-caption">À LA SURFACE DE LA TERRE</div>
-              <div class="rockcycle-diagram-row rockcycle-surface-row">
-                <div class="rockcycle-flow-box rockcycle-origin"><b>ROCHES</b><strong>Roches affleurantes</strong><small>Vent · eau · glace</small></div>
+            <div class="rockcycle-diagram rockcycle-sedimentary-cycle" aria-label="Cycle des roches sédimentaires en six étapes">
+              <div class="rockcycle-diagram-caption">CYCLE DES ROCHES SÉDIMENTAIRES</div>
+              <div class="rockcycle-sed-flow">
+                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération</strong><small>Les agents météoriques désagrègent la roche</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération / érosion</strong><small>La roche se désagrège</small></button>
+                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Érosion</strong><small>Les matériaux sont arrachés et mobilisés</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Transport</strong><small>Fleuves · rivières · vent</small></button>
+                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Transport</strong><small>L’eau, le vent ou la glace déplacent les débris</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Sédimentation</strong><small>Les particules forment des strates</small></button>
+                <button type="button" class="rockcycle-flow-box" data-stage="3"><b>4</b><strong>Sédimentation</strong><small>Les particules se déposent et forment un sédiment</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box" data-stage="4"><b>5</b><strong>Diagenèse</strong><small>Compaction et cimentation : le sédiment devient roche</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box" data-stage="5"><b>6</b><strong>Exhumation</strong><small>La roche sédimentaire revient à la surface</small></button>
               </div>
-              <div class="rockcycle-down-link"><span>Enfouissement progressif</span><b>↓</b></div>
-              <div class="rockcycle-diagram-caption">EN PROFONDEUR : TROIS GRANDES FAMILLES DE ROCHES</div>
-              <div class="rockcycle-diagram-row rockcycle-depth-row">
-                <button type="button" class="rockcycle-flow-box rockcycle-sedimentary" data-stage="3"><b>4</b><strong>Roches sédimentaires</strong><small>Compaction + cimentation<br>Ex. : grès, argilite, calcaire</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-metamorphic" data-stage="4"><b>5</b><strong>Roches métamorphiques</strong><small>Pression + température<br>La roche reste solide</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-magma" data-stage="5"><b>6</b><strong>Magma</strong><small>Fusion de la roche</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-magmatic" data-stage="6"><b>7</b><strong>Roches magmatiques</strong><small>Refroidissement + cristallisation</small></button>
-              </div>
-              <div class="rockcycle-branches">
-                <div class="rockcycle-branch"><b>Refroidissement lent en profondeur</b><span>→</span><strong>Roches plutoniques</strong><small>Gros cristaux · granite, gabbro</small></div>
-                <div class="rockcycle-branch"><b>Remontée du magma jusqu’en surface</b><span>→</span><strong>Roches volcaniques</strong><small>Refroidissement rapide · basalte, rhyolite</small></div>
-              </div>
-              <button type="button" class="rockcycle-return" data-stage="7" aria-pressed="false"><b>8 · SOULÈVEMENT / EXHUMATION</b><span>↑ Les roches sédimentaires, métamorphiques ou magmatiques peuvent revenir à l’affleurement et être altérées à leur tour.</span></button>
+              <div class="rockcycle-cycle-return"><span>↶</span><strong>Retour à l’affleurement : l’altération recommence un nouveau cycle.</strong></div>
+              <div class="rockcycle-sediment-layers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <p class="rockcycle-flow-note">Clique sur une case pour suivre l’étape. Le cycle comporte plusieurs chemins : toutes les roches ne suivent pas obligatoirement la même succession.</p>
+            <p class="rockcycle-flow-note">Sélectionne une étape ou lance l’animation pour suivre le devenir d’une roche de surface jusqu’à sa transformation en roche sédimentaire, puis son retour à l’affleurement.</p>
           </div>
-
           <div class="rockcycle-console">
             <div class="rockcycle-console-top">
               <div>
@@ -1172,20 +1171,18 @@
             </div>
 
             <div class="rockcycle-progress-head">
-              <span id="rockcycle-progress-label">ÉTAPE 1 SUR 8</span>
+              <span id="rockcycle-progress-label">ÉTAPE 1 SUR 6</span>
               <span id="rockcycle-process-label">Altération en surface</span>
             </div>
-            <input id="rockcycle-timeline" class="rockcycle-timeline" type="range" min="0" max="7" step="1" value="0" aria-label="Choisir une étape du cycle des roches">
+            <input id="rockcycle-timeline" class="rockcycle-timeline" type="range" min="0" max="5" step="1" value="0" aria-label="Choisir une étape du cycle des roches">
 
             <div class="rockcycle-stage-buttons" role="group" aria-label="Choisir une étape du cycle">
-              <button class="rockcycle-stage-button is-active" type="button" data-stage="0" aria-pressed="true"><span>01</span><b>Altération</b><small>La roche se fragilise</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="1" aria-pressed="false"><span>02</span><b>Transport</b><small>Les grains voyagent</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="2" aria-pressed="false"><span>03</span><b>Sédimentation</b><small>Les couches se déposent</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="3" aria-pressed="false"><span>04</span><b>Diagenèse</b><small>Le sédiment devient roche</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="4" aria-pressed="false"><span>05</span><b>Métamorphisme</b><small>La roche se transforme à l’état solide</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="5" aria-pressed="false"><span>06</span><b>Fusion</b><small>Du magma se forme</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="6" aria-pressed="false"><span>07</span><b>Cristallisation</b><small>Le magma refroidit</small></button>
-              <button class="rockcycle-stage-button" type="button" data-stage="7" aria-pressed="false"><span>08</span><b>Soulèvement</b><small>Les roches reviennent en surface</small></button>
+              <button class="rockcycle-stage-button is-active" type="button" data-stage="0" aria-pressed="true"><span>01</span><b>Altération</b><small>La roche se transforme</small></button>
+              <button class="rockcycle-stage-button" type="button" data-stage="1" aria-pressed="false"><span>02</span><b>Érosion</b><small>Les produits sont arrachés</small></button>
+              <button class="rockcycle-stage-button" type="button" data-stage="2" aria-pressed="false"><span>03</span><b>Transport</b><small>Les débris se déplacent</small></button>
+              <button class="rockcycle-stage-button" type="button" data-stage="3" aria-pressed="false"><span>04</span><b>Sédimentation</b><small>Le sédiment se dépose</small></button>
+              <button class="rockcycle-stage-button" type="button" data-stage="4" aria-pressed="false"><span>05</span><b>Diagenèse</b><small>Le sédiment devient roche</small></button>
+              <button class="rockcycle-stage-button" type="button" data-stage="5" aria-pressed="false"><span>06</span><b>Exhumation</b><small>La roche revient en surface</small></button>
             </div>
 
             <div class="rockcycle-explanation-panel" aria-live="polite">
@@ -1198,15 +1195,11 @@
               <div class="rockcycle-explanation-tag" id="rockcycle-explanation-tag">ROCHE SOURCE</div>
             </div>
 
-            <div class="rockcycle-learning-grid">
-              <div><span class="rockcycle-learning-icon">↓</span><strong>Compaction</strong><p>Le poids des couches superposées rapproche les grains et chasse une partie de l’eau des pores.</p></div>
-              <div><span class="rockcycle-learning-icon">✧</span><strong>Cimentation</strong><p>Des minéraux précipitent entre les grains et les soudent : le sédiment devient une roche cohérente.</p></div>
-              <div><span class="rockcycle-learning-icon">↑</span><strong>Exhumation</strong><p>Le soulèvement et l’érosion remettent progressivement la roche à l’affleurement.</p></div>
-            </div>
+
           </div>
 
           <div class="rockcycle-foot px-5 pb-5 sm:px-7 sm:pb-7">
-            <p><strong>À retenir :</strong> la diagenèse transforme un sédiment en roche sédimentaire, par compaction et cimentation. L’exhumation ne recrée pas la roche d’origine : elle expose cette nouvelle roche à la surface, où un autre cycle d’altération et d’érosion peut commencer. Le trajet et sa durée varient selon les environnements ; toutes les particules ne suivent pas le même parcours.</p>
+            <p><strong>À retenir :</strong> les produits de l’altération sont érodés, transportés puis déposés. La diagenèse transforme le sédiment en roche sédimentaire. L’exhumation ramène cette roche à la surface : elle peut alors être altérée à nouveau.</p>
           </div>
         </div>
 
@@ -2835,20 +2828,18 @@
     };
   </script>
   <script>
-  // Commandes du schéma interactif du cycle des roches.
+  // Animation pédagogique du cycle des roches sédimentaires en six étapes.
   (() => {
     const steps = [
-      ['ALTÉRATION ET ÉROSION','À la surface, l’eau, le vent et la glace désagrègent les roches. Des fragments et des grains sont libérés.','ROCHES À L’AFFLEUREMENT'],
-      ['TRANSPORT','Les particules sont déplacées par le vent, les fleuves et les rivières. Elles peuvent être transportées loin de leur roche d’origine.','PARTICULES TRANSPORTÉES'],
-      ['SÉDIMENTATION','Les particules se déposent et s’accumulent en couches successives appelées strates.','SÉDIMENTS EN COUCHES'],
-      ['DIAGÉNÈSE','Avec l’enfouissement, les grains se compactent ; une partie de l’eau est expulsée et des minéraux cimentent les grains. Une roche sédimentaire se forme.','ROCHE SÉDIMENTAIRE'],
-      ['MÉTAMORPHISME','Plus profondément, la pression et la température transforment les minéraux et la roche. Elle reste solide : elle ne fond pas.','ROCHE MÉTAMORPHIQUE'],
-      ['FUSION','Si les conditions de température deviennent suffisantes, la roche fond et produit du magma.','MAGMA'],
-      ['CRISTALLISATION','Le magma refroidit et cristallise. Lentement en profondeur, il forme des roches plutoniques ; rapidement en surface, des roches volcaniques.','ROCHE MAGMATIQUE'],
-      ['SOULÈVEMENT ET EXHUMATION','Les mouvements tectoniques peuvent ramener des roches vers la surface. Les roches sédimentaires, métamorphiques et magmatiques peuvent alors subir une nouvelle altération.','RETOUR À L’AFFLEUREMENT']
+      ['ALTÉRATION','À la surface, les agents météoriques — eau, variations de température, gel et atmosphère — transforment progressivement la roche et libèrent des particules.','ROCHE ALTÉRÉE'],
+      ['ÉROSION','Les produits d’altération sont détachés de la roche et pris en charge par les agents d’érosion.','MATÉRIAUX MOBILISÉS'],
+      ['TRANSPORT','Les débris et particules sont déplacés par l’eau, le vent ou la glace. Leur trajet peut les conduire jusqu’à un bassin de sédimentation.','PARTICULES TRANSPORTÉES'],
+      ['SÉDIMENTATION','Lorsque l’énergie du transport diminue, les particules se déposent. Leur accumulation constitue un sédiment, souvent organisé en couches.','SÉDIMENT DÉPOSÉ'],
+      ['DIAGÉNÈSE','Après l’enfouissement, la compaction rapproche les grains et la cimentation les soude. Le sédiment devient une roche sédimentaire.','ROCHE SÉDIMENTAIRE'],
+      ['EXHUMATION','Les mouvements géologiques et l’érosion ramènent progressivement la roche sédimentaire vers la surface, où elle peut de nouveau être altérée.','ROCHE À L’AFFLEUREMENT']
     ];
     const root = document;
-    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage], .rockcycle-return[data-stage]')];
+    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage], .rockcycle-stage-button[data-stage]')];
     const timeline = root.getElementById('rockcycle-timeline');
     const play = root.getElementById('rockcycle-play');
     const number = root.getElementById('rockcycle-stage-number');
@@ -2863,10 +2854,10 @@
     if (!buttons.length || !timeline || !play || !progress || !process || !index || !title || !detail || !tag || !live) return;
     let current = 0, timer = null;
     function show(n) {
-      current = Math.max(0, Math.min(7, Number(n) || 0));
+      current = Math.max(0, Math.min(5, Number(n) || 0));
       const d = steps[current], label = String(current + 1).padStart(2,'0');
-      if(number) number.textContent = label + ' / 08 — ' + d[0];
-      progress.textContent = 'ÉTAPE ' + (current + 1) + ' SUR 8';
+      if(number) number.textContent = label + ' / 06 — ' + d[0];
+      progress.textContent = 'ÉTAPE ' + (current + 1) + ' SUR 6';
       process.textContent = d[0];
       if(caption) caption.textContent = d[1];
       index.textContent = label;
@@ -2888,11 +2879,11 @@
     }
     function start() {
       if(timer) { stop(); return; }
-      if(current === 7) show(0);
+      if(current === 5) show(0);
       play.textContent = 'Ⅱ Pause';
       live.innerHTML = '<i></i> ANIMATION EN COURS';
       timer = setInterval(() => {
-        if(current >= 7) { stop(); return; }
+        if(current >= 5) { stop(); return; }
         show(current + 1);
       }, 3200);
     }
