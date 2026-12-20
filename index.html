@@ -273,6 +273,25 @@
     .rockcycle-cycle-return span{font-size:24px}
     @media(max-width:850px){.rockcycle-sed-flow{grid-template-columns:minmax(0,1fr);gap:5px}.rockcycle-sed-flow .rockcycle-arrow{transform:rotate(90deg);height:18px;line-height:18px}.rockcycle-sed-flow .rockcycle-flow-box{min-height:0}.rockcycle-cycle-return{font-size:10px}}
 
+
+    /* Illustration en coupe inspirée de la composition de la vidéo UL */
+    .rockcycle-landscape-wrap{padding:14px;background:#eef2f4}
+    .rockcycle-landscape{position:relative;overflow:hidden;background:#fff;border:1px solid #cbd4d8;border-radius:10px;box-shadow:0 3px 14px #25374618}
+    #rockcycle-landscape-svg{display:block;width:100%;height:auto;font-family:Arial,Helvetica,sans-serif}
+    #rockcycle-landscape-svg .rc-stage{cursor:pointer;outline:none}
+    #rockcycle-landscape-svg .rc-stage circle{fill:#ffdf28;stroke:#e33c20;stroke-width:5;transition:filter .2s,stroke-width .2s}
+    #rockcycle-landscape-svg .rc-stage>text:not(.rc-stage-label){font-size:30px;font-weight:900;fill:#e43b22;text-anchor:middle}
+    #rockcycle-landscape-svg .rc-stage-label{font-size:24px;font-weight:800;fill:#d83c25}
+    #rockcycle-landscape-svg .rc-stage:hover circle,#rockcycle-landscape-svg .rc-stage.is-active circle{stroke:#a82013;stroke-width:8;filter:drop-shadow(0 0 7px #f4a51b)}
+    #rockcycle-landscape-svg .rc-stage.is-active .rc-stage-label{text-decoration:underline}
+    #rockcycle-landscape-svg .rc-flow-arrow{opacity:.42;transition:opacity .25s,stroke-width .25s}
+    #rockcycle-landscape-svg[data-active-stage="1"] .rc-arrow-erosion,#rockcycle-landscape-svg[data-active-stage="2"] .rc-arrow-transport,#rockcycle-landscape-svg[data-active-stage="3"] .rc-arrow-deposit,#rockcycle-landscape-svg[data-active-stage="4"] .rc-arrow-diagenesis,#rockcycle-landscape-svg[data-active-stage="5"] .rc-arrow-exhumation{opacity:1;filter:drop-shadow(0 0 5px #fff)}
+    #rockcycle-landscape-svg[data-active-stage="0"] .rc-stage[data-stage="0"] circle{filter:drop-shadow(0 0 8px #f3a51b)}
+    .rockcycle-map-progress{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:#f8fafb;border-top:1px solid #d5dde0;color:#43535c;font-size:11px;font-weight:800;letter-spacing:.04em}
+    .rc-pulse{width:9px;height:9px;border-radius:50%;background:#df482a;box-shadow:0 0 0 5px #df482a20;animation:rcPulse 1.4s infinite}
+    @keyframes rcPulse{50%{box-shadow:0 0 0 9px #df482a08;opacity:.65}}
+    @media(max-width:650px){.rockcycle-landscape-wrap{padding:5px}#rockcycle-landscape-svg .rc-stage-label{font-size:28px}.rockcycle-map-progress{font-size:9px}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1137,26 +1156,69 @@
             </div>
           </div>
 
-          <div class="rockcycle-visual-wrap">
-            <div class="rockcycle-diagram rockcycle-sedimentary-cycle" aria-label="Cycle des roches sédimentaires en six étapes">
-              <div class="rockcycle-diagram-caption">CYCLE DES ROCHES SÉDIMENTAIRES</div>
-              <div class="rockcycle-sed-flow">
-                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération</strong><small>Les agents météoriques désagrègent la roche</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Érosion</strong><small>Les matériaux sont arrachés et mobilisés</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Transport</strong><small>L’eau, le vent ou la glace déplacent les débris</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="3"><b>4</b><strong>Sédimentation</strong><small>Les particules se déposent et forment un sédiment</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="4"><b>5</b><strong>Diagenèse</strong><small>Compaction et cimentation : le sédiment devient roche</small></button>
-                <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="5"><b>6</b><strong>Exhumation</strong><small>La roche sédimentaire revient à la surface</small></button>
-              </div>
-              <div class="rockcycle-cycle-return"><span>↶</span><strong>Retour à l’affleurement : l’altération recommence un nouveau cycle.</strong></div>
-              <div class="rockcycle-sediment-layers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rockcycle-visual-wrap rockcycle-landscape-wrap">
+            <div class="rockcycle-landscape" role="group" aria-label="Schéma animé du cycle des roches sédimentaires, coupe de paysage de la montagne à la mer">
+              <svg id="rockcycle-landscape-svg" viewBox="0 0 1200 590" role="img" aria-labelledby="rockcycle-svg-title rockcycle-svg-desc">
+                <title id="rockcycle-svg-title">Cycle des roches sédimentaires</title>
+                <desc id="rockcycle-svg-desc">Coupe illustrée montrant une montagne altérée par la pluie, le transport des débris vers la mer, leur sédimentation, la diagenèse en profondeur et le retour des roches en surface.</desc>
+                <defs>
+                  <linearGradient id="rcSky" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf5fa"/></linearGradient>
+                  <linearGradient id="rcSea" x2="0" y2="1"><stop stop-color="#a8dff2"/><stop offset="1" stop-color="#5ca9d0"/></linearGradient>
+                  <pattern id="rcSediment" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 Q5 0 10 3 T20 3" fill="none" stroke="#e5c95a" stroke-width="2"/></pattern>
+                  <pattern id="rcBedrock" width="32" height="26" patternUnits="userSpaceOnUse"><path d="M0 20 L12 8 L25 13 L32 4" fill="none" stroke="#b48b5e" stroke-width="1.5" opacity=".55"/></pattern>
+                  <marker id="rcArrowRed" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#df3d24"/></marker>
+                  <marker id="rcArrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#174bd7"/></marker>
+                  <marker id="rcArrowBrown" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#8a5723"/></marker>
+                  <marker id="rcArrowDark" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#50545a"/></marker>
+                </defs>
+                <rect width="1200" height="590" fill="url(#rcSky)"/>
+                <circle cx="185" cy="80" r="43" fill="#ffc52d"/><circle cx="185" cy="80" r="55" fill="#ffc52d" opacity=".13"/>
+                <!-- Nuages et pluie -->
+                <g fill="#b9c9d3" stroke="#53616b" stroke-width="3"><path d="M45 145 Q20 135 31 111 Q38 91 61 96 Q70 65 101 78 Q119 58 141 81 Q169 75 174 104 Q199 119 177 142Z"/><path d="M300 140 Q281 127 294 105 Q304 86 326 92 Q339 63 367 79 Q390 63 407 88 Q436 87 438 115 Q458 131 437 146Z"/></g>
+                <g stroke="#48a9dc" stroke-width="4" stroke-linecap="round"><path d="M60 155l12 25m13-24 12 27m14-25 12 25m14-24 12 25m14-23 12 24M315 151l12 25m14-25 12 25m14-24 12 25m14-23 12 24m14-20 12 24"/></g>
+                <g stroke="#e6b52b" stroke-width="5" fill="none"><path d="M112 145l22 24-12 0 18 23-8-28 12 0z"/><path d="M374 143l22 24-12 0 18 23-8-28 12 0z"/></g>
+                <!-- Coupe du relief et socle rocheux -->
+                <path d="M0 325 L72 294 L142 253 L205 265 L268 302 L340 323 L425 350 L510 375 L600 393 L680 411 L760 430 L835 444 L920 455 L1000 466 L1200 470 L1200 590 L0 590Z" fill="#d6b487"/>
+                <path d="M0 325 L72 294 L142 253 L205 265 L268 302 L340 323 L425 350 L510 375 L600 393 L680 411 L760 430 L835 444 L920 455 L1000 466 L1200 470" fill="none" stroke="#72583e" stroke-width="4"/>
+                <path d="M0 365 L160 305 L290 345 L470 402 L670 445 L850 474 L1200 500 L1200 590 L0 590Z" fill="url(#rcBedrock)" opacity=".55"/>
+                <!-- Mer et bassin -->
+                <path d="M770 425 Q830 440 885 451 L1200 470 L1200 590 L760 590Z" fill="url(#rcSea)" opacity=".92"/>
+                <path d="M770 425 Q830 440 885 451 L1200 470" fill="none" stroke="#5aa8cb" stroke-width="3"/>
+                <!-- Couches de sédiments déposées -->
+                <path d="M785 450 Q870 465 950 475 Q1080 489 1200 488 L1200 512 Q1060 507 950 494 Q850 482 785 467Z" fill="#e8ce59" stroke="#987d35" stroke-width="2"/>
+                <path d="M785 467 Q875 482 950 494 Q1070 508 1200 512 L1200 535 Q1060 528 950 512 Q855 498 785 483Z" fill="#9b762e" stroke="#705325" stroke-width="2"/>
+                <path d="M785 483 Q875 498 950 512 Q1070 528 1200 535 L1200 558 Q1060 548 950 530 Q855 514 785 500Z" fill="#e4c34d" stroke="#987d35" stroke-width="2"/>
+                <path d="M785 500 Q875 514 950 530 Q1070 548 1200 558 L1200 590 L785 590Z" fill="#8a652b" stroke="#705325" stroke-width="2"/>
+                <text x="1045" y="484" font-size="18" font-weight="700" fill="#66501d">Sédiment</text>
+                <text x="1020" y="548" font-size="17" font-weight="700" fill="#fff3c4">Roche sédimentaire</text>
+                <!-- végétation -->
+                <g stroke="#496a3c" stroke-width="3" fill="#4d8a4c"><path d="M505 372v-36m0 8l-13-16m13 24 13-18" fill="none"/><circle cx="505" cy="333" r="13"/><path d="M550 385v-34m0 9-12-15m12 20 12-17" fill="none"/><circle cx="550" cy="348" r="12"/><path d="M590 396v-30m0 8-11-14m11 18 11-15" fill="none"/><circle cx="590" cy="363" r="11"/></g>
+                <g stroke="#806044" stroke-width="3" stroke-dasharray="10 9" fill="none"><path d="M75 310l55 45m-20-62 55 47m-6-67 55 45m-14-55 54 48"/></g>
+                <!-- Produits d'altération -->
+                <g fill="#a77c51"><circle cx="190" cy="280" r="5"/><circle cx="210" cy="292" r="4"/><circle cx="229" cy="302" r="5"/><circle cx="250" cy="310" r="4"/><circle cx="270" cy="319" r="5"/></g>
+                <!-- Flèches du parcours -->
+                <path class="rc-flow-arrow rc-arrow-erosion" d="M275 294 Q340 316 408 344" stroke="#df3d24" stroke-width="13" fill="none" marker-end="url(#rcArrowRed)"/>
+                <path class="rc-flow-arrow rc-arrow-transport" d="M455 360 Q555 386 670 412" stroke="#174bd7" stroke-width="14" fill="none" marker-end="url(#rcArrowBlue)"/>
+                <g class="rc-moving-grains" fill="#b98745"><circle r="6"><animateMotion dur="4s" repeatCount="indefinite" path="M280 304 Q410 348 690 414"/></circle><circle r="4"><animateMotion dur="3.3s" begin="-1s" repeatCount="indefinite" path="M280 314 Q410 355 690 421"/></circle><circle r="5"><animateMotion dur="4.5s" begin="-2s" repeatCount="indefinite" path="M300 309 Q450 365 720 428"/></circle></g>
+                <!-- Dépôt vertical -->
+                <g class="rc-flow-arrow rc-arrow-deposit" stroke="#8a5723" stroke-width="8" marker-end="url(#rcArrowBrown)"><path d="M910 380v55"/><path d="M1020 390v55"/><path d="M1130 400v48"/></g>
+                <!-- Diagenèse : enfouissement et consolidation -->
+                <g class="rc-flow-arrow rc-arrow-diagenesis" stroke="#8a5723" stroke-width="8" marker-end="url(#rcArrowBrown)"><path d="M875 475v46"/><path d="M1040 495v42"/></g>
+                <!-- Exhumation : grande flèche remontant le socle -->
+                <path class="rc-flow-arrow rc-arrow-exhumation" d="M590 545 L470 525 L345 470 L250 395 L160 332" stroke="#53575d" stroke-width="20" fill="none" marker-end="url(#rcArrowDark)"/>
+                <!-- Labels cliquables comme dans l'image de référence -->
+                <g class="rc-stage" data-stage="0" role="button" tabindex="0" aria-label="Étape 1 : Altération"><circle cx="105" cy="235" r="31"/><text x="105" y="246">1</text><text class="rc-stage-label" x="150" y="244">Altération</text></g>
+                <g class="rc-stage" data-stage="1" role="button" tabindex="0" aria-label="Étape 2 : Érosion"><circle cx="395" cy="292" r="31"/><text x="395" y="303">2</text><text class="rc-stage-label" x="440" y="301">Érosion</text></g>
+                <g class="rc-stage" data-stage="2" role="button" tabindex="0" aria-label="Étape 3 : Transport"><circle cx="675" cy="350" r="31"/><text x="675" y="361">3</text><text class="rc-stage-label" x="720" y="359">Transport</text></g>
+                <g class="rc-stage" data-stage="3" role="button" tabindex="0" aria-label="Étape 4 : Sédimentation"><circle cx="1020" cy="335" r="31"/><text x="1020" y="346">4</text><text class="rc-stage-label" x="1065" y="344">Sédimentation</text></g>
+                <g class="rc-stage" data-stage="4" role="button" tabindex="0" aria-label="Étape 5 : Diagenèse"><circle cx="1010" cy="525" r="31"/><text x="1010" y="536">5</text><text class="rc-stage-label" x="1055" y="534">Diagenèse</text></g>
+                <g class="rc-stage" data-stage="5" role="button" tabindex="0" aria-label="Étape 6 : Retour en surface"><circle cx="530" cy="525" r="31"/><text x="530" y="536">6</text><text class="rc-stage-label" x="575" y="534">Retour en surface</text></g>
+                <!-- Légende des trois matériaux -->
+                <g transform="translate(24 455)"><rect width="220" height="116" fill="#fff" stroke="#b8aa91" stroke-width="2"/><rect x="12" y="13" width="42" height="22" fill="#e8ce59"/><text x="65" y="31" font-size="16">Sédiment</text><rect x="12" y="47" width="42" height="22" fill="#8a652b"/><text x="65" y="65" font-size="16">Roche sédimentaire</text><rect x="12" y="81" width="42" height="22" fill="#d6b487"/><text x="65" y="99" font-size="16">Socle - roche mère</text></g>
+              </svg>
+              <div class="rockcycle-map-progress" aria-live="polite"><span id="rockcycle-map-stage">1 / 6 · ALTÉRATION</span><span class="rc-pulse"></span></div>
             </div>
-            <p class="rockcycle-flow-note">Sélectionne une étape ou lance l’animation pour suivre le devenir d’une roche de surface jusqu’à sa transformation en roche sédimentaire, puis son retour à l’affleurement.</p>
+            <p class="rockcycle-flow-note">Clique directement sur les numéros du dessin, sur les étapes ou lance l’animation.</p>
           </div>
           <div class="rockcycle-console">
             <div class="rockcycle-console-top">
@@ -2828,72 +2890,72 @@
     };
   </script>
   <script>
-  // Animation pédagogique du cycle des roches sédimentaires en six étapes.
+  // Animation et sélection synchronisées du schéma paysager.
   (() => {
     const steps = [
-      ['ALTÉRATION','À la surface, les agents météoriques — eau, variations de température, gel et atmosphère — transforment progressivement la roche et libèrent des particules.','ROCHE ALTÉRÉE'],
-      ['ÉROSION','Les produits d’altération sont détachés de la roche et pris en charge par les agents d’érosion.','MATÉRIAUX MOBILISÉS'],
-      ['TRANSPORT','Les débris et particules sont déplacés par l’eau, le vent ou la glace. Leur trajet peut les conduire jusqu’à un bassin de sédimentation.','PARTICULES TRANSPORTÉES'],
-      ['SÉDIMENTATION','Lorsque l’énergie du transport diminue, les particules se déposent. Leur accumulation constitue un sédiment, souvent organisé en couches.','SÉDIMENT DÉPOSÉ'],
-      ['DIAGÉNÈSE','Après l’enfouissement, la compaction rapproche les grains et la cimentation les soude. Le sédiment devient une roche sédimentaire.','ROCHE SÉDIMENTAIRE'],
-      ['EXHUMATION','Les mouvements géologiques et l’érosion ramènent progressivement la roche sédimentaire vers la surface, où elle peut de nouveau être altérée.','ROCHE À L’AFFLEUREMENT']
+      ['ALTÉRATION','La pluie, le gel et les variations de température attaquent la roche affleurante. Les minéraux se transforment et des produits d’altération se forment.','ROCHE ALTÉRÉE'],
+      ['ÉROSION','Les produits d’altération sont détachés du versant : ils deviennent des particules et des fragments mobilisables.','PRODUITS D’ALTÉRATION'],
+      ['TRANSPORT','L’eau des rivières, le vent ou la glace déplacent les particules vers les zones plus basses et les bassins.','PARTICULES TRANSPORTÉES'],
+      ['SÉDIMENTATION','Dans le bassin, les particules se déposent au fond de l’eau et s’accumulent en couches successives.','SÉDIMENT'],
+      ['DIAGÉNÈSE','L’enfouissement provoque la compaction des couches. Des minéraux cimentent les grains : le sédiment devient une roche sédimentaire.','ROCHE SÉDIMENTAIRE'],
+      ['RETOUR EN SURFACE','Les mouvements tectoniques et l’érosion permettent l’exhumation de la roche sédimentaire. Une fois à l’affleurement, elle peut subir une nouvelle altération.','ROCHE EXHUMÉE']
     ];
-    const root = document;
-    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage], .rockcycle-stage-button[data-stage]')];
-    const timeline = root.getElementById('rockcycle-timeline');
-    const play = root.getElementById('rockcycle-play');
-    const number = root.getElementById('rockcycle-stage-number');
-    const progress = root.getElementById('rockcycle-progress-label');
-    const process = root.getElementById('rockcycle-process-label');
-    const caption = root.getElementById('rockcycle-scene-caption');
-    const index = root.getElementById('rockcycle-explanation-index');
-    const title = root.getElementById('rockcycle-explanation-title');
-    const detail = root.getElementById('rockcycle-explanation-text');
-    const tag = root.getElementById('rockcycle-explanation-tag');
-    const live = root.getElementById('rockcycle-live-status');
-    if (!buttons.length || !timeline || !play || !progress || !process || !index || !title || !detail || !tag || !live) return;
-    let current = 0, timer = null;
-    function show(n) {
-      current = Math.max(0, Math.min(5, Number(n) || 0));
-      const d = steps[current], label = String(current + 1).padStart(2,'0');
-      if(number) number.textContent = label + ' / 06 — ' + d[0];
-      progress.textContent = 'ÉTAPE ' + (current + 1) + ' SUR 6';
-      process.textContent = d[0];
-      if(caption) caption.textContent = d[1];
-      index.textContent = label;
-      title.textContent = d[0];
-      detail.textContent = d[1];
-      tag.textContent = d[2];
-      timeline.value = String(current);
-      buttons.forEach(b => {
-        const active = Number(b.dataset.stage) === current;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    const root=document;
+    const buttons=[...root.querySelectorAll('.rc-stage, .rockcycle-stage-button[data-stage]')];
+    const timeline=root.getElementById('rockcycle-timeline');
+    const play=root.getElementById('rockcycle-play');
+    const progress=root.getElementById('rockcycle-progress-label');
+    const process=root.getElementById('rockcycle-process-label');
+    const index=root.getElementById('rockcycle-explanation-index');
+    const title=root.getElementById('rockcycle-explanation-title');
+    const detail=root.getElementById('rockcycle-explanation-text');
+    const tag=root.getElementById('rockcycle-explanation-tag');
+    const mapStage=root.getElementById('rockcycle-map-stage');
+    if(!buttons.length||!timeline||!play||!progress||!process||!index||!title||!detail||!tag) return;
+    let current=0,timer=null;
+    function show(n){
+      current=Math.max(0,Math.min(5,Number(n)||0));
+      const d=steps[current],label=String(current+1).padStart(2,'0');
+      progress.textContent='ÉTAPE '+(current+1)+' SUR 6';
+      process.textContent=d[0];
+      index.textContent=label;
+      title.textContent=d[0];
+      detail.textContent=d[1];
+      tag.textContent=d[2];
+      timeline.value=String(current);
+      if(mapStage) mapStage.textContent=(current+1)+' / 6 · '+d[0];
+      buttons.forEach(b=>{
+        const active=Number(b.dataset.stage)===current;
+        b.classList.toggle('is-active',active);
+        b.setAttribute('aria-pressed',active?'true':'false');
+        if(b.classList.contains('rc-stage')) b.setAttribute('aria-current',active?'step':'false');
       });
+      const svg=root.getElementById('rockcycle-landscape-svg');
+      if(svg) svg.dataset.activeStage=String(current);
     }
-    function stop() {
+    function stop(){
       if(timer) clearInterval(timer);
-      timer = null;
-      play.textContent = '▶ Lire le cycle';
-      live.innerHTML = '<i></i> ANIMATION EN PAUSE';
+      timer=null;
+      play.textContent='▶ Lire le cycle';
+      play.setAttribute('aria-pressed','false');
     }
-    function start() {
-      if(timer) { stop(); return; }
-      if(current === 5) show(0);
-      play.textContent = 'Ⅱ Pause';
-      live.innerHTML = '<i></i> ANIMATION EN COURS';
-      timer = setInterval(() => {
-        if(current >= 5) { stop(); return; }
-        show(current + 1);
-      }, 3200);
+    function start(){
+      if(timer){stop();return;}
+      if(current===5)show(0);
+      play.textContent='Ⅱ Pause';
+      play.setAttribute('aria-pressed','true');
+      timer=setInterval(()=>{if(current>=5){stop();return;}show(current+1);},3000);
     }
-    buttons.forEach(b => b.addEventListener('click', () => { stop(); show(b.dataset.stage); }));
-    timeline.addEventListener('input', () => { stop(); show(timeline.value); });
-    play.addEventListener('click', start);
-    const restart = root.getElementById('rockcycle-reset-view');
-    if(restart) restart.addEventListener('click', () => { stop(); show(0); });
-    show(0);
-    stop();
+    buttons.forEach(b=>{
+      const activate=()=>{stop();show(b.dataset.stage);};
+      b.addEventListener('click',activate);
+      if(b.classList.contains('rc-stage')) b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+    });
+    timeline.addEventListener('input',()=>{stop();show(timeline.value);});
+    play.addEventListener('click',start);
+    const restart=root.getElementById('rockcycle-reset-view');
+    if(restart)restart.addEventListener('click',()=>{stop();show(0);});
+    show(0);stop();
   })();
 </script>
 </body>
