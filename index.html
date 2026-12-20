@@ -235,6 +235,34 @@
     .rockcycle-visual-wrap { padding:18px; background:#f0f3ed; }
     .rockcycle-console { padding-top:16px; }
     @media(max-width:650px) { .rockcycle-flow { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .rockcycle-flow-box { min-height:100px; padding:11px; } }
+ 
+    /* Schéma pédagogique 2D du cycle décrit par le BRGM */
+    .rockcycle-visual-wrap{padding:18px;background:#f0f3ed}
+    .rockcycle-diagram{padding:18px;background:#fff;border:1px solid #d5ded7;border-radius:16px;color:#29483e}
+    .rockcycle-diagram-caption{font-size:10px;font-weight:900;letter-spacing:.13em;color:#62766a;margin:2px 0 10px}
+    .rockcycle-diagram-row{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:7px}
+    .rockcycle-flow-box{min-width:0;min-height:112px;padding:12px 10px;border:2px solid #d5ded5;border-radius:10px;background:#fbfcfa;color:#30483d;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .rockcycle-flow-box b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e8eee8;color:#385b48;font-size:11px}
+    .rockcycle-flow-box strong{font-size:12px;line-height:1.25}
+    .rockcycle-flow-box small{font-size:10px;line-height:1.4;color:#68776c}
+    .rockcycle-flow-box:hover{transform:translateY(-2px);border-color:#789984}
+    .rockcycle-flow-box.is-active{border-color:#315f49;background:#e8f1e8;box-shadow:0 0 0 2px #315f4920}
+    .rockcycle-flow-box.is-active b{background:#315f49;color:#fff}
+    .rockcycle-arrow{font-size:22px;font-weight:800;text-align:center;color:#8a9c8e}
+    .rockcycle-down-link{display:flex;flex-direction:column;align-items:center;gap:2px;height:48px;color:#718778;font-size:10px;font-weight:700}
+    .rockcycle-down-link b{font-size:22px;line-height:1}
+    .rockcycle-sedimentary{border-color:#c5a77e;background:#fbf6ed}
+    .rockcycle-metamorphic{border-color:#a9b5c3;background:#f2f5f8}
+    .rockcycle-magma{border-color:#d79b72;background:#fff4ec}
+    .rockcycle-magmatic{border-color:#a7b49b;background:#f1f5ee}
+    .rockcycle-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0 56%}
+    .rockcycle-branch{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px dashed #c9d4c9;border-radius:9px;background:#fafbf8;font-size:10px;color:#657469}
+    .rockcycle-branch span{font-size:18px;color:#8a9c8e}
+    .rockcycle-branch strong{font-size:11px;color:#365445}
+    .rockcycle-return{margin-top:14px;padding:10px 12px;border-top:2px solid #8eaa96;background:#f0f6f0;color:#3d654a;font-size:11px;line-height:1.5;text-align:center}
+    .rockcycle-flow-note{margin-top:12px;color:#52675a;font-size:11px;line-height:1.5;text-align:center}
+    @media(max-width:760px){.rockcycle-visual-wrap{padding:8px}.rockcycle-diagram{padding:10px}.rockcycle-diagram-row{grid-template-columns:minmax(0,1fr);gap:5px}.rockcycle-arrow{transform:rotate(90deg);height:18px;line-height:18px}.rockcycle-flow-box{min-height:0;width:100%;padding:10px}.rockcycle-down-link{height:42px}.rockcycle-branches{margin:10px 0 0;grid-template-columns:1fr 1fr}.rockcycle-return{font-size:10px}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1100,24 +1128,35 @@
           </div>
 
           <div class="rockcycle-visual-wrap">
-            <div class="rockcycle-flow" aria-label="Les étapes du cycle des roches">
-              <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération</strong><small>La roche se fragmente</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Transport</strong><small>Les grains sont déplacés</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Sédimentation</strong><small>Les sédiments se déposent</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="3"><b>4</b><strong>Diagenèse</strong><small>Une roche sédimentaire se forme</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="4"><b>5</b><strong>Métamorphisme</strong><small>La roche se transforme</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="5"><b>6</b><strong>Fusion</strong><small>Du magma se forme</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="6"><b>7</b><strong>Cristallisation</strong><small>Une roche magmatique se forme</small></button>
-              <span class="rockcycle-flow-arrow">→</span>
-              <button type="button" class="rockcycle-flow-box" data-stage="7"><b>8</b><strong>Soulèvement</strong><small>Retour vers la surface</small></button>
+            <div class="rockcycle-diagram" aria-label="Schéma du cycle des roches, avec les trois familles de roches et leurs transformations">
+              <div class="rockcycle-diagram-caption">À LA SURFACE DE LA TERRE</div>
+              <div class="rockcycle-diagram-row rockcycle-surface-row">
+                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Roches affleurantes</strong><small>Vent · eau · glace</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box" data-stage="0"><b>2</b><strong>Altération / érosion</strong><small>La roche se désagrège</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>3</b><strong>Transport</strong><small>Fleuves · rivières · vent</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>4</b><strong>Sédimentation</strong><small>Les particules forment des strates</small></button>
+              </div>
+              <div class="rockcycle-down-link"><span>Enfouissement progressif</span><b>↓</b></div>
+              <div class="rockcycle-diagram-caption">EN PROFONDEUR : TROIS GRANDES FAMILLES DE ROCHES</div>
+              <div class="rockcycle-diagram-row rockcycle-depth-row">
+                <button type="button" class="rockcycle-flow-box rockcycle-sedimentary" data-stage="3"><b>5</b><strong>Roches sédimentaires</strong><small>Compaction + cimentation<br>Ex. : grès, argilite, calcaire</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box rockcycle-metamorphic" data-stage="4"><b>6</b><strong>Roches métamorphiques</strong><small>Pression + température<br>La roche reste solide</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box rockcycle-magma" data-stage="5"><b>7</b><strong>Magma</strong><small>Fusion de la roche</small></button>
+                <span class="rockcycle-arrow">→</span>
+                <button type="button" class="rockcycle-flow-box rockcycle-magmatic" data-stage="6"><b>8</b><strong>Roches magmatiques</strong><small>Refroidissement + cristallisation</small></button>
+              </div>
+              <div class="rockcycle-branches">
+                <div class="rockcycle-branch"><b>Refroidissement lent en profondeur</b><span>→</span><strong>Roches plutoniques</strong><small>Gros cristaux · granite, gabbro</small></div>
+                <div class="rockcycle-branch"><b>Remontée du magma jusqu’en surface</b><span>→</span><strong>Roches volcaniques</strong><small>Refroidissement rapide · basalte, rhyolite</small></div>
+              </div>
+              <div class="rockcycle-return"><span>↑ Soulèvement tectonique et érosion : les roches sédimentaires, métamorphiques ou magmatiques peuvent revenir à l’affleurement et être altérées à leur tour.</span></div>
             </div>
-            <p class="rockcycle-flow-note">Clique sur une case pour afficher l’étape correspondante.</p>
+            <p class="rockcycle-flow-note">Clique sur une case pour suivre l’étape. Le cycle comporte plusieurs chemins : toutes les roches ne suivent pas obligatoirement la même succession.</p>
           </div>
 
           <div class="rockcycle-console">
@@ -2796,74 +2835,74 @@
     };
   </script>
   <script>
-  // Animation 2D simple du cycle des roches : illustration SVG, sans WebGL ni 3D.
+  // Commandes du schéma interactif du cycle des roches.
   (() => {
-    const root = document;
-    if (!document.getElementById('rockcycle-3d-stage')) return;
     const steps = [
-      ['ALTÉRATION','La pluie, le gel et les variations de température fissurent la roche. Des fragments se détachent.','ROCHE EN SURFACE','La roche se fragilise'],
-      ['TRANSPORT','L’eau et le vent déplacent les fragments et les grains minéraux vers les zones plus basses.','TRANSPORT DES GRAINS','Les grains voyagent'],
-      ['SÉDIMENTATION','Les particules se déposent au fond d’un bassin et forment progressivement des couches.','DÉPÔT EN COUCHES','Les couches se déposent'],
-      ['DIAGENÈSE','Avec l’enfouissement, la compaction et la cimentation transforment les sédiments en roche sédimentaire.','ROCHE SÉDIMENTAIRE','Le sédiment devient roche'],
-      ['MÉTAMORPHISME','En profondeur, la pression et la température transforment une roche à l’état solide.','ROCHE MÉTAMORPHIQUE','Transformation à l’état solide'],
-      ['FUSION','Si la température devient suffisamment élevée, une partie de la roche fond et forme du magma.','MAGMA','La roche fond'],
-      ['CRISTALLISATION','En refroidissant, le magma se solidifie et les minéraux cristallisent : une roche magmatique se forme.','ROCHE MAGMATIQUE','Le magma refroidit'],
-      ['SOULÈVEMENT','Les mouvements tectoniques et l’érosion peuvent ramener les roches vers la surface. Un nouveau cycle peut commencer.','RETOUR EN SURFACE','Les roches sont exposées']
+      ['ALTÉRATION ET ÉROSION','À la surface, l’eau, le vent et la glace désagrègent les roches. Des fragments et des grains sont libérés.','ROCHES À L’AFFLEUREMENT'],
+      ['TRANSPORT','Les particules sont déplacées par le vent, les fleuves et les rivières. Elles peuvent être transportées loin de leur roche d’origine.','PARTICULES TRANSPORTÉES'],
+      ['SÉDIMENTATION','Les particules se déposent et s’accumulent en couches successives appelées strates.','SÉDIMENTS EN COUCHES'],
+      ['DIAGÉNÈSE','Avec l’enfouissement, les grains se compactent ; une partie de l’eau est expulsée et des minéraux cimentent les grains. Une roche sédimentaire se forme.','ROCHE SÉDIMENTAIRE'],
+      ['MÉTAMORPHISME','Plus profondément, la pression et la température transforment les minéraux et la roche. Elle reste solide : elle ne fond pas.','ROCHE MÉTAMORPHIQUE'],
+      ['FUSION','Si les conditions de température deviennent suffisantes, la roche fond et produit du magma.','MAGMA'],
+      ['CRISTALLISATION','Le magma refroidit et cristallise. Lentement en profondeur, il forme des roches plutoniques ; rapidement en surface, des roches volcaniques.','ROCHE MAGMATIQUE'],
+      ['SOULÈVEMENT ET EXHUMATION','Les mouvements tectoniques peuvent ramener des roches vers la surface. Les roches sédimentaires, métamorphiques et magmatiques peuvent alors subir une nouvelle altération.','RETOUR À L’AFFLEUREMENT']
     ];
-    const buttons = [...root.querySelectorAll('[data-stage]')];
-    const timeline = root.querySelector('#rockcycle-timeline');
-    const play = root.querySelector('#rockcycle-play');
-    const number = root.querySelector('#rockcycle-stage-number');
-    const progress = root.querySelector('#rockcycle-progress-label');
-    const process = root.querySelector('#rockcycle-process-label');
-    const caption = root.querySelector('#rockcycle-scene-caption');
-    const index = root.querySelector('#rockcycle-explanation-index');
-    const title = root.querySelector('#rockcycle-explanation-title');
-    const text = root.querySelector('#rockcycle-explanation-text');
-    const tag = root.querySelector('#rockcycle-explanation-tag');
-    const live = root.querySelector('#rockcycle-live-status');
+    const root = document;
+    const buttons = [...root.querySelectorAll('.rockcycle-flow-box[data-stage]')];
+    const timeline = root.getElementById('rockcycle-timeline');
+    const play = root.getElementById('rockcycle-play');
+    const number = root.getElementById('rockcycle-stage-number');
+    const progress = root.getElementById('rockcycle-progress-label');
+    const process = root.getElementById('rockcycle-process-label');
+    const caption = root.getElementById('rockcycle-scene-caption');
+    const index = root.getElementById('rockcycle-explanation-index');
+    const title = root.getElementById('rockcycle-explanation-title');
+    const detail = root.getElementById('rockcycle-explanation-text');
+    const tag = root.getElementById('rockcycle-explanation-tag');
+    const live = root.getElementById('rockcycle-live-status');
+    if (!buttons.length || !timeline || !play || !progress || !process || !index || !title || !detail || !tag || !live) return;
     let current = 0, timer = null;
     function show(n) {
-      current = Math.max(0, Math.min(7, n));
+      current = Math.max(0, Math.min(7, Number(n) || 0));
       const d = steps[current], label = String(current + 1).padStart(2,'0');
-      number.textContent = label + ' / 08 — ' + d[0];
+      if(number) number.textContent = label + ' / 08 — ' + d[0];
       progress.textContent = 'ÉTAPE ' + (current + 1) + ' SUR 8';
       process.textContent = d[0];
-      caption.textContent = d[1];
+      if(caption) caption.textContent = d[1];
       index.textContent = label;
       title.textContent = d[0];
-      text.textContent = d[1];
+      detail.textContent = d[1];
       tag.textContent = d[2];
-      timeline.value = current;
-      buttons.forEach((b,i) => {
-        b.classList.toggle('is-active', i === current);
-        b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      timeline.value = String(current);
+      buttons.forEach(b => {
+        const active = Number(b.dataset.stage) === current;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
     function stop() {
-      if (timer) clearInterval(timer);
+      if(timer) clearInterval(timer);
       timer = null;
       play.textContent = '▶ Lire le cycle';
       live.innerHTML = '<i></i> ANIMATION EN PAUSE';
     }
     function start() {
-      if (timer) { stop(); return; }
-      if (current === 7) show(0);
+      if(timer) { stop(); return; }
+      if(current === 7) show(0);
       play.textContent = 'Ⅱ Pause';
       live.innerHTML = '<i></i> ANIMATION EN COURS';
       timer = setInterval(() => {
-        if (current >= 7) { stop(); return; }
+        if(current >= 7) { stop(); return; }
         show(current + 1);
-      }, 2600);
+      }, 3200);
     }
-    buttons.forEach(b => b.addEventListener('click', () => { stop(); show(Number(b.dataset.stage)); }));
-    timeline.addEventListener('input', () => { stop(); show(Number(timeline.value)); });
+    buttons.forEach(b => b.addEventListener('click', () => { stop(); show(b.dataset.stage); }));
+    timeline.addEventListener('input', () => { stop(); show(timeline.value); });
     play.addEventListener('click', start);
-    const restart = root.querySelector('#rockcycle-reset-view');
-    if (restart) restart.addEventListener('click', () => { stop(); show(0); start(); });
+    const restart = root.getElementById('rockcycle-reset-view');
+    if(restart) restart.addEventListener('click', () => { stop(); show(0); });
     show(0);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
-    else stop();
+    stop();
   })();
 </script>
 </body>
