@@ -9,41 +9,14 @@ import * as THREE from './three.module.js';
   const fallbackSvg = document.getElementById('rockcycle-2d-fallback');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stageData = [
-    {
-      short: 'ALTÉRATION',
-      title: 'Altération et érosion',
-      tag: 'ROCHE SOURCE',
-      caption: 'La roche se fissure et libère des fragments',
-      text: 'La pluie, le gel et les réactions chimiques fissurent et transforment la roche. Des fragments et des grains minéraux se détachent, puis peuvent être emportés.'
-    },
-    {
-      short: 'TRANSPORT',
-      title: 'Transport des sédiments',
-      tag: 'LES GRAINS VOYAGENT',
-      caption: 'La rivière entraîne les particules vers l’aval',
-      text: 'L’eau déplace les fragments, les sables et les particules fines. Quand la vitesse du courant change, les grains ne se déposent pas tous au même endroit.'
-    },
-    {
-      short: 'SÉDIMENTATION',
-      title: 'Dépôt et accumulation des couches',
-      tag: 'DÉPÔT EN COUCHES',
-      caption: 'Les sédiments s’accumulent au fond du bassin',
-      text: 'Dans un lac ou une mer, les particules se déposent lorsque le courant ralentit. Des épisodes successifs forment des couches de sédiments superposées.'
-    },
-    {
-      short: 'DIAGENÈSE',
-      title: 'Enfouissement et diagenèse',
-      tag: 'NOUVELLE ROCHE',
-      caption: 'La pression rapproche les grains et les minéraux les cimentent',
-      text: 'De nouvelles couches recouvrent le dépôt. La compaction réduit les espaces entre les grains ; des minéraux dissous peuvent ensuite former un ciment naturel. Le sédiment devient une roche sédimentaire.'
-    },
-    {
-      short: 'EXHUMATION',
-      title: 'Soulèvement et exhumation',
-      tag: 'ROCHE À L’AFFLEUREMENT',
-      caption: 'Le soulèvement et l’érosion exposent la roche formée',
-      text: 'Les mouvements tectoniques peuvent soulever les terrains. L’érosion enlève les matériaux qui les recouvrent et met la roche sédimentaire à l’affleurement : un nouveau cycle peut recommencer.'
-    }
+    { short:'ALTÉRATION', title:'Altération et érosion', tag:'ROCHE SOURCE', caption:'La roche affleure, se fissure et libère des fragments', text:'L’eau, le gel, l’air et les réactions chimiques désagrègent les roches. Les fragments et les grains minéraux peuvent ensuite être emportés.' },
+    { short:'TRANSPORT', title:'Transport des sédiments', tag:'LES GRAINS VOYAGENT', caption:'L’eau et le vent transportent les particules', text:'Les rivières, les glaciers, le vent ou la gravité déplacent les débris. Les particules sont triées selon leur taille et l’énergie du transport.' },
+    { short:'SÉDIMENTATION', title:'Dépôt et accumulation', tag:'DÉPÔT EN COUCHES', caption:'Les sédiments s’accumulent dans un bassin', text:'Quand le transport ralentit, les particules se déposent dans un lac, une mer ou un bassin. Des dépôts successifs forment des couches.' },
+    { short:'DIAGENÈSE', title:'Enfouissement et diagenèse', tag:'ROCHE SÉDIMENTAIRE', caption:'Les grains se compactent et se cimentent', text:'Avec l’enfouissement, le poids des couches compacte les sédiments. Des minéraux précipitent entre les grains et les cimentent : le dépôt devient une roche sédimentaire.' },
+    { short:'MÉTAMORPHISME', title:'Transformation à l’état solide', tag:'ROCHE MÉTAMORPHIQUE', caption:'Pression et température transforment les minéraux sans fusion', text:'En profondeur, l’augmentation de la pression et de la température réorganise les minéraux. La roche reste solide : elle peut devenir un schiste ou un gneiss.' },
+    { short:'FUSION', title:'Formation du magma', tag:'MATIÈRE EN FUSION', caption:'Une partie de la roche fond et produit du magma', text:'Si les conditions de température et de pression le permettent, une partie des roches fond. Le magma, moins dense que les roches voisines, peut remonter.' },
+    { short:'CRISTALLISATION', title:'Refroidissement et cristallisation', tag:'ROCHE MAGMATIQUE', caption:'Le magma refroidit et les cristaux se forment', text:'En profondeur, le refroidissement lent donne le temps aux cristaux de grandir (granite, gabbro). En surface, le refroidissement rapide produit de petits cristaux (basalte).' },
+    { short:'SOULÈVEMENT', title:'Soulèvement et nouvelle érosion', tag:'RECYCLAGE GÉOLOGIQUE', caption:'Les mouvements tectoniques ramènent certaines roches à l’affleurement', text:'Les mouvements tectoniques peuvent soulever les roches. L’érosion les expose à nouveau : elles peuvent alors être altérées. Toutes les roches ne suivent pas le même parcours.' }
   ];
 
   const ui = {
@@ -464,7 +437,7 @@ import * as THREE from './three.module.js';
       const transport = amountFor(1);
       const deposition = amountFor(2);
       const compaction = amountFor(3);
-      const exhumation = amountFor(4);
+      const metamorphism = amountFor(4);\n      const melting = amountFor(5);\n      const crystallisation = amountFor(6);\n      const exhumation = amountFor(7);
 
       updateRain(time, currentStage === 0 ? 0.22 + weathering * 0.78 : 0);
       mountainDebris.forEach(function (piece, i) {
@@ -509,7 +482,7 @@ import * as THREE from './three.module.js';
       crystalGroup.children.forEach(function (crystal, i) {
         crystal.scale.setScalar(0.2 + compaction * 0.8 + Math.sin(time * 1.5 + i) * 0.035);
       });
-      faultLine.material.opacity = 0.35 + exhumation * 0.6;
+      faultLine.material.opacity = 0.35 + exhumation * 0.6;\n      if (metamorphicBand) { metamorphicBand.visible = currentStage >= 4; metamorphicBand.material.opacity = 0.25 + metamorphism * 0.7; }\n      if (magmaBody) { magmaBody.visible = currentStage >= 5; magmaBody.material.opacity = 0.15 + melting * 0.82; magmaBody.scale.set(1 + Math.sin(time * 1.8) * 0.025 * melting, 1 + Math.sin(time * 1.8) * 0.025 * melting, 1); }\n      if (igneousDike) { igneousDike.visible = currentStage >= 6; igneousDike.material.opacity = 0.2 + crystallisation * 0.75; }
     }
 
     function updateCamera() {
@@ -523,8 +496,8 @@ import * as THREE from './three.module.js';
     function renderUI() {
       const data = stageData[currentStage];
       const index = String(currentStage + 1).padStart(2, '0');
-      ui.number.textContent = index + ' / 05 — ' + data.short;
-      ui.progress.textContent = 'ÉTAPE ' + (currentStage + 1) + ' SUR 5';
+      ui.number.textContent = index + ' / 08 — ' + data.short;
+      ui.progress.textContent = 'ÉTAPE ' + (currentStage + 1) + ' SUR 8';
       ui.process.textContent = data.title;
       ui.caption.textContent = data.caption;
       ui.index.textContent = index;
@@ -532,7 +505,7 @@ import * as THREE from './three.module.js';
       ui.text.textContent = data.text;
       ui.tag.textContent = data.tag;
       ui.live.innerHTML = '<i></i> ' + (playing ? 'ANIMATION EN COURS' : 'ANIMATION EN PAUSE');
-      ui.play.textContent = playing ? 'Ⅱ Pause' : (currentStage === 4 && stageProgress >= 1 ? '↻ Recommencer' : '▶ Reprendre');
+      ui.play.textContent = playing ? 'Ⅱ Pause' : (currentStage === 7 && stageProgress >= 1 ? '↻ Recommencer' : '▶ Reprendre');
       ui.timeline.value = String(currentStage + stageProgress);
       ui.buttons.forEach(function (button, i) {
         const active = i === currentStage;
@@ -542,7 +515,7 @@ import * as THREE from './three.module.js';
     }
 
     function setStage(index, shouldPlay) {
-      currentStage = Math.max(0, Math.min(4, Math.round(index)));
+      currentStage = Math.max(0, Math.min(7, Math.round(index)));
       stageElapsed = 0;
       stageProgress = 0;
       playing = Boolean(shouldPlay);
@@ -551,7 +524,7 @@ import * as THREE from './three.module.js';
     }
 
     function onPlay() {
-      if (currentStage === 4 && stageProgress >= 1) {
+      if (currentStage === 7 && stageProgress >= 1) {
         currentStage = 0;
         stageElapsed = 0;
         stageProgress = 0;
@@ -650,7 +623,7 @@ import * as THREE from './three.module.js';
         stageElapsed += delta;
         stageProgress = Math.min(1, stageElapsed / stageDuration);
         if (stageElapsed >= stageDuration) {
-          if (currentStage < 4) {
+          if (currentStage < 7) {
             currentStage += 1;
             stageElapsed = 0;
             stageProgress = 0;
@@ -680,3 +653,13 @@ import * as THREE from './three.module.js';
     }, { once: true });
   }
 })();
+    const metamorphicBand = addMesh(new THREE.BoxGeometry(5.4, 0.48, 0.16), standard(0x9a6f75, 0.9, { transparent:true, opacity:0.85 }), scene, -4.7, -4.9, 2.5);
+    metamorphicBand.rotation.z = -0.12;
+    metamorphicBand.visible = false;
+    const magmaBody = addMesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshPhysicalMaterial({ color:0xf06a32, emissive:0xc43b12, emissiveIntensity:1.1, roughness:0.34, transparent:true, opacity:0.9 }), scene, -3.1, -5.3, 2.35);
+    magmaBody.scale.set(2.5, 0.85, 0.42);
+    magmaBody.visible = false;
+    const igneousDike = addMesh(new THREE.BoxGeometry(0.42, 3.2, 0.22), new THREE.MeshStandardMaterial({ color:0x9d5540, emissive:0x612313, emissiveIntensity:0.45, transparent:true, opacity:0.9 }), scene, -3.3, -2.4, 2.55);
+    igneousDike.rotation.z = -0.12;
+    igneousDike.visible = false;
+
