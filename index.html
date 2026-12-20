@@ -292,6 +292,19 @@
     @keyframes rcPulse{50%{box-shadow:0 0 0 9px #df482a08;opacity:.65}}
     @media(max-width:650px){.rockcycle-landscape-wrap{padding:5px}#rockcycle-landscape-svg .rc-stage-label{font-size:28px}.rockcycle-map-progress{font-size:9px}}
 
+
+    /* Lisibilité du schéma sur téléphone et tablette */
+    #rockcycle-landscape-svg .rc-stage-label{font-size:21px;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+    #rockcycle-landscape-svg .rc-stage>text:not(.rc-stage-label){font-size:30px}
+    #rockcycle-landscape-svg .rc-stage{cursor:pointer;pointer-events:all}
+    #rockcycle-landscape-svg .rc-stage:focus circle{stroke:#173f70;stroke-width:9;filter:drop-shadow(0 0 6px #fff)}
+    #rockcycle-landscape-svg .rc-stage-label{user-select:none}
+    #rockcycle-landscape-svg .rc-moving-grains circle{filter:drop-shadow(0 1px 1px #684b25)}
+    @media(max-width:650px){
+      #rockcycle-landscape-svg .rc-stage-label{font-size:24px;stroke-width:4px}
+      #rockcycle-landscape-svg .rc-stage>text:not(.rc-stage-label){font-size:32px}
+    }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1175,7 +1188,11 @@
                 <circle cx="185" cy="80" r="43" fill="#ffc52d"/><circle cx="185" cy="80" r="55" fill="#ffc52d" opacity=".13"/>
                 <!-- Nuages et pluie -->
                 <g fill="#b9c9d3" stroke="#53616b" stroke-width="3"><path d="M45 145 Q20 135 31 111 Q38 91 61 96 Q70 65 101 78 Q119 58 141 81 Q169 75 174 104 Q199 119 177 142Z"/><path d="M300 140 Q281 127 294 105 Q304 86 326 92 Q339 63 367 79 Q390 63 407 88 Q436 87 438 115 Q458 131 437 146Z"/></g>
-                <g stroke="#48a9dc" stroke-width="4" stroke-linecap="round"><path d="M60 155l12 25m13-24 12 27m14-25 12 25m14-24 12 25m14-23 12 24M315 151l12 25m14-25 12 25m14-24 12 25m14-23 12 24m14-20 12 24"/></g>
+                <g fill="none" stroke="#279bd5" stroke-width="4" stroke-linecap="round">
+                  <g><path d="M60 155l8 15m28-15 8 15m28-15 8 15m28-15 8 15m28-15 8 15"/><animateTransform attributeName="transform" type="translate" values="0 0;0 22;0 0" dur="0.9s" repeatCount="indefinite"/></g>
+                  <g><path d="M315 151l8 15m28-15 8 15m28-15 8 15m28-15 8 15m28-15 8 15"/><animateTransform attributeName="transform" type="translate" values="0 0;0 24;0 0" dur="1.05s" begin="-0.4s" repeatCount="indefinite"/></g>
+                  <g opacity=".55"><path d="M75 160l8 15m28-15 8 15m28-15 8 15m28-15 8 15M330 158l8 15m28-15 8 15m28-15 8 15m28-15 8 15"/><animateTransform attributeName="transform" type="translate" values="0 -8;0 16;0 -8" dur="1.2s" begin="-.6s" repeatCount="indefinite"/></g>
+                </g>
                 <g stroke="#e6b52b" stroke-width="5" fill="none"><path d="M112 145l22 24-12 0 18 23-8-28 12 0z"/><path d="M374 143l22 24-12 0 18 23-8-28 12 0z"/></g>
                 <!-- Coupe du relief et socle rocheux -->
                 <path d="M0 325 L72 294 L142 253 L205 265 L268 302 L340 323 L425 350 L510 375 L600 393 L680 411 L760 430 L835 444 L920 455 L1000 466 L1200 470 L1200 590 L0 590Z" fill="#d6b487"/>
@@ -1199,7 +1216,11 @@
                 <!-- Flèches du parcours -->
                 <path class="rc-flow-arrow rc-arrow-erosion" d="M275 294 Q340 316 408 344" stroke="#df3d24" stroke-width="13" fill="none" marker-end="url(#rcArrowRed)"/>
                 <path class="rc-flow-arrow rc-arrow-transport" d="M455 360 Q555 386 670 412" stroke="#174bd7" stroke-width="14" fill="none" marker-end="url(#rcArrowBlue)"/>
-                <g class="rc-moving-grains" fill="#b98745"><circle r="6"><animateMotion dur="4s" repeatCount="indefinite" path="M280 304 Q410 348 690 414"/></circle><circle r="4"><animateMotion dur="3.3s" begin="-1s" repeatCount="indefinite" path="M280 314 Q410 355 690 421"/></circle><circle r="5"><animateMotion dur="4.5s" begin="-2s" repeatCount="indefinite" path="M300 309 Q450 365 720 428"/></circle></g>
+                <g class="rc-moving-grains" fill="#b98745">
+                  <circle r="6" cy="0"><animate attributeName="cx" values="280;410;690" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="304;348;414" dur="4s" repeatCount="indefinite"/></circle>
+                  <circle r="4"><animate attributeName="cx" values="280;410;690" dur="3.3s" begin="-1s" repeatCount="indefinite"/><animate attributeName="cy" values="314;355;421" dur="3.3s" begin="-1s" repeatCount="indefinite"/></circle>
+                  <circle r="5"><animate attributeName="cx" values="300;450;720" dur="4.5s" begin="-2s" repeatCount="indefinite"/><animate attributeName="cy" values="309;365;428" dur="4.5s" begin="-2s" repeatCount="indefinite"/></circle>
+                </g>
                 <!-- Dépôt vertical -->
                 <g class="rc-flow-arrow rc-arrow-deposit" stroke="#8a5723" stroke-width="8" marker-end="url(#rcArrowBrown)"><path d="M910 380v55"/><path d="M1020 390v55"/><path d="M1130 400v48"/></g>
                 <!-- Diagenèse : enfouissement et consolidation -->
@@ -1210,9 +1231,9 @@
                 <g class="rc-stage" data-stage="0" role="button" tabindex="0" aria-label="Étape 1 : Altération"><circle cx="105" cy="235" r="31"/><text x="105" y="246">1</text><text class="rc-stage-label" x="150" y="244">Altération</text></g>
                 <g class="rc-stage" data-stage="1" role="button" tabindex="0" aria-label="Étape 2 : Érosion"><circle cx="395" cy="292" r="31"/><text x="395" y="303">2</text><text class="rc-stage-label" x="440" y="301">Érosion</text></g>
                 <g class="rc-stage" data-stage="2" role="button" tabindex="0" aria-label="Étape 3 : Transport"><circle cx="675" cy="350" r="31"/><text x="675" y="361">3</text><text class="rc-stage-label" x="720" y="359">Transport</text></g>
-                <g class="rc-stage" data-stage="3" role="button" tabindex="0" aria-label="Étape 4 : Sédimentation"><circle cx="1020" cy="335" r="31"/><text x="1020" y="346">4</text><text class="rc-stage-label" x="1065" y="344">Sédimentation</text></g>
-                <g class="rc-stage" data-stage="4" role="button" tabindex="0" aria-label="Étape 5 : Diagenèse"><circle cx="1010" cy="525" r="31"/><text x="1010" y="536">5</text><text class="rc-stage-label" x="1055" y="534">Diagenèse</text></g>
-                <g class="rc-stage" data-stage="5" role="button" tabindex="0" aria-label="Étape 6 : Retour en surface"><circle cx="530" cy="525" r="31"/><text x="530" y="536">6</text><text class="rc-stage-label" x="575" y="534">Retour en surface</text></g>
+                <g class="rc-stage" data-stage="3" role="button" tabindex="0" aria-label="Étape 4 : Sédimentation"><circle cx="1020" cy="335" r="31"/><text x="1020" y="346">4</text><text class="rc-stage-label" x="1050" y="344" textLength="142" lengthAdjust="spacingAndGlyphs">Sédimentation</text></g>
+                <g class="rc-stage" data-stage="4" role="button" tabindex="0" aria-label="Étape 5 : Diagenèse"><circle cx="1010" cy="525" r="31"/><text x="1010" y="536">5</text><text class="rc-stage-label" x="1052" y="534" textLength="105" lengthAdjust="spacingAndGlyphs">Diagenèse</text></g>
+                <g class="rc-stage" data-stage="5" role="button" tabindex="0" aria-label="Étape 6 : Retour en surface"><circle cx="530" cy="525" r="31"/><text x="530" y="536">6</text><text class="rc-stage-label" x="575" y="534" textLength="170" lengthAdjust="spacingAndGlyphs">Retour en surface</text></g>
                 <!-- Légende des trois matériaux -->
                 <g transform="translate(24 455)"><rect width="220" height="116" fill="#fff" stroke="#b8aa91" stroke-width="2"/><rect x="12" y="13" width="42" height="22" fill="#e8ce59"/><text x="65" y="31" font-size="16">Sédiment</text><rect x="12" y="47" width="42" height="22" fill="#8a652b"/><text x="65" y="65" font-size="16">Roche sédimentaire</text><rect x="12" y="81" width="42" height="22" fill="#d6b487"/><text x="65" y="99" font-size="16">Socle - roche mère</text></g>
               </svg>
