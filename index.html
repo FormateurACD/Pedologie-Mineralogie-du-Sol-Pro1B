@@ -242,7 +242,7 @@
     .rockcycle-diagram-caption{font-size:10px;font-weight:900;letter-spacing:.13em;color:#62766a;margin:2px 0 10px}
     .rockcycle-diagram-row{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:7px}
     .rockcycle-flow-box{min-width:0;min-height:112px;padding:12px 10px;border:2px solid #d5ded5;border-radius:10px;background:#fbfcfa;color:#30483d;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-    .rockcycle-flow-box b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e8eee8;color:#385b48;font-size:11px}
+    .rockcycle-flow-box b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e8eee8;color:#385b48;font-size:11px}.rockcycle-origin{cursor:default}.rockcycle-origin b{width:auto;padding:0 7px;border-radius:5px;font-size:9px}
     .rockcycle-flow-box strong{font-size:12px;line-height:1.25}
     .rockcycle-flow-box small{font-size:10px;line-height:1.4;color:#68776c}
     .rockcycle-flow-box:hover{transform:translateY(-2px);border-color:#789984}
@@ -259,7 +259,7 @@
     .rockcycle-branch{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px dashed #c9d4c9;border-radius:9px;background:#fafbf8;font-size:10px;color:#657469}
     .rockcycle-branch span{font-size:18px;color:#8a9c8e}
     .rockcycle-branch strong{font-size:11px;color:#365445}
-    .rockcycle-return{margin-top:14px;padding:10px 12px;border-top:2px solid #8eaa96;background:#f0f6f0;color:#3d654a;font-size:11px;line-height:1.5;text-align:center}
+    .rockcycle-return{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;margin-top:14px;padding:10px 12px;border:2px solid #8eaa96;border-radius:9px;background:#f0f6f0;color:#3d654a;font-size:11px;line-height:1.5;text-align:center;cursor:pointer}.rockcycle-return b{font-size:11px}.rockcycle-return.is-active{background:#dcebdd;border-color:#315f49;box-shadow:0 0 0 2px #315f4920}
     .rockcycle-flow-note{margin-top:12px;color:#52675a;font-size:11px;line-height:1.5;text-align:center}
     @media(max-width:760px){.rockcycle-visual-wrap{padding:8px}.rockcycle-diagram{padding:10px}.rockcycle-diagram-row{grid-template-columns:minmax(0,1fr);gap:5px}.rockcycle-arrow{transform:rotate(90deg);height:18px;line-height:18px}.rockcycle-flow-box{min-height:0;width:100%;padding:10px}.rockcycle-down-link{height:42px}.rockcycle-branches{margin:10px 0 0;grid-template-columns:1fr 1fr}.rockcycle-return{font-size:10px}}
 
@@ -1131,30 +1131,30 @@
             <div class="rockcycle-diagram" aria-label="Schéma du cycle des roches, avec les trois familles de roches et leurs transformations">
               <div class="rockcycle-diagram-caption">À LA SURFACE DE LA TERRE</div>
               <div class="rockcycle-diagram-row rockcycle-surface-row">
-                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Roches affleurantes</strong><small>Vent · eau · glace</small></button>
+                <div class="rockcycle-flow-box rockcycle-origin"><b>ROCHES</b><strong>Roches affleurantes</strong><small>Vent · eau · glace</small></div>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="0"><b>2</b><strong>Altération / érosion</strong><small>La roche se désagrège</small></button>
+                <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération / érosion</strong><small>La roche se désagrège</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>3</b><strong>Transport</strong><small>Fleuves · rivières · vent</small></button>
+                <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Transport</strong><small>Fleuves · rivières · vent</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>4</b><strong>Sédimentation</strong><small>Les particules forment des strates</small></button>
+                <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Sédimentation</strong><small>Les particules forment des strates</small></button>
               </div>
               <div class="rockcycle-down-link"><span>Enfouissement progressif</span><b>↓</b></div>
               <div class="rockcycle-diagram-caption">EN PROFONDEUR : TROIS GRANDES FAMILLES DE ROCHES</div>
               <div class="rockcycle-diagram-row rockcycle-depth-row">
-                <button type="button" class="rockcycle-flow-box rockcycle-sedimentary" data-stage="3"><b>5</b><strong>Roches sédimentaires</strong><small>Compaction + cimentation<br>Ex. : grès, argilite, calcaire</small></button>
+                <button type="button" class="rockcycle-flow-box rockcycle-sedimentary" data-stage="3"><b>4</b><strong>Roches sédimentaires</strong><small>Compaction + cimentation<br>Ex. : grès, argilite, calcaire</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-metamorphic" data-stage="4"><b>6</b><strong>Roches métamorphiques</strong><small>Pression + température<br>La roche reste solide</small></button>
+                <button type="button" class="rockcycle-flow-box rockcycle-metamorphic" data-stage="4"><b>5</b><strong>Roches métamorphiques</strong><small>Pression + température<br>La roche reste solide</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-magma" data-stage="5"><b>7</b><strong>Magma</strong><small>Fusion de la roche</small></button>
+                <button type="button" class="rockcycle-flow-box rockcycle-magma" data-stage="5"><b>6</b><strong>Magma</strong><small>Fusion de la roche</small></button>
                 <span class="rockcycle-arrow">→</span>
-                <button type="button" class="rockcycle-flow-box rockcycle-magmatic" data-stage="6"><b>8</b><strong>Roches magmatiques</strong><small>Refroidissement + cristallisation</small></button>
+                <button type="button" class="rockcycle-flow-box rockcycle-magmatic" data-stage="6"><b>7</b><strong>Roches magmatiques</strong><small>Refroidissement + cristallisation</small></button>
               </div>
               <div class="rockcycle-branches">
                 <div class="rockcycle-branch"><b>Refroidissement lent en profondeur</b><span>→</span><strong>Roches plutoniques</strong><small>Gros cristaux · granite, gabbro</small></div>
                 <div class="rockcycle-branch"><b>Remontée du magma jusqu’en surface</b><span>→</span><strong>Roches volcaniques</strong><small>Refroidissement rapide · basalte, rhyolite</small></div>
               </div>
-              <div class="rockcycle-return"><span>↑ Soulèvement tectonique et érosion : les roches sédimentaires, métamorphiques ou magmatiques peuvent revenir à l’affleurement et être altérées à leur tour.</span></div>
+              <button type="button" class="rockcycle-return" data-stage="7" aria-pressed="false"><b>8 · SOULÈVEMENT / EXHUMATION</b><span>↑ Les roches sédimentaires, métamorphiques ou magmatiques peuvent revenir à l’affleurement et être altérées à leur tour.</span></button>
             </div>
             <p class="rockcycle-flow-note">Clique sur une case pour suivre l’étape. Le cycle comporte plusieurs chemins : toutes les roches ne suivent pas obligatoirement la même succession.</p>
           </div>
