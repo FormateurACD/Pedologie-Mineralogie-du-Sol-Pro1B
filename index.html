@@ -285,7 +285,7 @@
     #rockcycle-landscape-svg .rc-stage:hover circle,#rockcycle-landscape-svg .rc-stage.is-active circle{stroke:#a82013;stroke-width:8;filter:drop-shadow(0 0 7px #f4a51b)}
     #rockcycle-landscape-svg .rc-stage.is-active .rc-stage-label{text-decoration:underline}
     #rockcycle-landscape-svg .rc-flow-arrow{opacity:.42;transition:opacity .25s,stroke-width .25s}
-    #rockcycle-landscape-svg[data-active-stage="1"] .rc-arrow-erosion,#rockcycle-landscape-svg[data-active-stage="2"] .rc-arrow-transport,#rockcycle-landscape-svg[data-active-stage="3"] .rc-arrow-deposit,#rockcycle-landscape-svg[data-active-stage="4"] .rc-arrow-diagenesis,#rockcycle-landscape-svg[data-active-stage="5"] .rc-arrow-exhumation{opacity:1;filter:drop-shadow(0 0 5px #fff)}
+    #rockcycle-landscape-svg[data-active-stage="1"] .rc-arrow-erosion,#rockcycle-landscape-svg[data-active-stage="2"] .rc-arrow-transport,#rockcycle-landscape-svg[data-active-stage="3"] .rc-arrow-deposit,#rockcycle-landscape-svg[data-active-stage="4"] .rc-arrow-diagenesis,#rockcycle-landscape-svg[data-active-stage="5"] .rc-arrow-exhumation{opacity:1}
     #rockcycle-landscape-svg[data-active-stage="0"] .rc-stage[data-stage="0"] circle{filter:drop-shadow(0 0 8px #f3a51b)}
     .rockcycle-map-progress{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:#f8fafb;border-top:1px solid #d5dde0;color:#43535c;font-size:11px;font-weight:800;letter-spacing:.04em}
     .rc-pulse{width:9px;height:9px;border-radius:50%;background:#df482a;box-shadow:0 0 0 5px #df482a20;animation:rcPulse 1.4s infinite}
@@ -294,14 +294,14 @@
 
 
     /* Lisibilité du schéma sur téléphone et tablette */
-    #rockcycle-landscape-svg .rc-stage-label{font-size:21px;paint-order:stroke;stroke:#fff;stroke-width:1px;stroke-linejoin:round}
+    #rockcycle-landscape-svg .rc-stage-label{font-size:21px;paint-order:normal;stroke:none;stroke-width:0}
     #rockcycle-landscape-svg .rc-stage>text:not(.rc-stage-label){font-size:30px}
     #rockcycle-landscape-svg .rc-stage{cursor:pointer;pointer-events:all}
-    #rockcycle-landscape-svg .rc-stage:focus circle{stroke:#173f70;stroke-width:9;filter:drop-shadow(0 0 6px #fff)}
+    #rockcycle-landscape-svg .rc-stage:focus circle{stroke:#173f70;stroke-width:9;filter:none}
     #rockcycle-landscape-svg .rc-stage-label{user-select:none}
     #rockcycle-landscape-svg .rc-moving-grains circle{filter:drop-shadow(0 1px 1px #684b25)}
     @media(max-width:650px){
-      #rockcycle-landscape-svg .rc-stage-label{font-size:24px;stroke-width:1px}
+      #rockcycle-landscape-svg .rc-stage-label{font-size:24px;stroke:none;stroke-width:0}
       #rockcycle-landscape-svg .rc-stage>text:not(.rc-stage-label){font-size:32px}
     }
 
