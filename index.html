@@ -206,6 +206,21 @@
     .rockcycle-2d-fallback[hidden] { display:none; }
     #rockcycle-3d-stage canvas { position:absolute; inset:0; z-index:1; width:100%; height:100%; display:block; touch-action:pan-y; }
 
+
+    /* Version 2D épurée du cycle des roches */
+    .rockcycle-3d-stage { height:auto !important; min-height:0 !important; aspect-ratio:1500/650; cursor:default !important; background:#d8e2d3 !important; }
+    .rockcycle-2d-fallback { position:relative !important; inset:auto !important; width:100% !important; height:auto !important; display:block !important; }
+    #rockcycle-3d-stage canvas { display:none !important; }
+    .rockcycle-3d-hint { display:none !important; }
+    .rockcycle-3d-hud { top:12px !important; left:12px !important; right:12px !important; }
+    .rockcycle-scene-caption { bottom:12px !important; }
+    .rockcycle-3d-fallback { display:none !important; }
+    @media(max-width:600px) {
+      .rockcycle-3d-stage { aspect-ratio: 1.5 / 1; }
+      .rockcycle-hud-stage strong { font-size:9px !important; }
+      .rockcycle-live-status { font-size:7px !important; padding:7px 9px !important; }
+      .rockcycle-scene-caption { font-size:9px !important; }
+    }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1060,7 +1075,7 @@
 
         <div class="rockcycle-card rounded-3xl overflow-hidden">
           <div class="rockcycle-heading p-5 sm:p-7">
-            <div class="rockcycle-kicker">LE VOYAGE D’UN GRAIN · MODÈLE 3D INTERACTIF</div>
+            <div class="rockcycle-kicker">LE CYCLE DES ROCHES · ANIMATION SIMPLE</div>
             <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 mt-2">
               <div>
                 <h4 class="text-xl sm:text-2xl font-extrabold text-white">Et sur des millions d’années, la matière peut-elle redevenir une roche ?</h4>
@@ -1137,15 +1152,15 @@
 
               <div class="rockcycle-3d-hud">
                 <div class="rockcycle-hud-stage">
-                  <span>EXPLORATION GÉOLOGIQUE · 3D</span>
-                  <strong id="rockcycle-stage-number">01 / 05 — ALTÉRATION</strong>
+                  <span>CYCLE DES ROCHES</span>
+                  <strong id="rockcycle-stage-number">01 / 08 — ALTÉRATION</strong>
                 </div>
                 <span id="rockcycle-live-status" class="rockcycle-live-status"><i></i> ANIMATION EN COURS</span>
               </div>
               <div class="rockcycle-3d-hint"><span>↔</span> Glisse pour tourner <b>·</b> molette pour zoomer</div>
               <div id="rockcycle-3d-fallback" class="rockcycle-3d-fallback" hidden>
                 <strong>La scène 3D ne peut pas être affichée sur ce navigateur.</strong>
-                <span>Tu peux tout de même suivre les huit étapes avec les commandes ci-dessous.</span>
+                <span>L’animation 2D reste visible dans tous les navigateurs.</span>
               </div>
               <div class="rockcycle-scene-caption"><span class="rockcycle-caption-dot"></span><span id="rockcycle-scene-caption">Un relief continental soumis à la pluie et à l’érosion</span></div>
             </div>
@@ -1155,16 +1170,16 @@
             <div class="rockcycle-console-top">
               <div>
                 <span class="rockcycle-console-kicker">PILOTER L’EXPÉRIENCE</span>
-                <div class="rockcycle-console-title">Fais défiler le cycle, étape par étape</div>
+                <div class="rockcycle-console-title">Lance l’animation ou choisis une étape</div>
               </div>
               <div class="flex items-center gap-2">
                 <button id="rockcycle-play" class="rockcycle-control-primary" type="button">Ⅱ Pause</button>
-                <button id="rockcycle-reset-view" class="rockcycle-control-secondary" type="button" title="Recentrer la caméra">↺ Vue initiale</button>
+                <button id="rockcycle-reset-view" class="rockcycle-control-secondary" type="button" title="Recentrer la caméra">↺ Recommencer</button>
               </div>
             </div>
 
             <div class="rockcycle-progress-head">
-              <span id="rockcycle-progress-label">ÉTAPE 1 SUR 5</span>
+              <span id="rockcycle-progress-label">ÉTAPE 1 SUR 8</span>
               <span id="rockcycle-process-label">Altération en surface</span>
             </div>
             <input id="rockcycle-timeline" class="rockcycle-timeline" type="range" min="0" max="7" step="1" value="0" aria-label="Choisir une étape du cycle des roches">
@@ -2826,6 +2841,74 @@
       requestAnimationFrame(mainLoop);
     };
   </script>
-  <script type="module" src="./rock-cycle-3d.js"></script>
+  <script>
+  // Animation 2D simple du cycle des roches : illustration SVG, sans WebGL ni 3D.
+  (() => {
+    const root = document.getElementById('rockcycle-3d-stage');
+    if (!root) return;
+    const steps = [
+      ['ALTÉRATION','La pluie, le gel et les variations de température fissurent la roche. Des fragments se détachent.','ROCHE EN SURFACE','La roche se fragilise'],
+      ['TRANSPORT','L’eau et le vent déplacent les fragments et les grains minéraux vers les zones plus basses.','TRANSPORT DES GRAINS','Les grains voyagent'],
+      ['SÉDIMENTATION','Les particules se déposent au fond d’un bassin et forment progressivement des couches.','DÉPÔT EN COUCHES','Les couches se déposent'],
+      ['DIAGENÈSE','Avec l’enfouissement, la compaction et la cimentation transforment les sédiments en roche sédimentaire.','ROCHE SÉDIMENTAIRE','Le sédiment devient roche'],
+      ['MÉTAMORPHISME','En profondeur, la pression et la température transforment une roche à l’état solide.','ROCHE MÉTAMORPHIQUE','Transformation à l’état solide'],
+      ['FUSION','Si la température devient suffisamment élevée, une partie de la roche fond et forme du magma.','MAGMA','La roche fond'],
+      ['CRISTALLISATION','En refroidissant, le magma se solidifie et les minéraux cristallisent : une roche magmatique se forme.','ROCHE MAGMATIQUE','Le magma refroidit'],
+      ['SOULÈVEMENT','Les mouvements tectoniques et l’érosion peuvent ramener les roches vers la surface. Un nouveau cycle peut commencer.','RETOUR EN SURFACE','Les roches sont exposées']
+    ];
+    const buttons = [...root.querySelectorAll('[data-stage]')];
+    const timeline = root.querySelector('#rockcycle-timeline');
+    const play = root.querySelector('#rockcycle-play');
+    const number = root.querySelector('#rockcycle-stage-number');
+    const progress = root.querySelector('#rockcycle-progress-label');
+    const process = root.querySelector('#rockcycle-process-label');
+    const caption = root.querySelector('#rockcycle-scene-caption');
+    const index = root.querySelector('#rockcycle-explanation-index');
+    const title = root.querySelector('#rockcycle-explanation-title');
+    const text = root.querySelector('#rockcycle-explanation-text');
+    const tag = root.querySelector('#rockcycle-explanation-tag');
+    const live = root.querySelector('#rockcycle-live-status');
+    let current = 0, timer = null;
+    function show(n) {
+      current = Math.max(0, Math.min(7, n));
+      const d = steps[current], label = String(current + 1).padStart(2,'0');
+      number.textContent = label + ' / 08 — ' + d[0];
+      progress.textContent = 'ÉTAPE ' + (current + 1) + ' SUR 8';
+      process.textContent = d[0];
+      caption.textContent = d[1];
+      index.textContent = label;
+      title.textContent = d[0];
+      text.textContent = d[1];
+      tag.textContent = d[2];
+      timeline.value = current;
+      buttons.forEach((b,i) => {
+        b.classList.toggle('is-active', i === current);
+        b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      });
+    }
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      play.textContent = '▶ Lire le cycle';
+      live.innerHTML = '<i></i> ANIMATION EN PAUSE';
+    }
+    function start() {
+      if (timer) { stop(); return; }
+      if (current === 7) show(0);
+      play.textContent = 'Ⅱ Pause';
+      live.innerHTML = '<i></i> ANIMATION EN COURS';
+      timer = setInterval(() => {
+        if (current >= 7) { stop(); return; }
+        show(current + 1);
+      }, 2600);
+    }
+    buttons.forEach(b => b.addEventListener('click', () => { stop(); show(Number(b.dataset.stage)); }));
+    timeline.addEventListener('input', () => { stop(); show(Number(timeline.value)); });
+    play.addEventListener('click', start);
+    show(0);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+    else stop();
+  })();
+</script>
 </body>
 </html>
