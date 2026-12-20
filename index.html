@@ -221,6 +221,20 @@
       .rockcycle-live-status { font-size:7px !important; padding:7px 9px !important; }
       .rockcycle-scene-caption { font-size:9px !important; }
     }
+
+    .rockcycle-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:stretch; }
+    .rockcycle-flow-box { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-height:112px; padding:14px; border:2px solid #d5ded5; border-radius:12px; background:#fff; color:#30483d; text-align:left; cursor:pointer; transition:border-color .15s,background .15s,transform .15s; }
+    .rockcycle-flow-box b { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#e8eee8; color:#385b48; font-size:12px; }
+    .rockcycle-flow-box strong { font-size:13px; }
+    .rockcycle-flow-box small { color:#68776c; font-size:11px; line-height:1.35; }
+    .rockcycle-flow-box.is-active { border-color:#315f49; background:#e8f1e8; box-shadow:0 0 0 2px #315f4920; }
+    .rockcycle-flow-box.is-active b { background:#315f49; color:white; }
+    .rockcycle-flow-arrow { display:none; }
+    .rockcycle-flow-note { margin-top:12px; color:#52675a; font-size:12px; text-align:center; }
+    .rockcycle-stage-buttons { display:none !important; }
+    .rockcycle-visual-wrap { padding:18px; background:#f0f3ed; }
+    .rockcycle-console { padding-top:16px; }
+    @media(max-width:650px) { .rockcycle-flow { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .rockcycle-flow-box { min-height:100px; padding:11px; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1086,95 +1100,35 @@
           </div>
 
           <div class="rockcycle-visual-wrap">
-            <div id="rockcycle-3d-stage" class="rockcycle-3d-stage" role="group" aria-label="Scène tridimensionnelle d’un relief montagneux, d’une rivière, d’un bassin sédimentaire et de couches de roches en profondeur">
-              <svg id="rockcycle-2d-fallback" class="rockcycle-2d-fallback" viewBox="0 0 1500 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <linearGradient id="fallback-sky" x2="0" y2="1"><stop stop-color="#83b5c7"/><stop offset="1" stop-color="#d8e2d3"/></linearGradient>
-                  <linearGradient id="fallback-sea" x2="0" y2="1"><stop stop-color="#65b5bd"/><stop offset="1" stop-color="#286878"/></linearGradient>
-                  <linearGradient id="fallback-mountain" x2="0.8" y2="1"><stop stop-color="#b5ac9a"/><stop offset=".45" stop-color="#797c72"/><stop offset="1" stop-color="#4c5751"/></linearGradient>
-                  <linearGradient id="fallback-soil" x2="0" y2="1"><stop stop-color="#694a35"/><stop offset=".32" stop-color="#936849"/><stop offset="1" stop-color="#4c423c"/></linearGradient>
-                  <linearGradient id="fallback-light" x2="0" y2="1"><stop stop-color="#e0c599"/><stop offset="1" stop-color="#b58a61"/></linearGradient>
-                  <filter id="fallback-shadow"><feGaussianBlur stdDeviation="12"/></filter>
-                  <clipPath id="fallback-cut"><path d="M0 314 L90 276 180 179 245 215 354 58 432 178 525 254 620 302 760 315 850 288 940 286 1100 298 1500 279 L1500 650 0 650Z"/></clipPath>
-                </defs>
-                <rect width="1500" height="650" fill="url(#fallback-sky)"/>
-                <circle cx="1265" cy="94" r="44" fill="#f3dcaa" opacity=".8"/>
-                <g fill="#f7faf1" opacity=".38">
-                  <ellipse cx="180" cy="100" rx="72" ry="17"/><ellipse cx="220" cy="92" rx="42" ry="20"/>
-                  <ellipse cx="825" cy="115" rx="65" ry="14"/><ellipse cx="864" cy="108" rx="39" ry="18"/>
-                </g>
-                <path d="M0 300 L110 235 215 170 295 215 405 112 490 196 610 280 745 312 850 280 970 299 1100 287 1230 296 1500 270 1500 650 0 650Z" fill="#91a69a" opacity=".5"/>
-                <ellipse cx="410" cy="342" rx="380" ry="35" fill="#284c49" opacity=".18" filter="url(#fallback-shadow)"/>
-                <path d="M0 314 L90 276 180 179 245 215 354 58 432 178 525 254 620 302 760 315 850 288 940 286 1100 298 1500 279 L1500 650 0 650Z" fill="url(#fallback-mountain)"/>
-                <path d="M180 179 L245 215 354 58 432 178 395 155 356 88 318 163 275 226 242 240 215 211Z" fill="#d7d9cf" opacity=".88"/>
-                <path d="M0 314 L90 276 180 179 245 215 354 58 432 178 525 254 620 302 760 315" fill="none" stroke="#43534e" stroke-width="8" opacity=".55"/>
-                <path d="M355 59 L337 144 366 177 348 220 M180 180 L197 225 173 258 M432 178 L453 217 439 249" fill="none" stroke="#414d48" stroke-width="8" opacity=".6"/>
-                <path d="M390 228 Q500 265 590 290 T760 315" fill="none" stroke="#d7e8df" stroke-width="22" opacity=".9"/>
-                <path d="M390 228 Q500 265 590 290 T760 315" fill="none" stroke="#48a8b8" stroke-width="15"/>
-                <path d="M395 226 Q500 260 590 286 T760 312" fill="none" stroke="#c6edf0" stroke-width="3" opacity=".8"/>
-                <g fill="#dbc19a" stroke="#765c43" stroke-width="2">
-                  <circle cx="475" cy="253" r="6"/><circle cx="534" cy="276" r="5"/><circle cx="610" cy="295" r="4"/><circle cx="690" cy="309" r="5"/>
-                </g>
-                <path d="M770 315 Q870 293 990 302 T1200 292 L1500 279 L1500 390 Q1310 410 1120 392 T770 402Z" fill="url(#fallback-sea)"/>
-                <path d="M770 315 Q870 293 990 302 T1200 292 L1500 279" fill="none" stroke="#e0f3ed" stroke-width="5"/>
-                <g clip-path="url(#fallback-cut)">
-                  <path d="M0 326 Q280 310 520 335 T980 325 T1500 319 L1500 650 0 650Z" fill="#76533d"/>
-                  <path d="M0 360 Q270 339 530 360 T1030 351 T1500 344 L1500 405 Q1200 422 970 410 T520 416 T0 418Z" fill="#a77c56"/>
-                  <path d="M0 418 Q270 399 530 418 T1030 410 T1500 402 L1500 468 Q1200 482 970 471 T520 478 T0 480Z" fill="#c6a174"/>
-                  <path d="M0 480 Q280 460 540 481 T1040 474 T1500 463 L1500 535 Q1200 550 970 539 T520 545 T0 548Z" fill="#9b6b50"/>
-                  <path d="M0 548 Q280 532 540 548 T1040 540 T1500 530 L1500 650 0 650Z" fill="#5f5148"/>
-                  <g fill="none" stroke="#e5c89c" stroke-width="3" opacity=".56">
-                    <path d="M30 390 Q260 370 510 391 T1000 384 T1470 375"/>
-                    <path d="M25 450 Q260 430 510 451 T1000 444 T1470 435"/>
-                    <path d="M20 513 Q260 493 510 514 T1000 507 T1470 498"/>
-                  </g>
-                  <g fill="#e2c89d" opacity=".75">
-                    <circle cx="820" cy="373" r="4"/><circle cx="875" cy="365" r="5"/><circle cx="925" cy="382" r="3"/>
-                    <circle cx="1020" cy="410" r="4"/><circle cx="1115" cy="398" r="5"/><circle cx="1210" cy="417" r="3"/>
-                    <circle cx="1325" cy="386" r="4"/><circle cx="1410" cy="405" r="4"/>
-                  </g>
-                </g>
-                <path d="M780 317 Q950 320 1070 310 T1500 294" fill="none" stroke="#e8ddc6" stroke-width="4" opacity=".7"/>
-                <g fill="#e7eee6" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="2">
-                  <text x="54" y="52">RELIEF CONTINENTAL</text>
-                  <text x="535" y="205">RIVIÈRE · TRANSPORT</text>
-                  <text x="1030" y="253">BASSIN SÉDIMENTAIRE</text>
-                </g>
-                <g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800">
-                  <g><rect x="58" y="78" width="172" height="32" rx="16" fill="#173f3d" opacity=".88"/><text x="77" y="99" fill="#fff">ÉROSION</text></g>
-                  <g><rect x="990" y="337" width="178" height="32" rx="16" fill="#173f3d" opacity=".88"/><text x="1009" y="358" fill="#fff">SÉDIMENTS</text></g>
-                  <g><rect x="1130" y="488" width="246" height="32" rx="16" fill="#173f3d" opacity=".88"/><text x="1149" y="509" fill="#fff">COUCHES ENFOUIES</text></g>
-                </g>
-                <path d="M160 300 Q290 355 445 329" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 10" opacity=".85"/>
-                <path d="M720 318 Q840 337 925 364" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 10" opacity=".85"/>
-              </svg>
-
-
-              <div class="rockcycle-3d-hud">
-                <div class="rockcycle-hud-stage">
-                  <span>CYCLE DES ROCHES</span>
-                  <strong id="rockcycle-stage-number">01 / 08 — ALTÉRATION</strong>
-                </div>
-                <span id="rockcycle-live-status" class="rockcycle-live-status"><i></i> ANIMATION EN COURS</span>
-              </div>
-              <div class="rockcycle-3d-hint"><span>↔</span> Glisse pour tourner <b>·</b> molette pour zoomer</div>
-              <div id="rockcycle-3d-fallback" class="rockcycle-3d-fallback" hidden>
-                <strong>La scène 3D ne peut pas être affichée sur ce navigateur.</strong>
-                <span>L’animation 2D reste visible dans tous les navigateurs.</span>
-              </div>
-              <div class="rockcycle-scene-caption"><span class="rockcycle-caption-dot"></span><span id="rockcycle-scene-caption">Un relief continental soumis à la pluie et à l’érosion</span></div>
+            <div class="rockcycle-flow" aria-label="Les étapes du cycle des roches">
+              <button type="button" class="rockcycle-flow-box is-active" data-stage="0"><b>1</b><strong>Altération</strong><small>La roche se fragmente</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="1"><b>2</b><strong>Transport</strong><small>Les grains sont déplacés</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="2"><b>3</b><strong>Sédimentation</strong><small>Les sédiments se déposent</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="3"><b>4</b><strong>Diagenèse</strong><small>Une roche sédimentaire se forme</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="4"><b>5</b><strong>Métamorphisme</strong><small>La roche se transforme</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="5"><b>6</b><strong>Fusion</strong><small>Du magma se forme</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="6"><b>7</b><strong>Cristallisation</strong><small>Une roche magmatique se forme</small></button>
+              <span class="rockcycle-flow-arrow">→</span>
+              <button type="button" class="rockcycle-flow-box" data-stage="7"><b>8</b><strong>Soulèvement</strong><small>Retour vers la surface</small></button>
             </div>
+            <p class="rockcycle-flow-note">Clique sur une case pour afficher l’étape correspondante.</p>
           </div>
 
           <div class="rockcycle-console">
             <div class="rockcycle-console-top">
               <div>
                 <span class="rockcycle-console-kicker">PILOTER L’EXPÉRIENCE</span>
-                <div class="rockcycle-console-title">Lance l’animation ou choisis une étape</div>
+                <div class="rockcycle-console-title">Choisis une étape du cycle</div>
               </div>
               <div class="flex items-center gap-2">
                 <button id="rockcycle-play" class="rockcycle-control-primary" type="button">Ⅱ Pause</button>
-                <button id="rockcycle-reset-view" class="rockcycle-control-secondary" type="button" title="Recentrer la caméra">↺ Recommencer</button>
+                <button id="rockcycle-reset-view" class="rockcycle-control-secondary" type="button" title="Reprendre au début">↺ Reprendre</button>
               </div>
             </div>
 
@@ -2844,8 +2798,8 @@
   <script>
   // Animation 2D simple du cycle des roches : illustration SVG, sans WebGL ni 3D.
   (() => {
-    const root = document.getElementById('rockcycle-3d-stage');
-    if (!root) return;
+    const root = document;
+    if (!document.getElementById('rockcycle-3d-stage')) return;
     const steps = [
       ['ALTÉRATION','La pluie, le gel et les variations de température fissurent la roche. Des fragments se détachent.','ROCHE EN SURFACE','La roche se fragilise'],
       ['TRANSPORT','L’eau et le vent déplacent les fragments et les grains minéraux vers les zones plus basses.','TRANSPORT DES GRAINS','Les grains voyagent'],
